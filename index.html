@@ -8,12 +8,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ποδόσφαιρο">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#0c1410);--card:light-dark(#fff,#13201a);--ink:light-dark(#0f1a14,#e9efe9);--mut:light-dark(#5b6b61,#93a69a);--line:light-dark(#e2e7e2,#24352b);--pitch:#0b6e3a;--pitch2:#095c31;--acc:#ffd21f;--win:light-dark(#0b8a47,#3fd18a);--draw:light-dark(#9aa39d,#6f7d74);--loss:light-dark(#d0453a,#ff7a6e)}
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#17171a;--ink:#f2f2f2;--mut:#a1a1aa;--line:#2a2a30;--pitch:#e8590c;--pitch2:#b8410a;--acc:#ffd43b;--win:light-dark(#0b8a47,#3fd18a);--draw:light-dark(#9aa39d,#6f7d74);--loss:light-dark(#d0453a,#ff7a6e)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:.01em}
@@ -68,7 +68,7 @@ h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:.01em}
 .form .W{background:var(--win)}.form .D{background:var(--draw)}.form .L{background:var(--loss)}
 .prob{display:flex;height:28px;border-radius:8px;overflow:hidden;font:700 14px "Barlow Condensed",Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .prob div{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;overflow:hidden}
-.p1{background:var(--pitch)}.px{background:#7d8a82}.p2{background:#2f4a8a}
+.p1{background:var(--pitch)}.px{background:#7d8a82}.p2{background:#3b6fd6}
 .cap{font-size:12px;color:var(--mut);margin:3px 0 6px}
 .odds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .odds label{font-size:12px;color:var(--mut);display:grid;gap:2px}
@@ -79,10 +79,10 @@ h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:.01em}
 
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}
 th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font:600 13px Barlow,system-ui,sans-serif;color:var(--mut);background:light-dark(#f0f3ef,#182820)}
+th{font:600 13px Barlow,system-ui,sans-serif;color:var(--mut);background:light-dark(#f0f3ef,#222226)}
 td.t,th.t{text-align:left;white-space:normal}
 td.t span{display:inline-flex;align-items:center;gap:8px}td.t img{width:20px;height:20px;object-fit:contain}
-tr.row{cursor:pointer}tr.row:hover td{background:light-dark(#f3f7f3,#1a2a21)}
+tr.row{cursor:pointer}tr.row:hover td{background:light-dark(#f3f7f3,#202024)}
 tr.row:focus-visible td{outline:2px solid var(--acc)}
 td.pos{font:700 17px "Barlow Condensed",Barlow,system-ui,sans-serif;width:34px}
 .wdl{display:flex;height:8px;border-radius:4px;overflow:hidden;width:90px;margin-left:auto}
@@ -138,7 +138,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ink)}
 #tpTbl td,.mkt td{white-space:normal}#tpTbl td:first-child{white-space:nowrap}
 .lg{display:inline-block;font-size:11px;background:var(--pitch);color:#fff;border-radius:4px;padding:1px 6px;margin-right:4px;vertical-align:1px}
 .ok{color:var(--win);font-weight:800;font-size:18px}.ko{color:var(--loss);font-weight:800;font-size:18px}
-.mkt tr.grp td{background:light-dark(#f0f3ef,#182820);font-weight:700;color:var(--mut);font-size:13px}
+.mkt tr.grp td{background:light-dark(#f0f3ef,#222226);font-weight:700;color:var(--mut);font-size:13px}
 .mkt input{width:90px;min-height:34px;font-size:15px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right}
 .mkt td.val{font:700 13px Barlow,system-ui,sans-serif}
 .rdbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
@@ -284,8 +284,9 @@ table.fxl .tm{display:flex;gap:6px;align-items:center}table.fxl .tm img{width:18
 
 <script>
 {
-const VERSION=8;
+const VERSION=9;
 const NEWS=[
+ [9,"Νέα χρώματα: μαύρο & πορτοκαλί (πάντα σκούρο θέμα)."],
  [8,"Για κινητό/iPhone: γρήγορη μπάρα μετάβασης (Αγώνες, Επιλογές, Βαθμολογία, Ομάδες, Αποτελέσματα), πρωταθλήματα σε μία γραμμή που σύρεται, η Ανάλυση αγώνα ανοίγει σε όλη την οθόνη, τακτοποίηση αποδόσεων/«Αξίας». Ελληνικά γράμματα πλέον σε σωστή γραμματοσειρά παντού. Μπορεί να μπει στην οθόνη Αφετηρίας του iPhone."],
  [7,"«Αγώνες ανά αγωνιστική»: διαλέγεις αγωνιστική (‹ › ή λίστα, κουμπί «Τρέχουσα»), βλέπεις και τις παιγμένες με ✓/✗ για κάθε πρόβλεψη (1‑Χ‑2, γκολ 2.5, G/G, κόρνερ, κάρτες) και πόσο έπεσε μέσα η αγωνιστική και η σεζόν. Προβολή «Αναλυτικά» ή «Λίστα», ταξινόμηση ανά ώρα ή πιο σίγουρο φαβορί."],
  [6,"Νέο μοντέλο (δύναμη επίθεσης/άμυνας με διόρθωση αντιπάλων, πρόσφατοι αγώνες βαραίνουν περισσότερο, μοντέλο + αγορά). «Κορυφαίες επιλογές αγωνιστικής»: οι πιο πιθανές επιλογές (1‑Χ‑2, διπλή ευκαιρία, γκολ, G/G, κόρνερ, κάρτες) ανά αγωνιστική ή για όλα τα πρωταθλήματα, με το πόσο έπεσαν μέσα σε προηγούμενες αγωνιστικές. Στην Ανάλυση αγώνα: όλες οι αγορές με πιθανότητα, δίκαιη απόδοση και έλεγχο αξίας. Οι αποδόσεις φυλάγονται και μετά τον αγώνα."],
