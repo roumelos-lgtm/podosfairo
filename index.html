@@ -286,6 +286,13 @@ main .sec.on{display:block}
  .kstrip .kpi b{display:block;font-size:20px}
  .kstrip .kpi span{font-size:12px;line-height:1.2;display:block}
 }
+#tpMode{margin:0 0 10px}
+#tpOddL select{margin:0 2px}
+.why{display:block;color:var(--mut);font-size:13px;line-height:1.4;margin-top:3px;font-weight:400}
+.why b{color:var(--ink);font-weight:600}
+.more .why{font-size:14px}
+#tpTbl .pm{display:none}
+@media(max-width:600px){#tpTbl .pm{display:block;font-size:14px;color:var(--ink);line-height:1.35}.why{font-size:14px}#tpTbl td{vertical-align:top}#tpTbl .pl{font-size:16px}}
 </style>
 </head>
 <body>
@@ -310,11 +317,12 @@ main .sec.on{display:block}
 
 <section class="band sec" id="s-top" data-scr="top"><div class="wrap">
   <h2>Κορυφαίες επιλογές <button class="ib" aria-expanded="false" aria-label="Τι δείχνει αυτό">ⓘ</button></h2>
-  <p class="sub info" hidden>Οι πιο πιθανές επιλογές κατά το μοντέλο, από τη μεγαλύτερη πιθανότητα. Μεγάλη πιθανότητα σημαίνει μικρή απόδοση: παίζεται μόνο αν το πρακτορείο δίνει πάνω από τη «δίκαιη» απόδοση. ⚠ Κόρνερ: στις δοκιμές οι επιλογές πάνω από 70% έβγαιναν αισθητά λιγότερο απ' όσο έλεγε το μοντέλο, γι' αυτό είναι κλειστά από προεπιλογή. G/G: σχεδόν απρόβλεπτο, οι πιθανότητες μένουν κοντά στο ποσοστό του πρωταθλήματος. Το «πόσο έπεσε μέσα» μετράει παλιότερες αγωνιστικές (από την 4η), με πρόβλεψη μόνο από όσα ήξερε το μοντέλο πριν από κάθε αγωνιστική· αν το «κέρδισαν» είναι σταθερά κάτω από το «περίμενε», το μοντέλο είναι υπεραισιόδοξο σε αυτή την κατηγορία.</p>
+  <p class="sub info" hidden>«Γιατί»: πόσες φορές βγήκε το ίδιο στους προηγούμενους αγώνες των δύο ομάδων στη διοργάνωση. Η πιθανότητα βγαίνει από το μοντέλο, που μετράει και τη δύναμη των αντιπάλων, οπότε δεν είναι ο ίδιος αριθμός. «🎯 Απόδοση»: επιλογές με δίκαιη απόδοση μέσα στο εύρος που διαλέγεις (προεπιλογή 1,40–1,70, δηλαδή πιθανότητα περίπου 59%–71%), από το μοντέλο που μετράει όλους τους αγώνες της σεζόν του πρωταθλήματος. Παίζεται μόνο αν το πρακτορείο σου δίνει ίση ή μεγαλύτερη απόδοση από τη «δίκαιη». «⭐ Πιο πιθανές»: Οι πιο πιθανές επιλογές κατά το μοντέλο, από τη μεγαλύτερη πιθανότητα. Μεγάλη πιθανότητα σημαίνει μικρή απόδοση: παίζεται μόνο αν το πρακτορείο δίνει πάνω από τη «δίκαιη» απόδοση. ⚠ Κόρνερ: στις δοκιμές οι επιλογές πάνω από 70% έβγαιναν αισθητά λιγότερο απ' όσο έλεγε το μοντέλο, γι' αυτό είναι κλειστά από προεπιλογή. G/G: σχεδόν απρόβλεπτο, οι πιθανότητες μένουν κοντά στο ποσοστό του πρωταθλήματος. Το «πόσο έπεσε μέσα» μετράει παλιότερες αγωνιστικές (από την 4η), με πρόβλεψη μόνο από όσα ήξερε το μοντέλο πριν από κάθε αγωνιστική· αν το «κέρδισαν» είναι σταθερά κάτω από το «περίμενε», το μοντέλο είναι υπεραισιόδοξο σε αυτή την κατηγορία.</p>
   <p class="sub" id="tpSub"></p>
+  <span class="seg" id="tpMode"></span>
   <div class="tctl"><select id="tpRound" aria-label="Αγωνιστική"></select></div>
   <details class="filt"><summary>⚙ Φίλτρα <span id="tpFsum"></span></summary>
-    <div class="tctl"><span class="seg" id="tpScope" style="margin:0"></span><label>Τουλάχιστον <select id="tpMin" aria-label="Ελάχιστη πιθανότητα"><option value="0.55">55%</option><option value="0.6">60%</option><option value="0.65">65%</option><option value="0.7">70%</option><option value="0.75">75%</option><option value="0.8">80%</option><option value="0.85">85%</option><option value="0.9">90%</option></select></label><label><input type="checkbox" id="tpOne"> Μία ανά αγώνα (η πιο πιθανή)</label></div>
+    <div class="tctl"><span class="seg" id="tpScope" style="margin:0"></span><label id="tpMinL">Τουλάχιστον <select id="tpMin" aria-label="Ελάχιστη πιθανότητα"><option value="0.55">55%</option><option value="0.6">60%</option><option value="0.65">65%</option><option value="0.7">70%</option><option value="0.75">75%</option><option value="0.8">80%</option><option value="0.85">85%</option><option value="0.9">90%</option></select></label><label id="tpOddL">Απόδοση από <select id="tpOmin" aria-label="Απόδοση από"><option value="1.2">1,20</option><option value="1.25">1,25</option><option value="1.3">1,30</option><option value="1.35">1,35</option><option value="1.4">1,40</option><option value="1.45">1,45</option><option value="1.5">1,50</option><option value="1.55">1,55</option><option value="1.6">1,60</option><option value="1.65">1,65</option><option value="1.7">1,70</option><option value="1.75">1,75</option><option value="1.8">1,80</option><option value="1.9">1,90</option><option value="2">2,00</option><option value="2.2">2,20</option><option value="2.5">2,50</option></select> έως <select id="tpOmax" aria-label="Απόδοση έως"><option value="1.2">1,20</option><option value="1.25">1,25</option><option value="1.3">1,30</option><option value="1.35">1,35</option><option value="1.4">1,40</option><option value="1.45">1,45</option><option value="1.5">1,50</option><option value="1.55">1,55</option><option value="1.6">1,60</option><option value="1.65">1,65</option><option value="1.7">1,70</option><option value="1.75">1,75</option><option value="1.8">1,80</option><option value="1.9">1,90</option><option value="2">2,00</option><option value="2.2">2,20</option><option value="2.5">2,50</option></select></label><label><input type="checkbox" id="tpOne"> Μία ανά αγώνα (η πιο πιθανή)</label></div>
     <div class="chips" id="tpMk"></div>
   </details>
   <div id="tpTrack"></div>
@@ -352,8 +360,10 @@ main .sec.on{display:block}
 
 <script>
 {
-const VERSION=10;
+const VERSION=12;
 const NEWS=[
+ [12,"«Γιατί» σε κάθε επιλογή: πόσες φορές βγήκε το ίδιο στους προηγούμενους αγώνες των δύο ομάδων. Το ίδιο και στα «▾ Περισσότερα» κάθε αγώνα. Ελληνικά ονόματα ομάδων σε όλες τις διοργανώσεις."],
+ [11,"Επιλογές: νέο κουμπί «🎯 Απόδοση 1,40–1,70» — προτείνει επιλογές με δίκαιη απόδοση μέσα στο εύρος (αλλάζει από τα ⚙ Φίλτρα), με το πόσο έπεσαν μέσα σε όλη τη σεζόν."],
  [10,"Πιο απλή και ευανάγνωστη: 4 οθόνες (Αγώνες, Επιλογές, Βαθμολογία, Ομάδες) με κουμπιά κάτω στο κινητό, πιο λιτή κάρτα αγώνα με «▾ Περισσότερα», εξηγήσεις πίσω από το ⓘ, φίλτρα επιλογών σε «⚙ Φίλτρα», μεγαλύτερα γράμματα στο κινητό. Διόρθωση: μετά την ανανέωση στοιχείων η σελίδα ακολουθεί την τρέχουσα αγωνιστική."],
  [9,"Νέα χρώματα: μαύρο & πορτοκαλί (πάντα σκούρο θέμα)."],
  [8,"Για κινητό/iPhone: γρήγορη μπάρα μετάβασης (Αγώνες, Επιλογές, Βαθμολογία, Ομάδες, Αποτελέσματα), πρωταθλήματα σε μία γραμμή που σύρεται, η Ανάλυση αγώνα ανοίγει σε όλη την οθόνη, τακτοποίηση αποδόσεων/«Αξίας». Ελληνικά γράμματα πλέον σε σωστή γραμματοσειρά παντού. Μπορεί να μπει στην οθόνη Αφετηρίας του iPhone."],
@@ -419,10 +429,14 @@ function parseEvent(e){
 }
 // Cache: "pf_s_<k>" = standings, "pf_m_<k>_<YYYYMM>" = events of one month.
 // Past months are kept for good (refetched only if they still hold unfinished matches).
+// Greek team names by ESPN id (unknown teams keep the source name)
+const GR={"443":"Παναθηναϊκός","435":"Ολυμπιακός","887":"ΑΕΚ","605":"ΠΑΟΚ","1010":"ΟΦΗ","11553":"Άρης","21969":"Κηφισιά","132429":"Καλαμάτα","11431":"Παναιτωλικός","2575":"Ηρακλής","5276":"Λεβαδειακός","8354":"Αστέρας Τρίπολης","6790":"Ατρόμητος","20043":"Βόλος","359":"Άρσεναλ","382":"Μάντσεστερ Σίτι","331":"Μπράιτον","364":"Λίβερπουλ","357":"Λιντς","337":"Μπρέντφορντ","362":"Άστον Βίλα","361":"Νιούκαστλ","306":"Χαλ","363":"Τσέλσι","349":"Μπόρνμουθ","367":"Τότεναμ","393":"Νότιγχαμ Φόρεστ","368":"Έβερτον","388":"Κόβεντρι","366":"Σάντερλαντ","370":"Φούλαμ","384":"Κρίσταλ Πάλας","373":"Ίπσουιτς","360":"Μάντσεστερ Γιουνάιτεντ","83":"Μπαρτσελόνα","86":"Ρεάλ Μαδρίτης","1068":"Ατλέτικο Μαδρίτης","244":"Μπέτις","243":"Σεβίλλη","93":"Αθλέτικ Μπιλμπάο","102":"Βιγιαρεάλ","89":"Ρεάλ Σοσιεδάδ","96":"Αλαβές","88":"Εσπανιόλ","101":"Ράγιο Βαγιεκάνο","87":"Ρασίνγκ Σανταντέρ","90":"Ντεπορτίβο Λα Κορούνια","97":"Οσασούνα","94":"Βαλένθια","2922":"Χετάφε","85":"Θέλτα","1538":"Λεβάντε","3751":"Έλτσε","99":"Μάλαγα","160":"Παρί Σεν Ζερμέν","176":"Μαρσέιγ","6851":"Παρί FC","167":"Λιόν","174":"Μονακό","169":"Ρεν","166":"Λιλ","273":"Λοριάν","6997":"Μπρεστ","175":"Λανς","2502":"Νις","179":"Τουλούζ","2697":"Λε Μαν","170":"Τρουά","180":"Στρασμπούρ","172":"Οσέρ","7868":"Ανζέ","3236":"Χάβρη","131":"Λεβερκούζεν","126":"Φράιμπουργκ","124":"Ντόρτμουντ","132":"Μπάγερν","11420":"Λειψία","3841":"Άουγκσμπουργκ","10388":"Έλφερσμπεργκ","125":"Άιντραχτ Φρανκφούρτης","7911":"Χόφενχαϊμ","137":"Βέρντερ Βρέμης","122":"Κολωνία","2950":"Μάιντς","134":"Στουτγκάρδη","127":"Αμβούργο","3307":"Πάντερμπορν","133":"Σάλκε","598":"Ουνιόν Βερολίνου","268":"Γκλάντμπαχ","112":"Λάτσιο","110":"Ίντερ","103":"Μίλαν","104":"Ρόμα","2572":"Κόμο","111":"Γιουβέντους","4057":"Φροζινόνε","107":"Μπολόνια","105":"Αταλάντα","114":"Νάπολι","239":"Τορίνο","4007":"Μόντσα","2925":"Κάλιαρι","3263":"Τζένοα","3997":"Σασουόλο","113":"Λέτσε","109":"Φιορεντίνα","118":"Ουντινέζε","17530":"Βενέτσια","115":"Πάρμα","2250":"Σπόρτινγκ Λισαβόνας","432":"Γαλατασαράι","437":"Πόρτο","570":"Μπριζ","436":"Φενέρμπαχτσε","493":"Σαχτάρ Ντόνετσκ","4411":"ΛΑΣΚ Λιντς","510":"Βίκινγκ","2980":"Μπόντο/Γκλιμτ","148":"Αϊντχόφεν","494":"Σλάβια Πράγας","142":"Φέγενορντ","21922":"Σάμπαχ","521":"Σλόβαν Μπρατισλάβας"};
+const grN=t=>{if(t&&GR[t.id]){t.en=t.nm;t.nm=GR[t.id]}return t};
 function cached(k){
   const S=ls.get("pf_s_"+k,null);if(!S)return null;
   const ev=[],seen={};(S.months||[]).forEach(m=>{const o=ls.get(`pf_m_${k}_${m}`,null);if(o)o.ev.forEach(e=>{if(!seen[e.id]){seen[e.id]=1;ev.push(e)}})});
   ev.sort((a,b)=>a.date<b.date?-1:1);
+  ev.forEach(e=>{grN(e.h);grN(e.a)});S.st.forEach(grN);
   return{t:S.t,k,season:S.season,st:S.st,ev:S.start?ev.filter(e=>e.date>=S.start):ev};
 }
 async function load(k,force,progress){
@@ -583,11 +597,26 @@ function picksFor(e,p){
   return L.map(([g,lb,pp,win,od])=>({g,lb,p:pp,win,od:od||null}));
 }
 const isDone=e=>e.done&&e.h.sc!=null;
-function selPicks(e,p,f){let c=picksFor(e,p).filter(x=>f.mk[x.g]&&x.p>=f.min);if(f.one&&c.length)c=[c.reduce((a,b)=>b.p>a.p?b:a)];return c}
+// ---------- why: how often it happened in each team's earlier matches of the season ----------
+function whyTxt(L,e,x){
+  const g=x.g||x.k,ty=x.lb.split(" ")[0],past=id=>L.ev.filter(m=>isDone(m)&&m.date<e.date&&(m.h.id===id||m.a.id===id));
+  const PH=past(e.h.id),PA=past(e.a.id);if(!PH.length||!PA.length)return"";
+  if(g==="res"||g==="dc"){
+    const df=(m,id)=>m.h.id===id?m.h.sc-m.a.sc:m.a.sc-m.h.sc;
+    const K={win:["νίκη",d=>d>0],los:["ήττα",d=>d<0],drw:["ισοπαλία",d=>d===0],nl:["χωρίς ήττα",d=>d>=0],nw:["χωρίς νίκη",d=>d<=0],nd:["χωρίς ισοπαλία",d=>d!==0]};
+    const pr={"1":["win","los"],"Χ":["drw","drw"],"2":["los","win"],"1Χ":["nl","nw"],"Χ2":["nw","nl"],"12":["nd","nd"]}[ty];if(!pr)return"";
+    const one=(P,t,k,hm)=>{const[w,f]=K[k],c=A=>A.filter(m=>f(df(m,t.id))).length,V=P.filter(m=>(m.h.id===t.id)===hm);
+      return `${t.nm}: ${w} σε ${c(P)} από ${P.length}${V.length?` (${hm?"εντός":"εκτός"} ${c(V)}/${V.length})`:""}`};
+    return one(PH,e.h,pr[0],true)+" · "+one(PA,e.a,pr[1],false)}
+  const tot={gl:m=>m.h.sc+m.a.sc,co:m=>m.h.cor==null||m.a.cor==null?null:m.h.cor+m.a.cor,ca:m=>cardsOf(m.h)+cardsOf(m.a)}[g];
+  const one=(P,t)=>{const V=P.filter(m=>x.win(m)!=null);if(!V.length)return"";
+    return `${t.nm}: σε ${V.filter(m=>x.win(m)).length} από ${V.length} αγώνες${tot?` (μέσος όρος ${n1(V.reduce((a,m)=>a+tot(m),0)/V.length)})`:""}`};
+  return [one(PH,e.h),one(PA,e.a)].filter(Boolean).join(" · ")}
+function selPicks(e,p,f){let c=picksFor(e,p).filter(x=>f.mk[x.g]&&x.p>=f.min&&x.p<=(f.max||1));if(f.one&&c.length)c=[c.reduce((a,b)=>b.p>a.p?b:a)];return c}
 function curRoundIdx(R){const i=R.findIndex(r=>r.filter(e=>!isDone(e)).length*2>r.length);return i<0?R.length-1:i}
 const rLabel=(r,i)=>{const a=new Date(r.core[0]).toISOString(),b=new Date(r.core[r.core.length-1]).toISOString();return `Αγωνιστική ${i+1} · ${fmtDM(a)}${fmtDM(a)!==fmtDM(b)?"–"+fmtDM(b):""}`};
 const fmtDM=iso=>new Date(iso).toLocaleDateString("el-GR",{day:"numeric",month:"numeric",timeZone:"Europe/Athens"});
-const TP=Object.assign({all:false,min:0.7,one:true,mk:{res:1,dc:1,gl:1,gg:1,co:0,ca:1},round:null},ls.get("pf_tp",{}));
+const TP=Object.assign({all:false,min:0.7,one:true,mk:{res:1,dc:1,gl:1,gg:1,co:0,ca:1},round:null,mode:"top",omin:1.4,omax:1.7},ls.get("pf_tp",{}));
 const tpSave=()=>{const c=Object.assign({},TP);delete c.round;delete c.rk;delete c.man;ls.set("pf_tp",c)};
 // picks of one round (predictions made with what was known before the round started)
 function roundRows(L,rd,f){const F=getFit(L,rd.start);const out=[];
@@ -600,8 +629,11 @@ function track(L,upto,f){const R=roundsOf(L),T={n:0,w:0,ep:0,g:{}};
 function renderTop(){
   if(!DATA)return;
   $("tpScope").innerHTML=[[false,"Αυτό το πρωτάθλημα"],[true,"Όλα τα πρωταθλήματα"]].map(([v,n])=>`<button data-all="${v?1:0}" aria-pressed="${TP.all===v}">${n}</button>`).join("");
+  const OM=TP.mode==="odds",F=OM?Object.assign({},TP,{min:1/TP.omax-1e-9,max:1/TP.omin+1e-9}):TP,on2=v=>n2(v);
+  $("tpMode").innerHTML=[["top","⭐ Πιο πιθανές"],["odds",`🎯 Απόδοση ${on2(TP.omin)}–${on2(TP.omax)}`]].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${TP.mode===k}">${n}</button>`).join("");
+  $("tpOmin").value=String(TP.omin);$("tpOmax").value=String(TP.omax);$("tpMinL").hidden=OM;$("tpOddL").hidden=!OM;
   $("tpMin").value=String(TP.min);$("tpOne").checked=TP.one;
-  $("tpFsum").textContent=`· ${TP.all?"όλα τα πρωταθλήματα":"αυτό το πρωτάθλημα"} · από ${pc(TP.min)}${TP.one?" · μία ανά αγώνα":""}`;
+  $("tpFsum").textContent=`· ${TP.all?"όλα τα πρωταθλήματα":"αυτό το πρωτάθλημα"} · ${OM?`απόδοση ${on2(TP.omin)}–${on2(TP.omax)}`:"από "+pc(TP.min)}${TP.one?" · μία ανά αγώνα":""}`;
   $("tpRound").parentElement.hidden=!!TP.all;
   $("tpMk").innerHTML=MK_G.map(([g,n])=>`<label class="chip"><input type="checkbox" data-g="${g}" ${TP.mk[g]?"checked":""}> ${n}</label>`).join("");
   let rows=[],tr={n:0,w:0,ep:0,g:{}},past=false,missing=[];
@@ -612,12 +644,12 @@ function renderTop(){
     if(!TP.man||TP.round==null||TP.round>=R.length||TP.round<0){TP.round=ci;TP.man=false}
     $("tpRound").hidden=false;
     $("tpRound").innerHTML=R.map((r,i)=>i<=ci+2?`<option value="${i}" ${i===TP.round?"selected":""}>${esc(rLabel(r,i))}${i===ci?" (τρέχουσα)":i<ci?" (παιγμένη)":""}</option>`:"").join("");
-    rows=R[TP.round]?roundRows(L,R[TP.round],TP):[];past=TP.round<ci;
-    addT(track(L,Math.min(TP.round,ci),TP));
+    rows=R[TP.round]?roundRows(L,R[TP.round],F):[];past=TP.round<ci;
+    addT(track(L,Math.min(TP.round,ci),F));
   }else{
     $("tpRound").hidden=true;
     LEAGUES.forEach(([k])=>{const L=k===DATA.k?DATA:cached(k);if(!L){missing.push(k);return}
-      const R=roundsOf(L),ci=curRoundIdx(R);if(R[ci])rows.push(...roundRows(L,R[ci],TP));addT(track(L,ci,TP))});
+      const R=roundsOf(L),ci=curRoundIdx(R);if(R[ci])rows.push(...roundRows(L,R[ci],F));addT(track(L,ci,F))});
   }
   rows.sort((a,b)=>b.x.p-a.x.p);const shown=rows.slice(0,60);
   const lgN=k=>LEAGUES.find(l=>l[0]===k)[1];
@@ -625,15 +657,19 @@ function renderTop(){
   $("tpTrack").innerHTML=(missing.length?`<div class="msg" style="margin-bottom:10px">Λείπουν στοιχεία για: ${missing.map(lgN).join(", ")}. <button class="mbtn" id="tpLoad">Φόρτωσε όλα τα πρωταθλήματα</button></div>`:"")+
     (tr.n?`<div class="trk"><b>Πόσο έπεσε μέσα μέχρι τώρα, με αυτά τα φίλτρα:</b> ${g2(tr)}.<details><summary>Ανά κατηγορία</summary><table><thead><tr><th class="t">Κατηγορία</th><th>Επιλογές</th><th>Κέρδισαν</th><th>Περίμενε</th></tr></thead><tbody>${MK_G.filter(([g])=>tr.g[g]).map(([g,n])=>{const v=tr.g[g];return `<tr><td class="t">${n}</td><td>${v.n}</td><td>${pc(v.w/v.n)}</td><td>${pc(v.ep/v.n)}</td></tr>`}).join("")}</tbody></table></details>
       <small>Μέτρηση σε παλιότερες αγωνιστικές (από την 4η), με πρόβλεψη μόνο από όσα ήξερε το μοντέλο πριν από κάθε αγωνιστική. Αν το «κέρδισαν» είναι σταθερά κάτω από το «περίμενε», το μοντέλο είναι υπεραισιόδοξο σε αυτή την κατηγορία.</small></div>`:"");
-  $("tpTbl").innerHTML=shown.length?`<thead><tr><th>Πιθ.</th><th class="t">Επιλογή</th><th class="t">Αγώνας</th><th class="hide-s">Ημέρα</th><th>Δίκαιη</th><th class="hide-s">DK</th>${past?"<th>Έβγε;</th>":""}</tr></thead><tbody>`+
-    shown.map(({k,e,x})=>{const w=isDone(e)?x.win(e):null;const val=x.od?x.p*x.od-1:null;
-      return `<tr class="row" tabindex="0" data-e="${esc(e.id)}" data-k="${esc(k)}"><td><span class="pbar"><i style="width:${x.p*100}%"></i></span><b>${pc(x.p)}</b></td><td class="t">${esc(x.lb)}</td><td class="t">${TP.all?`<small class="lg">${esc(lgN(k))}</small> `:""}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` <b>${e.h.sc}‑${e.a.sc}</b>`:""}</td><td class="hide-s">${esc(fmtD(e.date))} ${esc(fmtT(e.date))}</td><td>${n2(1/x.p)}</td><td class="hide-s">${x.od?`${n2(x.od)} <span class="val ${val>0?"pos":"neg"}">${val>0?"+":""}${n1(val*100)}%</span>`:"—"}</td>${past?`<td>${w==null?"—":w?'<span class="ok">✓</span>':'<span class="ko">✗</span>'}</td>`:""}</tr>`}).join("")+"</tbody>"
+  const LL={};
+  $("tpTbl").innerHTML=shown.length?`<thead><tr><th>Πιθ.</th><th class="t">Επιλογή</th><th class="t hide-s">Αγώνας</th><th class="hide-s">Ημέρα</th><th>${OM?"Απόδοση":"Δίκαιη"}</th><th class="hide-s">DK</th>${past?"<th>Έβγε;</th>":""}</tr></thead><tbody>`+
+    shown.map(({k,e,x})=>{const w=isDone(e)?x.win(e):null;const val=x.od?x.p*x.od-1:null,wy=whyTxt(LL[k]=LL[k]||(k===DATA.k?DATA:cached(k)),e,x);
+      return `<tr class="row" tabindex="0" data-e="${esc(e.id)}" data-k="${esc(k)}"><td><span class="pbar"><i style="width:${x.p*100}%"></i></span><b>${pc(x.p)}</b></td><td class="t"><b class="pl">${esc(x.lb)}</b><span class="pm">${TP.all?`${esc(lgN(k))} · `:""}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` ${e.h.sc}‑${e.a.sc}`:""}<br>${esc(fmtD(e.date))} ${esc(fmtT(e.date))}</span>${wy?`<small class="why"><b>Γιατί:</b> ${esc(wy)}</small>`:""}</td><td class="t hide-s">${TP.all?`<small class="lg">${esc(lgN(k))}</small> `:""}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` <b>${e.h.sc}‑${e.a.sc}</b>`:""}</td><td class="hide-s">${esc(fmtD(e.date))} ${esc(fmtT(e.date))}</td><td>${OM?`<b>${n2(1/x.p)}</b>`:n2(1/x.p)}</td><td class="hide-s">${x.od?`${n2(x.od)} <span class="val ${val>0?"pos":"neg"}">${val>0?"+":""}${n1(val*100)}%</span>`:"—"}</td>${past?`<td>${w==null?"—":w?'<span class="ok">✓</span>':'<span class="ko">✗</span>'}</td>`:""}</tr>`}).join("")+"</tbody>"
     :`<tbody><tr><td class="t">Καμία επιλογή με αυτά τα φίλτρα. Κατέβασε την ελάχιστη πιθανότητα ή άνοιξε κι άλλες κατηγορίες.</td></tr></tbody>`;
-  $("tpSub").textContent=TP.all?"Τρέχουσα αγωνιστική κάθε διοργάνωσης.":past?"Παιγμένη αγωνιστική: δες τι προέβλεπε το μοντέλο και τι βγήκε.":"";
+  $("tpSub").textContent=(OM?`Επιλογές με δίκαιη απόδοση ${on2(TP.omin)}–${on2(TP.omax)} (πιθανότητα ${pc(1/TP.omax)}–${pc(1/TP.omin)}). `:"")+(TP.all?"Τρέχουσα αγωνιστική κάθε διοργάνωσης.":past?"Παιγμένη αγωνιστική: δες τι προέβλεπε το μοντέλο και τι βγήκε.":"");
 }
 $("tpScope").addEventListener("click",e=>{const b=e.target.closest("[data-all]");if(!b)return;TP.all=b.dataset.all==="1";tpSave();renderTop()});
 $("tpRound").addEventListener("change",e=>{TP.round=+e.target.value;TP.man=true;renderTop()});
 $("tpMin").addEventListener("change",e=>{TP.min=+e.target.value;tpSave();renderTop()});
+$("tpMode").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;TP.mode=b.dataset.mode;tpSave();renderTop()});
+$("tpOmin").addEventListener("change",e=>{TP.omin=+e.target.value;if(TP.omin>TP.omax)TP.omax=TP.omin;tpSave();renderTop()});
+$("tpOmax").addEventListener("change",e=>{TP.omax=+e.target.value;if(TP.omax<TP.omin)TP.omin=TP.omax;tpSave();renderTop()});
 $("tpOne").addEventListener("change",e=>{TP.one=e.target.checked;tpSave();renderTop()});
 $("tpMk").addEventListener("change",e=>{const c=e.target.closest("[data-g]");if(!c)return;TP.mk[c.dataset.g]=c.checked?1:0;tpSave();renderTop()});
 $("tpTbl").addEventListener("click",e=>{const r=e.target.closest("tr.row[data-e]");if(r){openMatch(r.dataset.e,r.dataset.k);$("cls").focus()}});
@@ -705,6 +741,7 @@ function renderRound(){
       <div class="mrow"><span class="ml">Φόρμα (πιο πρόσφατος δεξιά) · θέση</span><div class="fm"><span>${esc(e.h.nm)}${th?` · ${th.pos}η, ${th.pts} β.`:""}</span>${formHtml(e.h.form)}</div><div class="fm"><span>${esc(e.a.nm)}${ta?` · ${ta.pos}η, ${ta.pts} β.`:""}</span>${formHtml(e.a.form)}</div></div>
       <div class="mrow"><span class="ml">Αναμενόμενα</span>${xt}</div>
       ${mpB.length?`<div class="mrow"><span class="ml">Κόρνερ & κάρτες</span><div class="chips2">${chipsHtml(e,mpB)}</div></div>`:""}
+      <div class="mrow"><span class="ml">Γιατί (αγώνες της σεζόν μέχρι τότε)</span>${mp.map(x=>{const y=whyTxt(L,e,x);return y?`<div class="why"><b>${esc(x.lb)}</b> — ${esc(y)}</div>`:""}).join("")}</div>
       ${mk||!dn?`<div class="mrow"><span class="ml">Αποδόσεις</span><div class="cap">${mk||"Χωρίς αποδόσεις από την πηγή."}</div></div>`:""}
       ${dn?"":`<div class="odds">${ps.map((p,j)=>`<label>${["1","Χ","2"][j]} · δίκαιη ${n2(1/p)}<input inputmode="decimal" placeholder="${bk?esc(n2(bk[j])):"απόδοση"}" data-id="${esc(id)}" data-j="${j}" data-p="${p}" data-b="${bk?bk[j]:""}" value="${esc(u[j])}" aria-label="Απόδοση πρακτορείου για ${["1","Χ","2"][j]}"><span class="val" data-v></span></label>`).join("")}</div>`}
     </div></div>`}).join("");
@@ -844,7 +881,7 @@ function openMatch(eid,k){
   const h2h=L.ev.filter(x=>isDone(x)&&x.id!==e.id&&((x.h.id===e.h.id&&x.a.id===e.a.id)||(x.h.id===e.a.id&&x.a.id===e.h.id)));
   const pk=picksFor(e,m);
   const mkTable=MK_G.map(([g,gn])=>{const rows=pk.filter(x=>x.g===g);if(!rows.length)return"";
-    return `<tr class="grp"><td class="t" colspan="${isDone(e)?6:5}">${gn}</td></tr>`+rows.map(x=>{const key=`${L.k}|${e.id}|${x.lb}`,u=odds[key]||"",w=isDone(e)?x.win(e):null;
+    return `<tr class="grp"><td class="t" colspan="${isDone(e)?6:5}">${gn}</td></tr>`+rows.map(x=>{const key=`${L.k}|${e.id}|${x.lb}`,u=odds[key]??odds[key.replace(e.h.nm,e.h.en||e.h.nm).replace(e.a.nm,e.a.en||e.a.nm)]??"",w=isDone(e)?x.win(e):null;
       return `<tr><td class="t">${esc(x.lb)}</td><td><span class="pbar"><i style="width:${x.p*100}%"></i></span>${pc(x.p)}</td><td>${n2(1/x.p)}</td><td><input class="oin" inputmode="decimal" placeholder="${x.od?esc(n2(x.od)):"απόδοση"}" data-key="${esc(key)}" data-p="${x.p}" data-b="${x.od||""}" value="${esc(u)}" aria-label="Απόδοση για ${esc(x.lb)}"></td><td class="val" data-v></td>${isDone(e)?`<td>${w==null?"—":w?'<span class="ok">✓</span>':'<span class="ko">✗</span>'}</td>`:""}</tr>`}).join("")}).join("");
   const mk=m.mk?`<div class="cap">Μοντέλο μόνο: ${pc(m.m.p1)} · ${pc(m.m.px)} · ${pc(m.m.p2)} — Αγορά (${esc(e.o.by||"DK")} ${[e.o.h,e.o.d,e.o.a].map(n2).join(" · ")}): ${pc(m.mk.p1)} · ${pc(m.mk.px)} · ${pc(m.mk.p2)}. Η μπάρα είναι ο μέσος όρος τους.</div>`:`<div class="cap">Χωρίς αποδόσεις αγοράς: η μπάρα είναι μόνο το μοντέλο.</div>`;
   $("card").className="card wide";
