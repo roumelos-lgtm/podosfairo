@@ -325,6 +325,7 @@ details.seas{margin-top:0;display:block}.seas summary{font-size:15px}.seas .sl{d
 .lgl label{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:52px;cursor:pointer}
 .lgl input{width:22px;height:22px;accent-color:var(--pitch);flex:none}.lgl small{display:block;color:var(--mut);font-size:13px}
 @media(max-width:600px){.tabw .tabs{margin-right:0;padding-right:4px}.lgl{grid-template-columns:1fr;gap:6px}}
+.lgh{margin:16px 0 0;font-size:16px;color:var(--pitch)}.lgq{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.grp td{background:var(--bg);text-align:left}
 </style>
 </head>
 <body>
@@ -393,8 +394,9 @@ details.seas{margin-top:0;display:block}.seas summary{font-size:15px}.seas .sl{d
 
 <script>
 {
-const VERSION=14;
+const VERSION=15;
 const NEWS=[
+ [15,"12 ακόμα πρωταθλήματα (25 σύνολο): Βέλγιο, Σκωτία, Δανία, Β΄ κατηγορίες Ισπανίας, Ιταλίας, Γερμανίας και Γαλλίας, Γ΄ Αγγλίας, Βραζιλία, Αργεντινή, Μεξικό, Σαουδική Αραβία. Στο «＋» είναι σε ομάδες. Όταν μια σεζόν μόλις ξεκινά, δεν βγάζει επιλογές μέχρι να μαζευτούν αγώνες."],
  [14,"6 νέες διοργανώσεις: Europa League, Conference League, Championship (Αγγλία), Ολλανδία, Πορτογαλία, Τουρκία. Με το κουμπί «＋» δίπλα στα πρωταθλήματα διαλέγεις ποια θα βλέπεις."],
  [13,"Πιο άνετη στο iPhone: μικρότερη κεφαλίδα, κουμπιά σε μία γραμμή, το «Γιατί» με μία γραμμή ανά ομάδα, στις «Ομάδες» το όνομα μένει σταθερό όσο σέρνεις τις στήλες. Ίδιο ποσοστό παντού για τον ίδιο αγώνα. «Over 9.5» αντί για «O9.5»."],
  [12,"«Γιατί» σε κάθε επιλογή: πόσες φορές βγήκε το ίδιο στους προηγούμενους αγώνες των δύο ομάδων. Το ίδιο και στα «▾ Περισσότερα» κάθε αγώνα. Ελληνικά ονόματα ομάδων σε όλες τις διοργανώσεις."],
@@ -410,8 +412,9 @@ const NEWS=[
  [2,"Ζωντανά στοιχεία από ESPN, χωρίς κλειδί. Νέα πρωταθλήματα: Super League, Ligue 1, Champions League. Δικό μας μοντέλο πιθανοτήτων (Poisson), αποδόσεις DraftKings, φόρμα 5 αγώνων, σήματα ομάδων."],
  [1,"Πρώτη έκδοση με σταθερά στοιχεία της 4/12/2026."]
 ];
-const LEAGUES=[["gre.1","Super League"],["eng.1","Premier League"],["esp.1","La Liga"],["ita.1","Serie A"],["ger.1","Bundesliga"],["fra.1","Ligue 1"],["uefa.champions","Champions League"],["uefa.europa","Europa League"],["uefa.europa.conf","Conference League"],["eng.2","Championship"],["ned.1","Ολλανδία"],["por.1","Πορτογαλία"],["tur.1","Τουρκία"]];
-const LGSUB={"gre.1":"Ελλάδα","eng.1":"Αγγλία","esp.1":"Ισπανία","ita.1":"Ιταλία","ger.1":"Γερμανία","fra.1":"Γαλλία","uefa.champions":"Ευρώπη","uefa.europa":"Ευρώπη","uefa.europa.conf":"Ευρώπη","eng.2":"Αγγλία, Β΄ κατηγορία","ned.1":"Eredivisie","por.1":"Liga Portugal","tur.1":"Süper Lig"};
+const LEAGUES=[["gre.1","Super League"],["eng.1","Premier League"],["esp.1","La Liga"],["ita.1","Serie A"],["ger.1","Bundesliga"],["fra.1","Ligue 1"],["uefa.champions","Champions League"],["uefa.europa","Europa League"],["uefa.europa.conf","Conference League"],["eng.2","Championship"],["ned.1","Ολλανδία"],["por.1","Πορτογαλία"],["tur.1","Τουρκία"],["bel.1","Βέλγιο"],["sco.1","Σκωτία"],["den.1","Δανία"],["esp.2","Ισπανία Β΄"],["ita.2","Ιταλία Β΄"],["ger.2","Γερμανία Β΄"],["fra.2","Γαλλία Β΄"],["eng.3","Αγγλία Γ΄"],["bra.1","Βραζιλία"],["arg.1","Αργεντινή"],["mex.1","Μεξικό"],["ksa.1","Σ. Αραβία"]];
+const LGGR=[["Βασικά",["gre.1","eng.1","esp.1","ita.1","ger.1","fra.1","uefa.champions"]],["Ευρώπη",["uefa.europa","uefa.europa.conf","ned.1","por.1","tur.1","bel.1","sco.1","den.1"]],["Μικρότερες κατηγορίες",["eng.2","eng.3","esp.2","ita.2","ger.2","fra.2"]],["Εκτός Ευρώπης",["bra.1","arg.1","mex.1","ksa.1"]]];
+const LGSUB={"gre.1":"Ελλάδα","eng.1":"Αγγλία","esp.1":"Ισπανία","ita.1":"Ιταλία","ger.1":"Γερμανία","fra.1":"Γαλλία","uefa.champions":"Ευρώπη","uefa.europa":"Ευρώπη","uefa.europa.conf":"Ευρώπη","eng.2":"Αγγλία, Β΄ κατηγορία","ned.1":"Eredivisie","por.1":"Liga Portugal","tur.1":"Süper Lig","bel.1":"Pro League","sco.1":"Premiership","den.1":"Superliga","esp.2":"LaLiga 2","ita.2":"Serie B","ger.2":"2. Bundesliga","fra.2":"Ligue 2","eng.3":"League One","bra.1":"Série A","arg.1":"Liga Profesional","mex.1":"Liga MX","ksa.1":"Saudi Pro League"};
 const LGNOTE={"uefa.europa.conf":"⚠ Εδώ οι προβλέψεις είναι λιγότερο αξιόπιστες: κάθε ομάδα έχει μόνο 6 αγώνες στη φάση αυτή."};
 const API="https://site.api.espn.com/apis";
 const TTL=30*60*1000;
@@ -439,13 +442,18 @@ function showTab(){const t=$("tabs"),b=t.querySelector('[aria-selected="true"]')
 function openLeagues(){
   $("card").className="card";
   $("card").innerHTML=`<button class="close" id="cls" aria-label="Κλείσιμο">×</button><h3 id="dlgT">Ποια πρωταθλήματα θέλεις;</h3><p class="sub">Τσέκαρε όσα θέλεις να βλέπεις πάνω και στις Επιλογές. Το θυμάται σε αυτή τη συσκευή.</p>
-  <div class="lgl">${LEAGUES.map(([k,n])=>`<label><input type="checkbox" data-lg="${k}" ${HID.includes(k)?"":"checked"}><span><b>${esc(n)}</b><small>${esc(LGSUB[k]||"")}</small></span></label>`).join("")}</div><p class="sub" id="lgMsg" role="status"></p>`;
+  <div class="lgq"><button class="mbtn" data-lgq="all">Όλα</button><button class="mbtn" data-lgq="main">Μόνο τα βασικά</button></div>
+  ${LGGR.map(([g,K])=>`<h4 class="lgh">${g}</h4><div class="lgl">${K.map(k=>`<label><input type="checkbox" data-lg="${k}" ${HID.includes(k)?"":"checked"}><span><b>${esc(LEAGUES.find(l=>l[0]===k)[1])}</b><small>${esc(LGSUB[k]||"")}</small></span></label>`).join("")}</div>`).join("")}<p class="sub" id="lgMsg" role="status"></p>`;
   $("dlg").classList.add("on");$("cls").focus()}
 $("lgAdd").addEventListener("click",openLeagues);
 $("card").addEventListener("change",e=>{const c=e.target.closest("[data-lg]");if(!c)return;const k=c.dataset.lg;
   if(!c.checked&&visL().length===1){c.checked=true;$("lgMsg").textContent="Πρέπει να μείνει τουλάχιστον ένα πρωτάθλημα.";return}
-  $("lgMsg").textContent="";HID=HID.filter(x=>x!==k);if(!c.checked)HID.push(k);ls.set("pf_hid",HID);
-  if(HID.includes(cur)){cur=visL()[0][0];ls.set("pf_league",cur);drawTabs();go(false)}else{drawTabs();renderTop()}});
+  $("lgMsg").textContent="";HID=HID.filter(x=>x!==k);if(!c.checked)HID.push(k);hidDone()});
+$("card").addEventListener("click",e=>{const b=e.target.closest("[data-lgq]");if(!b)return;
+  HID=b.dataset.lgq==="all"?[]:LEAGUES.map(l=>l[0]).filter(k=>!LGGR[0][1].includes(k));
+  $("lgMsg").textContent="";document.querySelectorAll("[data-lg]").forEach(c=>c.checked=!HID.includes(c.dataset.lg));hidDone()});
+function hidDone(){ls.set("pf_hid",HID);
+  if(HID.includes(cur)){cur=visL()[0][0];ls.set("pf_league",cur);drawTabs();go(false)}else{drawTabs();renderTop()}}
 drawTabs();
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;cur=b.dataset.k;ls.set("pf_league",cur);go(false)});
 $("refresh").addEventListener("click",()=>go(true));
@@ -455,11 +463,13 @@ async function getJ(u){const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r
 const ym=d=>""+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0");
 function amToDec(s){if(s==null||s==="")return null;const v=parseFloat(String(s).replace("+",""));if(!isFinite(v)||v===0)return null;return v>0?1+v/100:1+100/Math.abs(v)}
 function parseStandings(s){
-  const ch=(s.children||[])[0];if(!ch)return[];
-  return (ch.standings.entries||[]).map(e=>{const st={};(e.stats||[]).forEach(x=>st[x.name]=x.value);const t=e.team||{};
+  const chs=s.children||[],out=[];
+  chs.forEach(ch=>{const L=((ch.standings||{}).entries||[]).map(e=>{const st={};(e.stats||[]).forEach(x=>st[x.name]=x.value);const t=e.team||{};
     return{id:t.id,nm:t.displayName||t.name,ab:t.abbreviation,logo:(t.logos&&t.logos[0]&&t.logos[0].href)||"",
       p:st.gamesPlayed|0,w:st.wins|0,d:st.ties|0,l:st.losses|0,gf:st.pointsFor|0,ga:st.pointsAgainst|0,pts:st.points|0,rank:st.rank|0,
       note:e.note?{c:e.note.color,t:e.note.description}:null}}).sort((a,b)=>(a.rank||99)-(b.rank||99));
+    L.forEach((t,i)=>{if(out.some(x=>x.id===t.id))return;t.pos=i+1;if(chs.length>1)t.g=String(ch.name||"").replace(/^Group /,"Όμιλος ");out.push(t)})});
+  return out;
 }
 function parseEvent(e){
   const c=(e.competitions||[])[0]||{};const det=c.details||[];
@@ -477,49 +487,55 @@ function parseEvent(e){
       const tt=od.total||{},ov=tt.over&&(tt.over.close||tt.over.open),un=tt.under&&(tt.under.close||tt.under.open);
       if(ov&&un&&ov.line){const tl=parseFloat(String(ov.line).replace(/[^0-9.]/g,"")),to=amToDec(ov.odds),tu=amToDec(un.odds);if(tl&&to&&tu){o.tl=tl;o.to=to;o.tu=tu}}}}
   const ty=(e.status&&e.status.type)||{};
-  return{id:e.id,date:e.date,st:ty.state,done:!!ty.completed,det:ty.shortDetail||ty.description||"",h:side("home"),a:side("away"),o};
+  return{id:e.id,date:e.date,st:ty.state,done:!!ty.completed,det:ty.shortDetail||ty.description||"",h:side("home"),a:side("away"),o,ph:e.season?`${e.season.year||""}|${e.season.slug||""}`:""};
 }
-// Cache: "pf_s_<k>" = standings, "pf_n_<k>_<YYYYMM>" = events of one month.
+// Cache: "pf_s_<k>" = standings, "pf_a_<k>_<YYYYMM>" = events of one month.
 // Past months are kept for good (refetched only if they still hold unfinished matches).
 // Greek team names by ESPN id (unknown teams keep the source name)
-const GR={"1929":"Μπενφίκα","622":"Φερεντσβάρος","147":"Ναϊμέγκεν","5807":"Ουνιόν Σεν Ζιλουάζ","140":"Άλκμααρ","1895":"Μπεσίκτας","2790":"Ζάλτσμπουργκ","441":"Άντερλεχτ","11706":"Βικτόρια Πλζεν","256":"Σέλτικ","490":"Λέφσκι Σόφιας","597":"Ντιναμό Ζάγκρεμπ","21615":"Τορεένσε","3362":"Τσέλιε","617":"Ομόνοια","11505":"Γιαγκελόνια","2990":"Λεχ Πόζναν","433":"Σπάρτα Πράγας","3746":"Στουρμ Γκρατς","987":"Λίλεστρομ","13083":"Χάποελ Μπερ Σεβά","20024":"Αραράτ-Αρμένια","7672":"Λουγκάνο","936":"Σεν Τρουντέν","997":"Τραμπζονσπόρ","152":"Τβέντε","3101":"Νόρτζιλαντ","909":"Κοπεγχάγη","2290":"Ερυθρός Αστέρας","3611":"Γάνδη","2994":"Μπράγκα","8089":"Ουνιβερσιτατέα Κραϊόβα","620":"Μπραν","139":"Άγιαξ","7853":"Άαρχους","572":"Μίντιλαντ","7922":"Γιάμπλονετς","21943":"Εγκνάτια","10834":"ΤΣΣΚΑ Σόφιας","262":"Χαρτς","20301":"Μιάλμπι","489":"Χάιντουκ Σπλιτ","19246":"Ρίγα","2528":"Καϊράτ Αλμάτι","20025":"Ιμπέρια 1999","20703":"Ίντερ Εσκάλδες","22281":"Πάφος","3024":"Τουν","20710":"Μπόρατς Μπάνια Λούκα","20028":"Κάουνο Ζαλγκίρις","17856":"Λίνκολν Ρεντ Ιμπς","8169":"Κουόπιο","146":"Χέρενφεεν","143":"Φορτούνα Σίταρντ","145":"Γκρόνινγκεν","3706":"Γκόου Αχέντ Ιγκλς","2566":"Εξέλσιορ","3736":"Καμπούρ","153":"Ουτρέχτη","2565":"Ζβόλε","151":"Σπάρτα Ρότερνταμ","3735":"Τέλσταρ","2726":"Άντο Ντεν Χάαγκ","156":"Βίλεμ ΙΙ","12215":"Σάντα Κλάρα","3699":"Ζιλ Βισέντε","15784":"Αρόουκα","21607":"Ακαντέμικο Βιζέου","21613":"Αλβέρκα","12698":"Φαμαλικάο","3472":"Νασιονάλ","3696":"Μορεϊρένσε","5309":"Βιτόρια Γκιμαράες","21610":"Εστρέλα Αμαδόρα","3822":"Ρίο Άβε","21581":"Κάσα Πία","552":"Μαρίτιμο","12216":"Εστορίλ","132335":"Άμεντ","995":"Κοτζαελίσπορ","6870":"Κασίμπασα","7914":"Μπασάκσεχιρ","7656":"Ρίζεσπορ","789":"Γκιόζτεπε","996":"Γκεντσλέρμπιρλιγκι","7648":"Κόνιασπορ","132334":"Τσόρουμ","19267":"Ερζουρούμ","9078":"Αλάνιασπορ","11429":"Σάμσουνσπορ","20070":"Γκαζιαντέπ","20729":"Εγιούπσπορ","369":"Μίντλεσμπρο","380":"Γουλβς","383":"Γουέστ Μπρομ","336":"Στόουκ","392":"Μπέρμιγχαμ","376":"Σαουθάμπτον","318":"Σουόνσι","371":"Γουέστ Χαμ","381":"Νόριτς","398":"Σέφιλντ Γιουνάιτεντ","334":"ΚΠΡ","352":"Ρέξαμ","358":"Μπόλτον","385":"Πόρτσμουθ","365":"Μπλάκμπερν","347":"Κάρντιφ","372":"Τσάρλτον","391":"Μίλγουολ","314":"Λίνκολν","395":"Γουότφορντ","374":"Ντέρμπι","333":"Μπρίστολ Σίτι","379":"Μπέρνλι","394":"Πρέστον","443":"Παναθηναϊκός","435":"Ολυμπιακός","887":"ΑΕΚ","605":"ΠΑΟΚ","1010":"ΟΦΗ","11553":"Άρης","21969":"Κηφισιά","132429":"Καλαμάτα","11431":"Παναιτωλικός","2575":"Ηρακλής","5276":"Λεβαδειακός","8354":"Αστέρας Τρίπολης","6790":"Ατρόμητος","20043":"Βόλος","359":"Άρσεναλ","382":"Μάντσεστερ Σίτι","331":"Μπράιτον","364":"Λίβερπουλ","357":"Λιντς","337":"Μπρέντφορντ","362":"Άστον Βίλα","361":"Νιούκαστλ","306":"Χαλ","363":"Τσέλσι","349":"Μπόρνμουθ","367":"Τότεναμ","393":"Νότιγχαμ Φόρεστ","368":"Έβερτον","388":"Κόβεντρι","366":"Σάντερλαντ","370":"Φούλαμ","384":"Κρίσταλ Πάλας","373":"Ίπσουιτς","360":"Μάντσεστερ Γιουνάιτεντ","83":"Μπαρτσελόνα","86":"Ρεάλ Μαδρίτης","1068":"Ατλέτικο Μαδρίτης","244":"Μπέτις","243":"Σεβίλλη","93":"Αθλέτικ Μπιλμπάο","102":"Βιγιαρεάλ","89":"Ρεάλ Σοσιεδάδ","96":"Αλαβές","88":"Εσπανιόλ","101":"Ράγιο Βαγιεκάνο","87":"Ρασίνγκ Σανταντέρ","90":"Ντεπορτίβο Λα Κορούνια","97":"Οσασούνα","94":"Βαλένθια","2922":"Χετάφε","85":"Θέλτα","1538":"Λεβάντε","3751":"Έλτσε","99":"Μάλαγα","160":"Παρί Σεν Ζερμέν","176":"Μαρσέιγ","6851":"Παρί FC","167":"Λιόν","174":"Μονακό","169":"Ρεν","166":"Λιλ","273":"Λοριάν","6997":"Μπρεστ","175":"Λανς","2502":"Νις","179":"Τουλούζ","2697":"Λε Μαν","170":"Τρουά","180":"Στρασμπούρ","172":"Οσέρ","7868":"Ανζέ","3236":"Χάβρη","131":"Λεβερκούζεν","126":"Φράιμπουργκ","124":"Ντόρτμουντ","132":"Μπάγερν","11420":"Λειψία","3841":"Άουγκσμπουργκ","10388":"Έλφερσμπεργκ","125":"Άιντραχτ Φρανκφούρτης","7911":"Χόφενχαϊμ","137":"Βέρντερ Βρέμης","122":"Κολωνία","2950":"Μάιντς","134":"Στουτγκάρδη","127":"Αμβούργο","3307":"Πάντερμπορν","133":"Σάλκε","598":"Ουνιόν Βερολίνου","268":"Γκλάντμπαχ","112":"Λάτσιο","110":"Ίντερ","103":"Μίλαν","104":"Ρόμα","2572":"Κόμο","111":"Γιουβέντους","4057":"Φροζινόνε","107":"Μπολόνια","105":"Αταλάντα","114":"Νάπολι","239":"Τορίνο","4007":"Μόντσα","2925":"Κάλιαρι","3263":"Τζένοα","3997":"Σασουόλο","113":"Λέτσε","109":"Φιορεντίνα","118":"Ουντινέζε","17530":"Βενέτσια","115":"Πάρμα","2250":"Σπόρτινγκ Λισαβόνας","432":"Γαλατασαράι","437":"Πόρτο","570":"Μπριζ","436":"Φενέρμπαχτσε","493":"Σαχτάρ Ντόνετσκ","4411":"ΛΑΣΚ Λιντς","510":"Βίκινγκ","2980":"Μπόντο/Γκλιμτ","148":"Αϊντχόφεν","494":"Σλάβια Πράγας","142":"Φέγενορντ","21922":"Σάμπαχ","521":"Σλόβαν Μπρατισλάβας"};
-const packM=o=>{const tm={},f=s=>{const{nm,ab,logo,en,...r}=s;tm[s.id]=[en||nm,ab,logo];return r};return{t:o.t,ev:o.ev.map(e=>({...e,h:f(e.h),a:f(e.a)})),tm}};
-const unpackM=o=>{const f=s=>{const t=o.tm[s.id]||["?","",""];return{...s,nm:t[0],ab:t[1],logo:t[2]}};return{t:o.t,ev:o.ev.map(e=>({...e,h:f(e.h),a:f(e.a)}))}};
-const getMon=(k,m)=>{const o=ls.get(`pf_n_${k}_${m}`,null);return o&&o.tm?unpackM(o):null};
-const setMon=(k,m,o)=>{const p=packM(o),key=`pf_n_${k}_${m}`;if(ls.set(key,p))return;
+const GR={"3616":"Σαρλερουά","938":"Γκενκ","559":"Σταντάρ Λιέγης","4691":"Ζούλτε Βάρεγκεμ","13450":"Βάασλαντ-Μπέφερεν","22269":"Λόμελ","606":"Βέστερλο","5579":"Λέουβεν","17544":"Αντβέρπ","3610":"Σερκλ Μπριζ","7879":"Μέχελεν","131235":"Λα Λουβιέρ","5786":"Κορτράικ","257":"Ρέιντζερς","254":"Φόλκερκ","264":"Νταντί Γιουνάιτεντ","267":"Σεντ Τζόνστον","250":"Σεντ Μίρεν","266":"Μάδεργουελ","261":"Νταντί","258":"Χιμπέρνιαν","263":"Αμπερντίν","260":"Κιλμάρνοκ","3153":"Βίμποργκ","575":"Μπρόντμπι","11550":"Όντενσε","3585":"Χόρσενς","3132":"Ράντερς","607":"Σίλκεμποργκ","7860":"Λίνγκμπι","8118":"Σόντερισκε","4438":"Καστεγιόν","6832":"Αλμερία","12597":"Μπούργος","3752":"Εϊμπάρ","84":"Μαγιόρκα","3747":"Γρανάδα","9812":"Τζιρόνα","8447":"Κόρδοβα","95":"Βαγιαδολίδ","3788":"Σπόρτινγκ Χιχόν","98":"Λας Πάλμας","92":"Οβιέδο","11487":"Σαμπαδέλ","245":"Τενερίφη","7320":"Ελδένσε","20179":"Ανδόρα","17534":"Λεγανές","2737":"Αλμπαθέτε","20983":"Ρεάλ Σοσιεδάδ Β΄","131858":"Θέλτα Φορτούνα","3842":"Κάδιθ","5404":"Θέουτα","2923":"Παλέρμο","2573":"Μόντενα","3991":"Μάντοβα","11139":"Ζιντιρόλ","4055":"Αβελίνο","3346":"Άσκολι","3988":"Καραρέζε","4059":"Μπενεβέντο","3956":"Πίζα","2734":"Σαμπντόρια","119":"Βερόνα","4050":"Κρεμονέζε","3337":"Τσεζένα","3345":"Αρέτσο","3257":"Καταντζάρο","3952":"Πάντοβα","3975":"Γιούβε Στάμπια","11137":"Εντέλα","2574":"Έμπολι","120":"Βιτσέντσα","129":"Χέρτα Βερολίνου","10382":"Μαγδεμβούργο","138":"Βόλφσμπουργκ","269":"Νυρεμβέργη","130":"Καϊζερσλάουτερν","121":"Μπόχουμ","7017":"Ντιναμό Δρέσδης","6418":"Χάιντενχαϊμ","2428":"Ανόβερο","2506":"Αρμίνια Μπίλεφελντ","270":"Ζανκτ Πάουλι","3812":"Ντάρμσταντ","3067":"Άιντραχτ Μπράουνσβαϊγκ","7884":"Χόλσταϊν Κιέλου","123":"Ενέργκι Κότμπους","7013":"Όσναμπρουκ","3070":"Γκρόιτερ Φιρτ","4471":"Καρλσρούη","178":"Σεντ Ετιέν","3267":"Νανσί","3243":"Ρεμς","274":"Μονπελιέ","7732":"Δουνκέρκη","177":"Μετς","11884":"Ρεντ Σταρ","3170":"Ντιζόν","10678":"Πο","18066":"Ανσί","7869":"Μπουλόν","165":"Ναντ","171":"Γκινγκάν","7719":"Ροντέζ","272":"Σοσό","3266":"Λαβάλ","3171":"Κλερμόν","6994":"Γκρενόμπλ","335":"Χάντερσφιλντ","311":"Όξφορντ","400":"Στόκπορτ","387":"Μπράντφορντ","301":"Λούτον","338":"Ρέντινγκ","351":"Κέιμπριτζ","375":"Λέστερ","390":"Μίλτον Κέινς Ντονς","399":"Σέφιλντ Γουένσντεϊ","309":"Λέιτον Όριεντ","307":"Πλίμουθ","340":"Νοτς Κάουντι","344":"Γουίκομπ","2567":"Μπάρτον","279":"Ντόνκαστερ","350":"Γουίγκαν","285":"Στίβενεϊτζ","304":"Μάνσφιλντ","3802":"Γουίμπλεντον","342":"Πίτερμπορο","3129":"Μπρόμλεϊ","346":"Μπλάκπουλ","397":"Μπάρνσλεϊ","819":"Φλαμένγκο","2029":"Παλμέιρας","2022":"Κρουζέιρο","3445":"Φλουμινένσε","9967":"Μπαΐα","3458":"Ατλέτικο Παραναένσε","2674":"Σάντος","6079":"Μπραγκαντίνο","3454":"Βάσκο ντα Γκάμα","7632":"Ατλέτικο Μινέιρο","2026":"Σάο Πάολο","874":"Κορίνθιανς","3456":"Κοριτίμπα","3457":"Βιτόρια","9169":"Μιρασόλ","6273":"Γκρέμιο","6086":"Μποταφόγκο","1936":"Ιντερνασιονάλ","4936":"Ρέμο","9318":"Σαπεκοένσε","6270":"Ζουβεντούδε","18127":"Νοβοριζοντίνο","6272":"Φορταλέζα","9973":"Βίλα Νόβα","5":"Μπόκα Τζούνιορς","8":"Εστουδιάντες","11":"Ιντεπεντιέντε","12":"Λανούς","14":"Νιούελς Ολντ Μπόις","18":"Σαν Λορέντσο","19":"Ταγέρες","20":"Ουνιόν Σάντα Φε","21":"Βέλες Σάρσφιλντ","2975":"Ινστιτούτο","7764":"Πλατένσε","8950":"Ντεφένσα ι Χουστίσια","11972":"Χιμνάσια Μεντόσα","11989":"Σεντράλ Κόρδοβα","17702":"Ντεπορτίβο Ριέστρα","3":"Αρχεντίνος Τζούνιορς","4":"Μπελγκράνο","9":"Χιμνάσια Λα Πλάτα","10":"Ουρακάν","15":"Ράσινγκ","16":"Ρίβερ Πλέιτ","17":"Ροσάριο Σεντράλ","235":"Μπάνφιλντ","7767":"Τίγρε","9739":"Αλντοσίβι","9744":"Ιντεπεντιέντε Ριβαδάβια","9785":"Ατλέτικο Τουκουμάν","10060":"Μπαράκας Σεντράλ","10158":"Σαρμιέντο","19685":"Εστουδιάντες Ρίο Κουάρτο","18260":"Ντεπορτίβο Μάντριν","6756":"Γοδόι Κρους","219":"Γκουανταλαχάρα","218":"Κρους Ασούλ","227":"Κλουμπ Αμέρικα","216":"Άτλας","223":"Τολούκα","220":"Μοντερέι","228":"Λεόν","234":"Πατσούκα","10125":"Τιχουάνα","225":"Σάντος Λαγκούνα","233":"Πούμας","222":"Κερέταρο","231":"Πουέμπλα","15720":"Ατλέτικο Σαν Λουίς","232":"Τίγρες","229":"Νεκάξα","226":"Ατλάντε","17851":"Χουάρες","929":"Αλ Χιλάλ","817":"Αλ Νασρ","22022":"Αλ Καντσία","8346":"Αλ Αχλί","2276":"Αλ Ιτιχάντ","793":"Αλ Σαμπάμπ","130899":"Νεόμ","22028":"Αλ Χολούντ","8363":"Αλ Ετιφάκ","131746":"Αλ Ντιρίγια","21829":"Αλ Χαλίτζ","21827":"Αλ Φάιχα","21446":"Αλ Φαϊσάλι","21964":"Αλ Χαζέμ","21965":"Αλ Ριάντ","18459":"Αλ Τααγούν","13033":"Αλ Φάτεχ","21833":"Άμπχα","1929":"Μπενφίκα","622":"Φερεντσβάρος","147":"Ναϊμέγκεν","5807":"Ουνιόν Σεν Ζιλουάζ","140":"Άλκμααρ","1895":"Μπεσίκτας","2790":"Ζάλτσμπουργκ","441":"Άντερλεχτ","11706":"Βικτόρια Πλζεν","256":"Σέλτικ","490":"Λέφσκι Σόφιας","597":"Ντιναμό Ζάγκρεμπ","21615":"Τορεένσε","3362":"Τσέλιε","617":"Ομόνοια","11505":"Γιαγκελόνια","2990":"Λεχ Πόζναν","433":"Σπάρτα Πράγας","3746":"Στουρμ Γκρατς","987":"Λίλεστρομ","13083":"Χάποελ Μπερ Σεβά","20024":"Αραράτ-Αρμένια","7672":"Λουγκάνο","936":"Σεν Τρουντέν","997":"Τραμπζονσπόρ","152":"Τβέντε","3101":"Νόρτζιλαντ","909":"Κοπεγχάγη","2290":"Ερυθρός Αστέρας","3611":"Γάνδη","2994":"Μπράγκα","8089":"Ουνιβερσιτατέα Κραϊόβα","620":"Μπραν","139":"Άγιαξ","7853":"Άαρχους","572":"Μίντιλαντ","7922":"Γιάμπλονετς","21943":"Εγκνάτια","10834":"ΤΣΣΚΑ Σόφιας","262":"Χαρτς","20301":"Μιάλμπι","489":"Χάιντουκ Σπλιτ","19246":"Ρίγα","2528":"Καϊράτ Αλμάτι","20025":"Ιμπέρια 1999","20703":"Ίντερ Εσκάλδες","22281":"Πάφος","3024":"Τουν","20710":"Μπόρατς Μπάνια Λούκα","20028":"Κάουνο Ζαλγκίρις","17856":"Λίνκολν Ρεντ Ιμπς","8169":"Κουόπιο","146":"Χέρενφεεν","143":"Φορτούνα Σίταρντ","145":"Γκρόνινγκεν","3706":"Γκόου Αχέντ Ιγκλς","2566":"Εξέλσιορ","3736":"Καμπούρ","153":"Ουτρέχτη","2565":"Ζβόλε","151":"Σπάρτα Ρότερνταμ","3735":"Τέλσταρ","2726":"Άντο Ντεν Χάαγκ","156":"Βίλεμ ΙΙ","12215":"Σάντα Κλάρα","3699":"Ζιλ Βισέντε","15784":"Αρόουκα","21607":"Ακαντέμικο Βιζέου","21613":"Αλβέρκα","12698":"Φαμαλικάο","3472":"Νασιονάλ","3696":"Μορεϊρένσε","5309":"Βιτόρια Γκιμαράες","21610":"Εστρέλα Αμαδόρα","3822":"Ρίο Άβε","21581":"Κάσα Πία","552":"Μαρίτιμο","12216":"Εστορίλ","132335":"Άμεντ","995":"Κοτζαελίσπορ","6870":"Κασίμπασα","7914":"Μπασάκσεχιρ","7656":"Ρίζεσπορ","789":"Γκιόζτεπε","996":"Γκεντσλέρμπιρλιγκι","7648":"Κόνιασπορ","132334":"Τσόρουμ","19267":"Ερζουρούμ","9078":"Αλάνιασπορ","11429":"Σάμσουνσπορ","20070":"Γκαζιαντέπ","20729":"Εγιούπσπορ","369":"Μίντλεσμπρο","380":"Γουλβς","383":"Γουέστ Μπρομ","336":"Στόουκ","392":"Μπέρμιγχαμ","376":"Σαουθάμπτον","318":"Σουόνσι","371":"Γουέστ Χαμ","381":"Νόριτς","398":"Σέφιλντ Γιουνάιτεντ","334":"ΚΠΡ","352":"Ρέξαμ","358":"Μπόλτον","385":"Πόρτσμουθ","365":"Μπλάκμπερν","347":"Κάρντιφ","372":"Τσάρλτον","391":"Μίλγουολ","314":"Λίνκολν","395":"Γουότφορντ","374":"Ντέρμπι","333":"Μπρίστολ Σίτι","379":"Μπέρνλι","394":"Πρέστον","443":"Παναθηναϊκός","435":"Ολυμπιακός","887":"ΑΕΚ","605":"ΠΑΟΚ","1010":"ΟΦΗ","11553":"Άρης","21969":"Κηφισιά","132429":"Καλαμάτα","11431":"Παναιτωλικός","2575":"Ηρακλής","5276":"Λεβαδειακός","8354":"Αστέρας Τρίπολης","6790":"Ατρόμητος","20043":"Βόλος","359":"Άρσεναλ","382":"Μάντσεστερ Σίτι","331":"Μπράιτον","364":"Λίβερπουλ","357":"Λιντς","337":"Μπρέντφορντ","362":"Άστον Βίλα","361":"Νιούκαστλ","306":"Χαλ","363":"Τσέλσι","349":"Μπόρνμουθ","367":"Τότεναμ","393":"Νότιγχαμ Φόρεστ","368":"Έβερτον","388":"Κόβεντρι","366":"Σάντερλαντ","370":"Φούλαμ","384":"Κρίσταλ Πάλας","373":"Ίπσουιτς","360":"Μάντσεστερ Γιουνάιτεντ","83":"Μπαρτσελόνα","86":"Ρεάλ Μαδρίτης","1068":"Ατλέτικο Μαδρίτης","244":"Μπέτις","243":"Σεβίλλη","93":"Αθλέτικ Μπιλμπάο","102":"Βιγιαρεάλ","89":"Ρεάλ Σοσιεδάδ","96":"Αλαβές","88":"Εσπανιόλ","101":"Ράγιο Βαγιεκάνο","87":"Ρασίνγκ Σανταντέρ","90":"Ντεπορτίβο Λα Κορούνια","97":"Οσασούνα","94":"Βαλένθια","2922":"Χετάφε","85":"Θέλτα","1538":"Λεβάντε","3751":"Έλτσε","99":"Μάλαγα","160":"Παρί Σεν Ζερμέν","176":"Μαρσέιγ","6851":"Παρί FC","167":"Λιόν","174":"Μονακό","169":"Ρεν","166":"Λιλ","273":"Λοριάν","6997":"Μπρεστ","175":"Λανς","2502":"Νις","179":"Τουλούζ","2697":"Λε Μαν","170":"Τρουά","180":"Στρασμπούρ","172":"Οσέρ","7868":"Ανζέ","3236":"Χάβρη","131":"Λεβερκούζεν","126":"Φράιμπουργκ","124":"Ντόρτμουντ","132":"Μπάγερν","11420":"Λειψία","3841":"Άουγκσμπουργκ","10388":"Έλφερσμπεργκ","125":"Άιντραχτ Φρανκφούρτης","7911":"Χόφενχαϊμ","137":"Βέρντερ Βρέμης","122":"Κολωνία","2950":"Μάιντς","134":"Στουτγκάρδη","127":"Αμβούργο","3307":"Πάντερμπορν","133":"Σάλκε","598":"Ουνιόν Βερολίνου","268":"Γκλάντμπαχ","112":"Λάτσιο","110":"Ίντερ","103":"Μίλαν","104":"Ρόμα","2572":"Κόμο","111":"Γιουβέντους","4057":"Φροζινόνε","107":"Μπολόνια","105":"Αταλάντα","114":"Νάπολι","239":"Τορίνο","4007":"Μόντσα","2925":"Κάλιαρι","3263":"Τζένοα","3997":"Σασουόλο","113":"Λέτσε","109":"Φιορεντίνα","118":"Ουντινέζε","17530":"Βενέτσια","115":"Πάρμα","2250":"Σπόρτινγκ Λισαβόνας","432":"Γαλατασαράι","437":"Πόρτο","570":"Μπριζ","436":"Φενέρμπαχτσε","493":"Σαχτάρ Ντόνετσκ","4411":"ΛΑΣΚ Λιντς","510":"Βίκινγκ","2980":"Μπόντο/Γκλιμτ","148":"Αϊντχόφεν","494":"Σλάβια Πράγας","142":"Φέγενορντ","21922":"Σάμπαχ","521":"Σλόβαν Μπρατισλάβας"};
+const packM=o=>{const tm={},ph=[],f=s=>{tm[s.id]=[s.en||s.nm,s.ab,s.logo];return[s.id,s.sc,s.form,s.cor,s.sh,s.sot,s.yc,s.rc,s.gm]};
+  return{t:o.t,ev:o.ev.map(e=>{let p=ph.indexOf(e.ph||"");if(p<0)p=ph.push(e.ph||"")-1;return[e.id,e.date,e.st,e.done?1:0,e.st==="in"?e.det:"",f(e.h),f(e.a),e.o||0,p]}),tm,ph}};
+const unpackM=o=>{const f=a=>{const t=o.tm[a[0]]||["?","",""];return{id:a[0],nm:t[0],ab:t[1],logo:t[2],sc:a[1],form:a[2],cor:a[3],sh:a[4],sot:a[5],yc:a[6],rc:a[7],gm:a[8]}};
+  return{t:o.t,ev:o.ev.map(e=>({id:e[0],date:e[1],st:e[2],done:!!e[3],det:e[4],h:f(e[5]),a:f(e[6]),o:e[7]||null,ph:o.ph[e[8]]}))}};
+const getMon=(k,m)=>{const o=ls.get(`pf_a_${k}_${m}`,null);return o&&o.tm?unpackM(o):null};
+// months saved by older versions: only their stored odds are carried over, then they are removed
+const oldMon=(k,m)=>ls.get(`pf_n_${k}_${m}`,null)||ls.get(`pf_m_${k}_${m}`,null);
+const setMon=(k,m,o)=>{const p=packM(o),key=`pf_a_${k}_${m}`;["n","m"].forEach(x=>localStorage.removeItem(`pf_${x}_${k}_${m}`));if(ls.set(key,p))return;
   // storage full: make room from leagues the user has hidden, then try once more
-  HID.forEach(h=>Object.keys(localStorage).filter(x=>x.startsWith(`pf_n_${h}_2`)||x==="pf_s_"+h).forEach(x=>localStorage.removeItem(x)));
+  HID.forEach(h=>Object.keys(localStorage).filter(x=>["a","n","m"].some(c=>x.startsWith(`pf_${c}_${h}_2`))||x==="pf_s_"+h).forEach(x=>localStorage.removeItem(x)));
   if(!ls.set(key,p))ls.full=true};
-try{Object.keys(localStorage).filter(x=>x.startsWith("pf_m_")).forEach(x=>{const n="pf_n_"+x.slice(5),o=ls.get(x,null);localStorage.removeItem(x);if(o&&o.ev&&!localStorage.getItem(n))ls.set(n,packM(o))})}catch(e){}
 const grN=t=>{if(t&&GR[t.id]){t.en=t.nm;t.nm=GR[t.id]}return t};
 function cached(k){
   const S=ls.get("pf_s_"+k,null);if(!S)return null;
-  const ev=[],seen={};(S.months||[]).forEach(m=>{const o=getMon(k,m);if(o)o.ev.forEach(e=>{if(!seen[e.id]){seen[e.id]=1;ev.push(e)}})});
+  const ev=[],seen={};let any=!(S.months||[]).length;(S.months||[]).forEach(m=>{const o=getMon(k,m);if(o)any=true;if(o)o.ev.forEach(e=>{if(!seen[e.id]){seen[e.id]=1;ev.push(e)}})});
+  if(!any)return null;
   ev.sort((a,b)=>a.date<b.date?-1:1);
   ev.forEach(e=>{grN(e.h);grN(e.a)});S.st.forEach(grN);
-  return{t:S.t,k,season:S.season,st:S.st,ev:S.start?ev.filter(e=>e.date>=S.start):ev};
+  return{t:S.t,k,season:S.sy||S.season,st:S.st,ev:S.start?ev.filter(e=>e.date>=S.start):ev};
 }
 async function load(k,force,progress){
   const now=new Date(),curM=ym(now),nxtM=ym(new Date(now.getFullYear(),now.getMonth()+1,1));
   const fresh=x=>x&&!force&&Date.now()-x.t<TTL;
-  let S=ls.get("pf_s_"+k,null),start=S&&S.start;
+  let S=ls.get("pf_s_"+k,null),start=S&&S.start,sy=S&&S.sy;
   const getM=async m=>{const r=await getJ(`${API}/site/v2/sports/soccer/${k}/scoreboard?dates=${m}`);
-    const lg=(r.leagues||[])[0];if(m===curM&&lg&&lg.season&&lg.season.startDate)start=lg.season.startDate;
-    const old=getMon(k,m),om={};if(old)old.ev.forEach(x=>{if(x.o)om[x.id]=x.o});
+    const lg=(r.leagues||[])[0];if(m===curM&&lg&&lg.season&&lg.season.startDate){start=lg.season.startDate;sy=lg.season.displayName||""}
+    const old=getMon(k,m)||oldMon(k,m),om={};if(old)old.ev.forEach(x=>{if(x.o)om[x.id]=x.o});
     const evs=(r.events||[]).map(parseEvent);evs.forEach(x=>{if(om[x.id]&&(!x.o||x.st!=="pre"))x.o=om[x.id]});
     setMon(k,m,{t:Date.now(),ev:evs})};
   const jobs=[];
   if(!fresh(S))jobs.push(getJ(`${API}/v2/sports/soccer/${k}/standings`).then(s=>{const ch=(s.children||[])[0];S={t:Date.now(),season:ch?ch.name:"",st:parseStandings(s)}}));
-  [curM,nxtM].forEach(m=>{if(!fresh(ls.get(`pf_n_${k}_${m}`,null)))jobs.push(getM(m))});
+  [curM,nxtM].forEach(m=>{if(!fresh(ls.get(`pf_a_${k}_${m}`,null)))jobs.push(getM(m))});
   await Promise.all(jobs);
+  let lastM=nxtM;
+  if(![curM,nxtM].some(m=>{const o=getMon(k,m);return o&&o.ev.some(e=>e.st==="pre"||e.st==="in")})){lastM=ym(new Date(now.getFullYear(),now.getMonth()+2,1));if(!fresh(ls.get(`pf_a_${k}_${lastM}`,null)))await getM(lastM).catch(()=>{})}
   if(!start)start=new Date(now.getMonth()>=6?now.getFullYear():now.getFullYear()-1,6,1).toISOString();
   // all months from season start up to next month
-  const months=[];for(let d=new Date(new Date(start).getFullYear(),new Date(start).getMonth(),1);ym(d)<=nxtM;d=new Date(d.getFullYear(),d.getMonth()+1,1))months.push(ym(d));
+  const months=[];for(let d=new Date(new Date(start).getFullYear(),new Date(start).getMonth(),1);ym(d)<=lastM;d=new Date(d.getFullYear(),d.getMonth()+1,1))months.push(ym(d));
   const need=months.filter(m=>{if(m>=curM)return false;const o=getMon(k,m);
     return !o||(Date.now()-o.t>TTL&&o.ev.some(e=>!e.done&&e.st!=="post"))});
   let n=0;
   for(let i=0;i<need.length;i+=3){await Promise.all(need.slice(i,i+3).map(m=>getM(m).catch(()=>{})));n=Math.min(i+3,need.length);progress&&progress(n,need.length)}
-  S.start=start;S.months=months;ls.set("pf_s_"+k,S);
+  S.start=start;S.sy=sy;S.months=months;ls.set("pf_s_"+k,S);
   return cached(k);
 }
 
@@ -593,8 +609,8 @@ function predict(F,h,a,odds){
 function makeRounds(ev,per){
   const R=[];
   ev.filter(e=>e.done||e.st==="pre"||e.st==="in").forEach(e=>{
-    let r=R.find(r=>(!per||r.length<per)&&!r.ts.has(e.h.id)&&!r.ts.has(e.a.id)&&(per||r===R[R.length-1]));
-    if(!r){r=[];r.ts=new Set();R.push(r)}r.push(e);r.ts.add(e.h.id);r.ts.add(e.a.id)});
+    let r=R.find(r=>r.ph===(e.ph||"")&&(!per||r.length<per)&&!r.ts.has(e.h.id)&&!r.ts.has(e.a.id)&&(per||r===R[R.length-1]));
+    if(!r){r=[];r.ts=new Set();r.ph=e.ph||"";r.no=R.filter(x=>x.ph===r.ph).length+1;r.p1=R.length?R[0].ph:r.ph;R.push(r)}r.push(e);r.ts.add(e.h.id);r.ts.add(e.a.id)});
   R.forEach(r=>{const d=r.map(e=>new Date(e.date).getTime()).sort((a,b)=>a-b),md=d[Math.floor(d.length/2)];r.core=d.filter(x=>Math.abs(x-md)<5*864e5);r.start=new Date(r.core[0]).toISOString()});
   return R;
 }
@@ -677,12 +693,17 @@ const fitFor=(L,rd,e)=>getFit(L,isDone(e)&&e.date<rd.start?e.date:rd.start);
 const fitOf=(L,e)=>{const rd=roundsOf(L).find(r=>r.some(x=>x.id===e.id));return rd?fitFor(L,rd,e):getFit(L,isDone(e)?e.date:nowKey())};
 function selPicks(e,p,f){let c=picksFor(e,p).filter(x=>f.mk[x.g]&&x.p>=f.min&&x.p<=(f.max||1));if(f.one&&c.length)c=[c.reduce((a,b)=>b.p>a.p?b:a)];return c}
 function curRoundIdx(R){const i=R.findIndex(r=>r.filter(e=>!isDone(e)).length*2>r.length);return i<0?R.length-1:i}
-const rLabel=(r,i)=>{const a=new Date(r.core[0]).toISOString(),b=new Date(r.core[r.core.length-1]).toISOString();return `Αγωνιστική ${i+1} · ${fmtDM(a)}${fmtDM(a)!==fmtDM(b)?"–"+fmtDM(b):""}`};
+const KN=[[/round-of-16/,"Φάση των 16"],[/quarter/,"Προημιτελικά"],[/semi/,"Ημιτελικά"],[/playoff|knockout|preliminary/,"Πλέι οφ"],[/finals?$/,"Τελικός"]];
+const rName=(r,i)=>{const k=KN.find(([x])=>x.test(r.ph));if(k)return k[1]+(r.no>1?` (${r.no}ος αγώνας)`:"");
+  const c=/clausura/.test(r.ph)?"Clausura":/apertura/.test(r.ph)?"Apertura":"",y=r.ph.slice(0,4)!==r.p1.slice(0,4)?r.ph.slice(0,4):"",f=!c&&!y&&r.ph!==r.p1?"Β΄ φάση":"",t=[c||f,y].filter(Boolean).join(" ");return (t?t+" · ":"")+"Αγωνιστική "+r.no};
+const rLabel=(r,i)=>{const a=new Date(r.core[0]).toISOString(),b=new Date(r.core[r.core.length-1]).toISOString();return `${rName(r,i)} · ${fmtDM(a)}${fmtDM(a)!==fmtDM(b)?"–"+fmtDM(b):""}`};
 const fmtDM=iso=>new Date(iso).toLocaleDateString("el-GR",{day:"numeric",month:"numeric",timeZone:"Europe/Athens"});
 const TP=Object.assign({all:false,min:0.7,one:true,mk:{res:1,dc:1,gl:1,gg:1,co:0,ca:1},round:null,mode:"top",omin:1.4,omax:1.7},ls.get("pf_tp",{}));
 const tpSave=()=>{const c=Object.assign({},TP);delete c.round;delete c.rk;delete c.man;ls.set("pf_tp",c)};
+// fewer than ~2.5 matches per team before the round: the percentages mean little
+const fewData=(L,rd)=>getFit(L,rd.start).n<1.2*L.st.length;
 // picks of one round (predictions made with what was known before the round started)
-function roundRows(L,rd,f){const out=[];
+function roundRows(L,rd,f){const out=[];if(fewData(L,rd))return out;
   rd.forEach(e=>{if(!(isDone(e)||e.st==="pre"))return;const p=predict(fitFor(L,rd,e),e.h.id,e.a.id,e.o);selPicks(e,p,f).forEach(x=>out.push({k:L.k,e,x}))});return out}
 // track record: earlier rounds of a league, skipping the first 3 (too little data)
 function track(L,upto,f){const R=roundsOf(L),T={n:0,w:0,ep:0,g:{}};
@@ -714,7 +735,7 @@ function renderTop(){
     visL().forEach(([k])=>{const L=k===DATA.k?DATA:cached(k);if(!L){missing.push(k);return}
       const R=roundsOf(L),ci=curRoundIdx(R);if(R[ci]&&!R[ci].every(isDone))rows.push(...roundRows(L,R[ci],F));addT(track(L,ci,F))});
   }
-  rows.sort((a,b)=>b.x.p-a.x.p);const shown=rows.slice(0,250);
+  rows.sort((a,b)=>b.x.p-a.x.p);const shown=rows.slice(0,500);
   const lgN=k=>LEAGUES.find(l=>l[0]===k)[1];
   const g2=x=>`${x.n} επιλογές, κέρδισαν ${x.w} (${pc(x.w/x.n)}) · το μοντέλο περίμενε ${pc(x.ep/x.n)}`;
   $("tpTrack").innerHTML=(missing.length?`<div class="msg" style="margin-bottom:10px">Λείπουν στοιχεία για: ${missing.map(lgN).join(", ")}. <button class="mbtn" id="tpLoad">Φόρτωσε όλα τα πρωταθλήματα</button></div>`:"")+
@@ -724,7 +745,7 @@ function renderTop(){
   $("tpTbl").innerHTML=shown.length?`<thead><tr><th>Πιθ.</th><th class="t">Επιλογή</th><th class="t hide-s">Αγώνας</th><th class="hide-s">Ημέρα</th><th>${OM?"Απόδοση":"Δίκαιη"}</th><th class="hide-s">DK</th>${past?"<th>Έβγε;</th>":""}</tr></thead><tbody>`+
     shown.map(({k,e,x})=>{const w=isDone(e)?x.win(e):null;const val=x.od?x.p*x.od-1:null,wy=whyTxt(LL[k]=LL[k]||(k===DATA.k?DATA:cached(k)),e,x);
       return `<tr class="row" tabindex="0" data-e="${esc(e.id)}" data-k="${esc(k)}"><td><span class="pbar"><i style="width:${x.p*100}%"></i></span><b>${pc(x.p)}</b></td><td class="t"><b class="pl">${esc(x.lb)}</b><span class="pm">${TP.all?`${esc(lgN(k))} · `:""}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` ${e.h.sc}‑${e.a.sc}`:""}<br>${esc(fmtD(e.date))} ${esc(fmtT(e.date))}</span>${wy?`<small class="why"><span class="wt">Γιατί</span>${wy}</small>`:""}</td><td class="t hide-s">${TP.all?`<small class="lg">${esc(lgN(k))}</small> `:""}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` <b>${e.h.sc}‑${e.a.sc}</b>`:""}</td><td class="hide-s">${esc(fmtD(e.date))} ${esc(fmtT(e.date))}</td><td>${OM?`<b>${n2(1/x.p)}</b>`:n2(1/x.p)}</td><td class="hide-s">${x.od?`${n2(x.od)} <span class="val ${val>0?"pos":"neg"}">${val>0?"+":""}${n1(val*100)}%</span>`:"—"}</td>${past?`<td>${w==null?"—":w?'<span class="ok">✓</span>':'<span class="ko">✗</span>'}</td>`:""}</tr>`}).join("")+"</tbody>"
-    :`<tbody><tr><td class="t">Καμία επιλογή με αυτά τα φίλτρα. Κατέβασε την ελάχιστη πιθανότητα ή άνοιξε κι άλλες κατηγορίες.</td></tr></tbody>`;
+    :`<tbody><tr><td class="t">${!TP.all&&DATA&&(r=>r&&fewData(DATA,r))(roundsOf(DATA)[TP.round])?"Αρχή της σεζόν: θα βγάλει επιλογές όταν κάθε ομάδα έχει περίπου 3 αγώνες.</td></tr><tr hidden><td>":""}Καμία επιλογή με αυτά τα φίλτρα. Κατέβασε την ελάχιστη πιθανότητα ή άνοιξε κι άλλες κατηγορίες.</td></tr></tbody>`;
   $("tpSub").textContent=(OM?`Επιλογές με δίκαιη απόδοση ${on2(TP.omin)}–${on2(TP.omax)} (πιθανότητα ${pc(1/TP.omax)}–${pc(1/TP.omin)}). `:"")+(TP.all?"Τρέχουσα αγωνιστική κάθε διοργάνωσης.":past?"Παιγμένη αγωνιστική: δες τι προέβλεπε το μοντέλο και τι βγήκε.":"");
 }
 $("tpScope").addEventListener("click",e=>{const b=e.target.closest("[data-all]");if(!b)return;TP.all=b.dataset.all==="1";tpSave();renderTop()});
@@ -777,7 +798,7 @@ function renderRound(){
   if(FX.sort==="prob")items.sort((a,b)=>Math.max(b.m.p1,b.m.px,b.m.p2)-Math.max(a.m.p1,a.m.px,a.m.p2));else items.sort((a,b)=>a.e.date<b.e.date?-1:1);
   const S=hitStats(items),nd=items.filter(x=>isDone(x.e)).length,season={};
   R.slice(3,ci).forEach(r=>{const s=hitStats(roundPreds(L,r));for(const k in s){const a=season[k]=season[k]||{n:0,w:0};a.n+=s[k].n;a.w+=s[k].w}});
-  $("rdSum").innerHTML=(LGNOTE[L.k]?`<div class="rs mut">${LGNOTE[L.k]}</div>`:"")+(FX.round===ci&&rd.every(isDone)?`<div class="rs mut">Δεν έχουν ανακοινωθεί ακόμα οι επόμενοι αγώνες. Βλέπεις την τελευταία αγωνιστική που παίχτηκε.</div>`:"")+(nd?`<div class="rs"><span class="rl">Πόσο έπεσαν μέσα οι προβλέψεις σε αυτή την αγωνιστική (${nd} από ${items.length} αγώνες):</span>${statLine(S)}</div>`
+  $("rdSum").innerHTML=(fewData(L,rd)?`<div class="rs mut">⚠ Αρχή της σεζόν: δεν είχαν μαζευτεί ακόμα αρκετοί αγώνες, οπότε τα ποσοστά εδώ δεν είναι αξιόπιστα.</div>`:"")+(LGNOTE[L.k]?`<div class="rs mut">${LGNOTE[L.k]}</div>`:"")+(FX.round===ci&&rd.every(isDone)?`<div class="rs mut">Δεν υπάρχουν ακόμα επόμενοι αγώνες στο πρόγραμμα. Βλέπεις την τελευταία αγωνιστική που παίχτηκε.</div>`:"")+(nd?`<div class="rs"><span class="rl">Πόσο έπεσαν μέσα οι προβλέψεις σε αυτή την αγωνιστική (${nd} από ${items.length} αγώνες):</span>${statLine(S)}</div>`
       :"")+
     (Object.keys(season).length?`<details class="rs mut seas"${innerWidth>600||FX.seas?" open":""}><summary>Πόσο πέφτουμε μέσα στη σεζόν${season.res?` · 1‑Χ‑2 <b>${pc(season.res.w/season.res.n)}</b>`:""}</summary><div class="sl"><span class="rl">Αγωνιστικές 4–${ci}:</span>${statLine(season)}</div></details>`:"");
   const outc=e=>isDone(e)?(e.h.sc>e.a.sc?0:e.h.sc===e.a.sc?1:2):-1;
@@ -851,7 +872,7 @@ function render(){
     $("kpis").innerHTML=[[n2(g.reduce((a,b)=>a+b,0)/n),"γκολ ανά αγώνα"],[pc(done.filter(e=>e.h.sc+e.a.sc>2).length/n),"Over 2.5"],[pc(done.filter(e=>e.h.sc>0&&e.a.sc>0).length/n),"G/G"],
       [dc.length?n1(dc.reduce((a,e)=>a+e.h.cor+e.a.cor,0)/dc.length):"—","κόρνερ ανά αγώνα"],[n1(done.reduce((a,e)=>a+cards(e.h)+cards(e.a),0)/n),"κάρτες ανά αγώνα"],[pc(done.filter(e=>e.h.sc>e.a.sc).length/n),"νίκες γηπεδούχων"]]
       .map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
-    $("kpiT").textContent=`Μέσοι όροι ${LEAGUES.find(l=>l[0]===L.k)[1]} — σεζόν ${(L.season.match(/\d{4}-\d{2,4}/)||[""])[0].replace(/^(\d{4})-\d{2}(\d{2})$/,"$1-$2")||(y=>y+"-"+String(y+1).slice(2))(new Date(done[done.length-1].date).getMonth()>=6?new Date(done[done.length-1].date).getFullYear():new Date(done[done.length-1].date).getFullYear()-1)}`;
+    $("kpiT").textContent=`Μέσοι όροι ${LEAGUES.find(l=>l[0]===L.k)[1]} — σεζόν ${(L.season.match(/\d{4}(-\d{2,4})?/)||[""])[0].replace(/^(\d{4})-\d{2}(\d{2})$/,"$1-$2")||(y=>y+"-"+String(y+1).slice(2))(new Date(done[done.length-1].date).getMonth()>=6?new Date(done[done.length-1].date).getFullYear():new Date(done[done.length-1].date).getFullYear()-1)}`;
     $("kpiS").textContent=`· ${L.k.startsWith("uefa.")?"όλη η διοργάνωση":"όλο το πρωτάθλημα"}, ${n} αγώνες`;
     $("stSub").textContent=`Σεζόν ${L.season}: ${n} αγώνες. Πάτα στην επικεφαλίδα μιας στήλης για ταξινόμηση· με πράσινο η μεγαλύτερη τιμή κάθε στήλης. Πάτα μια ομάδα για την καρτέλα της.`;
   }else{$("kpis").innerHTML="";$("kpiT").textContent="";$("kpiS").textContent=""}
@@ -859,7 +880,7 @@ function render(){
   // table
   const notes={};L.st.forEach(t=>{if(t.note&&t.note.t)notes[t.note.t]=t.note.c});
   $("tbl").innerHTML=`<thead><tr><th>#</th><th class="t">Ομάδα</th><th>Αγ</th><th class="hide-s">Ν</th><th class="hide-s">Ι</th><th class="hide-s">Η</th><th class="hide-s">Γκολ</th><th>Διαφ.</th><th class="hide-s">Ν‑Ι‑Η</th><th>Β</th></tr></thead><tbody>`+
-    L.st.map((t,i)=>{const p=t.p||1;return `<tr class="row" tabindex="0" data-id="${esc(t.id)}"><td class="pos" style="${t.note&&t.note.c?`box-shadow:inset 4px 0 0 ${esc(t.note.c)}`:""}">${i+1}</td><td class="t"><span>${logo(t.logo)}${esc(t.nm)}</span></td><td>${t.p}</td><td class="hide-s">${t.w}</td><td class="hide-s">${t.d}</td><td class="hide-s">${t.l}</td><td class="hide-s">${t.gf}:${t.ga}</td><td>${t.gf-t.ga>0?"+":""}${t.gf-t.ga}</td>
+    L.st.map((t,i)=>{const p=t.p||1;return (t.g&&(!i||L.st[i-1].g!==t.g)?`<tr class="grp"><td class="t" colspan="10"><b>${esc(t.g)}</b></td></tr>`:"")+`<tr class="row" tabindex="0" data-id="${esc(t.id)}"><td class="pos" style="${t.note&&t.note.c?`box-shadow:inset 4px 0 0 ${esc(t.note.c)}`:""}">${t.pos||i+1}</td><td class="t"><span>${logo(t.logo)}${esc(t.nm)}</span></td><td>${t.p}</td><td class="hide-s">${t.w}</td><td class="hide-s">${t.d}</td><td class="hide-s">${t.l}</td><td class="hide-s">${t.gf}:${t.ga}</td><td>${t.gf-t.ga>0?"+":""}${t.gf-t.ga}</td>
     <td class="hide-s"><span class="wdl"><i class="w" style="width:${t.w/p*100}%"></i><i class="d" style="width:${t.d/p*100}%"></i><i class="l" style="width:${t.l/p*100}%"></i></span></td><td class="pts">${t.pts}</td></tr>`}).join("")+"</tbody>";
   $("legend").innerHTML=Object.entries(notes).map(([t,c])=>`<span><i style="background:${esc(c)}"></i>${esc(t)}</span>`).join("")+`<span><i style="background:var(--win)"></i>Νίκες</span><span><i style="background:var(--draw)"></i>Ισοπαλίες</span><span><i style="background:var(--loss)"></i>Ήττες</span>`;
   // results: last 7 days, at least 10
@@ -896,7 +917,7 @@ function openTeam(id){
   const form=(last&&(last.h.id===id?last.h.form:last.a.form))||(nx&&(nx.h.id===id?nx.h.form:nx.a.form))||"";
   const p=t.p||1;
   $("card").className="card";
-  $("card").innerHTML=`<button class="close" id="cls" aria-label="Κλείσιμο">×</button><h3 id="dlgT">${logo(t.logo)}${esc(t.nm)}</h3><p class="sub">${i+1}η θέση · ${esc(LEAGUES.find(l=>l[0]===L.k)[1])}${t.note?" · "+esc(t.note.t):""}</p>
+  $("card").innerHTML=`<button class="close" id="cls" aria-label="Κλείσιμο">×</button><h3 id="dlgT">${logo(t.logo)}${esc(t.nm)}</h3><p class="sub">${t.pos||i+1}η θέση${t.g?` (${esc(t.g)})`:""} · ${esc(LEAGUES.find(l=>l[0]===L.k)[1])}${t.note?" · "+esc(t.note.t):""}</p>
   <div class="grid3"><div><b>${t.pts}</b><span>βαθμοί</span></div><div><b>${n2(t.pts/p)}</b><span>β. ανά αγώνα</span></div><div><b>${n1(t.gf/p)}–${n1(t.ga/p)}</b><span>γκολ υπέρ–κατά /αγ.</span></div></div>
   <p><strong>Ρεκόρ:</strong> ${t.w} νίκες, ${t.d} ισοπαλίες, ${t.l} ήττες σε ${t.p} αγώνες</p>
   ${form?`<p><strong>Φόρμα:</strong> ${formHtml(form)}</p>`:""}
