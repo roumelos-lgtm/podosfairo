@@ -458,6 +458,9 @@ main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,25
 @media(max-width:345px){.tdn em{font-size:13px;letter-spacing:-.1px}.tdn>span{gap:3px}.tdr{gap:4px}.tdr{grid-template-columns:38px minmax(0,1fr) auto}}
 .kp{font-size:13px;padding:8px 6px;min-width:76px;text-align:center}.kpc{min-width:76px}.mkt .kp{min-width:0;padding:7px 10px}.mkt .kp::after{inset:-8px -4px}
 @media(max-width:345px){.kp{font-size:12px;padding:9px 3px;min-width:60px}.kpc{min-width:60px}.mkt .kp{padding:7px 8px}}
+.rs .st em.md{color:var(--ink)}.rs .st em.lo{color:var(--loss)}.val.chk{color:var(--acc)}
+@media(max-width:600px){table.fxl{font-size:14px}table.fxl th,table.fxl td{padding:8px 3px}table.fxl th:first-child,table.fxl td:first-child{padding-left:8px;width:46px}table.fxl th:nth-child(6),table.fxl td:nth-child(6){padding-right:8px}table.fxl td.pts{white-space:nowrap}table.fxl .tm{gap:5px}table.fxl .tm img{width:16px;height:16px}}
+@media(max-width:345px){table.fxl{font-size:13px}table.fxl th,table.fxl td{padding:8px 2px}table.fxl .tm img{display:none}table.fxl td:first-child{font-size:12px}table.fxl td.pts{font-size:17px}}
 </style>
 </head>
 <body data-scr="td">
@@ -548,8 +551,9 @@ main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,25
 
 <script>
 {
-const VERSION=28;
+const VERSION=29;
 const NEWS=[
+ [29,"Πρωταθλήματα: πράσινο μόνο όπου οι προβλέψεις πήγαν καλά, κόκκινο όπου πήγαν άσχημα. Η «Λίστα» χωράει και το 2 στο κινητό. Οι ημερομηνίες της αγωνιστικής δεν κόβονται. Αν γράψεις λάθος απόδοση (π.χ. 185 αντί 1,85), σε ρωτάει."],
  [28,"Τα ποσοστά 1‑Χ‑2 βγάζουν πάντα 100%. Μεγαλύτερο κουμπί «Κράτα». Η αναζήτηση ξέρει και παρατσούκλια: ΠΑΟ, Γαύρος, Μπάρτσα, PSG, Man Utd."],
  [27,"Το «πίσω» του κινητού κλείνει το παράθυρο ή γυρίζει στην προηγούμενη οθόνη, δεν σε βγάζει από την εφαρμογή. Ανοίγει και χωρίς internet, με τα τελευταία στοιχεία που είχες δει. Ο σύνδεσμος που στέλνεις δείχνει εικόνα και περιγραφή. Κουμπί «Δες τις επιλογές» στις «Δικές μου»."],
  [26,"Σε μικρά κινητά τα ονόματα των ομάδων δεν κόβονται. Σε κάθε παράθυρο ο τίτλος και το × μένουν πάνω χωρίς να σκεπάζουν κείμενο. Όταν έχουν ξεκινήσει όλοι οι σημερινοί αγώνες, κουμπί για τις επόμενες επιλογές. Κουμπί «Στείλε την σε φίλο»."],
@@ -901,7 +905,7 @@ function curRoundIdx(R){const i=R.findIndex(r=>r.filter(e=>!isDone(e)).length*2>
 const KN=[[/round-of-16/,"Φάση των 16"],[/quarter/,"Προημιτελικά"],[/semi/,"Ημιτελικά"],[/playoff|knockout|preliminary/,"Πλέι οφ"],[/finals?$/,"Τελικός"]];
 const rName=(r,i)=>{const k=KN.find(([x])=>x.test(r.ph));if(k)return k[1]+(r.no>1?` (${r.no}ος αγώνας)`:"");
   const c=/clausura/.test(r.ph)?"Clausura":/apertura/.test(r.ph)?"Apertura":"",y=r.ph.slice(0,4)!==r.p1.slice(0,4)?r.ph.slice(0,4):"",f=!c&&!y&&r.ph!==r.p1?"Β΄ φάση":"",t=[c||f,y].filter(Boolean).join(" ");return (t?t+" · ":"")+"Αγωνιστική "+r.no};
-const rLabel=(r,i)=>{const a=new Date(r.core[0]).toISOString(),b=new Date(r.core[r.core.length-1]).toISOString();return `${rName(r,i)} · ${fmtDM(a)}${fmtDM(a)!==fmtDM(b)?"–"+fmtDM(b):""}`};
+const rLabel=(r,i)=>{const a=new Date(r.core[0]).toISOString(),b=new Date(r.core[r.core.length-1]).toISOString();const x=fmtDM(a),y=fmtDM(b),n=rName(r,i);return `${n} · ${x===y?x:(x.split("/")[1]===y.split("/")[1]?x.split("/")[0]:x)+"–"+y}`};
 const fmtDM=iso=>new Date(iso).toLocaleDateString("el-GR",{day:"numeric",month:"numeric",timeZone:"Europe/Athens"});
 const TP=Object.assign({all:true,day:0,min:0.7,one:true,mk:{res:1,dc:1,gl:1,gg:1,co:0,ca:1},round:null,mode:"top",omin:1.4,omax:1.7},ls.get("pf_tp",{}));
 const tpSave=()=>{const c=Object.assign({},TP);delete c.round;delete c.day;delete c.rk;delete c.man;ls.set("pf_tp",c)};
@@ -998,13 +1002,15 @@ const chipsHtml=(e,mp)=>mp.map(x=>{const w=isDone(e)?x.win(e):null;return `<butt
 function roundPreds(L,rd){
   return rd.filter(e=>isDone(e)||e.st==="pre"||e.st==="in").map(e=>{const m=predict(fitFor(L,rd,e),e.h.id,e.a.id,e.o);return{e,m,mp:mainPicks(e,m)}})}
 function hitStats(items){const S={};items.forEach(({e,mp})=>{if(!isDone(e))return;mp.forEach(x=>{const w=x.win(e);if(w==null)return;const s=S[x.k]=S[x.k]||{n:0,w:0};s.n++;s.w+=w?1:0})});return S}
-const statLine=S=>Object.keys(MPN).filter(k=>S[k]).map(k=>`<span class="st"><b>${MPN[k]}</b> ${S[k].w}/${S[k].n} <em>${pc(S[k].w/S[k].n)}</em></span>`).join("");
+const shLabel=t=>t.replace(/ \((\d+ος) αγώνας\)/," $1").replace("Αγωνιστική",/pertura|lausura/.test(t)?"Αγ.":"Αγων.");
+const hitCl=(k,r)=>{const c=k==="res"?.4:.5;return r>=c+.05?"":r<=c-.05?"lo":"md"};
+const statLine=S=>Object.keys(MPN).filter(k=>S[k]).map(k=>`<span class="st"><b>${MPN[k]}</b> ${S[k].w}/${S[k].n} <em class="${hitCl(k,S[k].w/S[k].n)}">${pc(S[k].w/S[k].n)}</em></span>`).join("");
 function renderRound(){
   const L=DATA,T={};L.st.forEach((t,i)=>T[t.id]=Object.assign({pos:i+1},t));
   const R=roundsOf(L),ci=curRoundIdx(R);
   if(FX.rk!==L.k){FX.rk=L.k;FX.man=false}
   if(!FX.man||FX.round==null||FX.round<0||FX.round>=R.length){FX.round=ci;FX.man=false}
-  $("rdSel").innerHTML=R.map((r,i)=>`<option value="${i}" ${i===FX.round?"selected":""}>${i===ci?"● ":""}${esc(rLabel(r,i))}${innerWidth<=600?"":i===ci?" · τρέχουσα":i<ci?" · παιγμένη":""}</option>`).join("");
+  $("rdSel").innerHTML=R.map((r,i)=>`<option value="${i}" ${i===FX.round?"selected":""}>${i===ci?"● ":""}${esc(innerWidth<=600?shLabel(rLabel(r,i)):rLabel(r,i))}${innerWidth<=600?"":i===ci?" · τρέχουσα":i<ci?" · παιγμένη":""}</option>`).join("");
   $("rdPrev").disabled=FX.round<=0;$("rdNext").disabled=FX.round>=R.length-1;$("rdCur").disabled=FX.round===ci;
   $("fxView").innerHTML=[["cards",'<span class="big">▦ </span>Αναλυτικά'],["list",'<span class="big">☰ </span>Λίστα']].map(([k,n])=>`<button data-v="${k}" aria-pressed="${FX.view===k}">${n}</button>`).join("");
   $("fxSort").innerHTML=[["time",'<span class="big">🕒 </span>Ώρα'],["prob",'<span class="big">⬆ Πιο σίγουρο φαβορί</span><span class="sml">Φαβορί</span>']].map(([k,n])=>`<button data-s="${k}" aria-pressed="${FX.sort===k}">${n}</button>`).join("");
@@ -1206,7 +1212,11 @@ function openMatch(eid,k){
 }
 function oinVal(inp){
   const out=inp.closest("tr").querySelector("[data-v]");
-  const typed=parseFloat(String(inp.value).replace(",","."));const v=typed>1?typed:(+inp.dataset.b||0);
+  const raw=String(inp.value).trim().replace(",","."),typed=/^\d+(\.\d*)?$/.test(raw)?+raw:NaN;
+  // still typing "1" or "1,": say nothing yet
+  if(raw&&/^1\.?0*$/.test(raw)){out.textContent="";out.className="val";return}
+  if(raw&&(!(typed>1)||typed*inp.dataset.p>4)){out.textContent=/^[1-9]\d\d$/.test(raw)?`μήπως ${n2(typed/100)};`:"έλεγξέ το";out.className="val chk";return}
+  const v=typed>1?typed:(+inp.dataset.b||0);
   if(!(v>1)){out.textContent="";out.className="val";return}
   const edge=(+inp.dataset.p)*v-1;
   out.textContent=(edge>0?"+":"")+n1(edge*100)+"%"+(typed>1?"":" (DK)");out.className="val "+(edge>0?"pos":"neg");
