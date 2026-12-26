@@ -18,547 +18,228 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ποδόσφαιρο">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#0e0f11">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0b0c;--card:#17171a;--ink:#f2f2f2;--mut:#a1a1aa;--line:#2a2a30;--pitch:#e8590c;--pitch2:#b8410a;--acc:#ffd43b;--win:light-dark(#0b8a47,#3fd18a);--draw:light-dark(#9aa39d,#6f7d74);--loss:light-dark(#d0453a,#ff7a6e)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:.01em}
-.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.scroll{overflow-x:auto}button,input{font:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-.hd{background:linear-gradient(180deg,var(--pitch),var(--pitch2));color:#fff;padding-bottom:0;position:relative;overflow:hidden}
-.hd::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border:3px solid rgba(255,255,255,.14);border-radius:50%;pointer-events:none}
-.hd h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 6px}
-.hd p{margin:0 0 14px;opacity:.88;max-width:70ch}
-.ver{display:inline-block;background:var(--acc);color:#1a1a00;font:700 13px Barlow,system-ui,sans-serif;padding:2px 8px;border-radius:6px;vertical-align:middle;margin-left:8px}
-.bar0{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px;position:relative;z-index:1}
-.btn{border:0;background:rgba(255,255,255,.16);color:#fff;padding:8px 14px;min-height:40px;border-radius:10px;cursor:pointer;font-weight:600}
-.btn:hover{background:rgba(255,255,255,.26)}.btn:disabled{opacity:.5;cursor:wait}
-.upd{font-size:14px;opacity:.85}
-.tabs{display:flex;gap:4px;flex-wrap:wrap;position:relative;z-index:1}
-.tab{border:0;background:rgba(255,255,255,.12);color:#fff;padding:10px 16px;min-height:44px;border-radius:10px 10px 0 0;font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;font-size:18px;cursor:pointer}
-.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
-.tab:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
-
-.sec h2{font-size:30px;line-height:1.1;margin:0 0 4px}
-.sec .sub{color:var(--mut);margin:0 0 16px;font-size:15px}
-.msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--mut)}
-.msg.err{border-color:var(--loss);color:var(--ink)}
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;margin:0 8px 10px 0;flex-wrap:wrap}
-.seg button{border:0;background:none;color:var(--ink);padding:7px 14px;min-height:36px;border-radius:8px;cursor:pointer;font-weight:600}
-.seg button[aria-pressed=true]{background:var(--pitch);color:#fff}
-.seg button:focus-visible{outline:2px solid var(--acc)}
-#stTbl th[data-c]{cursor:pointer;user-select:none}#stTbl th[data-c]:hover{color:var(--ink)}
-#stTbl th.on{color:var(--ink)}
-.hot{font-weight:700;color:var(--win)}
-.xtra{font-size:13px;color:var(--mut);margin-top:3px}
-.rc{display:inline-block;width:8px;height:11px;background:#d0453a;border-radius:1px;vertical-align:-1px;margin-left:2px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.kpi b{display:block;font:800 clamp(28px,4vw,40px)/1 "Barlow Condensed",Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.kpi span{color:var(--mut);font-size:14px}
-@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-.fx{display:grid;gap:10px}
-.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:100px minmax(0,1fr) 360px;gap:16px;align-items:center}
-.m .when{color:var(--mut);font-size:14px;line-height:1.3;white-space:nowrap}
-.m .when b{display:block;color:var(--ink);font:700 20px "Barlow Condensed",Barlow,system-ui,sans-serif}
-.teams{font-weight:600;font-size:17px;line-height:1.35}
-.tm{display:flex;align-items:center;gap:8px}
-.tm img{width:22px;height:22px;object-fit:contain;flex:none}
-.tm .f{margin-left:auto}
-.teams small{display:block;color:var(--mut);font-weight:400;font-size:13px;margin-top:4px}
-.form{display:inline-flex;gap:2px}.form i{font:700 11px/16px Barlow,system-ui,sans-serif;font-style:normal;width:16px;text-align:center;border-radius:3px;color:#fff}
-.form .W{background:var(--win)}.form .D{background:var(--draw)}.form .L{background:var(--loss)}
-.prob{display:flex;height:28px;border-radius:8px;overflow:hidden;font:700 14px "Barlow Condensed",Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.prob div{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;overflow:hidden}
-.p1{background:var(--pitch)}.px{background:#7d8a82}.p2{background:#3b6fd6}
-.cap{font-size:12px;color:var(--mut);margin:3px 0 6px}
-.odds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.odds label{font-size:12px;color:var(--mut);display:grid;gap:2px}
-.odds input{width:100%;min-height:38px;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
-.odds input:focus-visible{outline:2px solid var(--acc);border-color:transparent}
-.val{font:700 12px Barlow,system-ui,sans-serif;white-space:nowrap}.val.pos{color:var(--win)}.val.neg{color:var(--loss)}
-@media(max-width:860px){.m{grid-template-columns:1fr}.m .when{display:flex;gap:10px;align-items:baseline}.m .when b{display:inline}}
-
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}
-th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font:600 13px Barlow,system-ui,sans-serif;color:var(--mut);background:light-dark(#f0f3ef,#222226)}
-td.t,th.t{text-align:left;white-space:normal}
-td.t span{display:inline-flex;align-items:center;gap:8px}td.t img{width:20px;height:20px;object-fit:contain}
-tr.row{cursor:pointer}tr.row:hover td{background:light-dark(#f3f7f3,#202024)}
-tr.row:focus-visible td{outline:2px solid var(--acc)}
-td.pos{font:700 17px "Barlow Condensed",Barlow,system-ui,sans-serif;width:34px}
-.wdl{display:flex;height:8px;border-radius:4px;overflow:hidden;width:90px;margin-left:auto}
-.wdl i{display:block}.w{background:var(--win)}.d{background:var(--draw)}.l{background:var(--loss)}
-.pts{font:800 19px "Barlow Condensed",Barlow,system-ui,sans-serif}
-.legend{color:var(--mut);font-size:13px;margin-top:8px;display:flex;gap:16px;flex-wrap:wrap}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-@media(max-width:600px){.hide-s{display:none}th,td{padding:8px 6px}}
-
-.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
-.r{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
-.r .sc{font:800 22px "Barlow Condensed",Barlow,system-ui,sans-serif;grid-row:span 2;font-variant-numeric:tabular-nums}
-.r small{color:var(--mut);font-size:13px}
-.note{color:var(--mut);font-size:13px;max-width:85ch;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
-.note p{margin:0 0 8px}
-details{margin-top:8px}summary{cursor:pointer;color:var(--ink)}
-
-.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
-.dlg.on{display:flex}
-.card{background:var(--card);color:var(--ink);border-radius:18px;max-width:480px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:94vh;overflow:auto}
-.card.wide{max-width:940px}
-.pickw{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 16px}
-.pickw select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--pitch);background:var(--card);color:var(--ink);max-width:100%;flex:1 1 360px}
-.mbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer;font-weight:600;margin-top:8px}
-.mbtn:hover{border-color:var(--pitch)}.mbtn:focus-visible{outline:2px solid var(--acc)}
-.r{cursor:pointer}.r:hover{border-color:var(--pitch)}.r:focus-visible{outline:2px solid var(--acc)}
-.mh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center;margin:4px 0 10px;clear:both}
-.mh .tn{font:700 22px/1.1 "Barlow Condensed",Barlow,system-ui,sans-serif;display:grid;justify-items:center;gap:4px}.mh img{width:52px;height:52px;object-fit:contain}
-.mh .tn small{font:500 13px Barlow,system-ui,sans-serif;color:var(--mut)}
-.mh .mid{font:800 40px/1 "Barlow Condensed",Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}.mh .mid small{display:block;font:500 13px/1.4 Barlow,system-ui,sans-serif;color:var(--mut);margin-top:4px}
-.cmpr{display:grid;grid-template-columns:64px 1fr 170px 1fr 64px;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.cmpr .lb{text-align:center;font-size:13px;color:var(--mut);line-height:1.2}
-.cmpr .v{font-weight:700}.cmpr .v.vl{text-align:right}
-.cmpr .v.best{color:var(--win)}
-.hb{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}.hb.hl{justify-content:flex-end}
-.hb i{display:block;background:var(--pitch)}.hb.hr i{background:#4a7bd6}
-.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.pred{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.pred div{background:var(--bg);border-radius:10px;padding:10px}.pred b{font:800 26px/1 "Barlow Condensed",Barlow,system-ui,sans-serif;display:block}.pred span{font-size:13px;color:var(--mut);display:block}
-.pred em{font-style:normal;font-size:13px}
-.lst{font-size:14px}.lst div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}.lst small{color:var(--mut);white-space:nowrap}
-.res-W{color:var(--win);font-weight:700}.res-L{color:var(--loss);font-weight:700}.res-D{color:var(--mut);font-weight:700}
-.card h4{font:700 20px "Barlow Condensed",Barlow,system-ui,sans-serif;margin:18px 0 6px}
-.tctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
-.tctl select{font:inherit;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.tctl label{display:flex;gap:6px;align-items:center;font-size:15px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
-.chip{display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:36px}
-.chip input,.tctl input[type=checkbox]{width:18px;height:18px;accent-color:var(--pitch)}
-.trk{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
-.trk small{display:block;color:var(--mut);margin-top:6px}.trk table{margin-top:8px;max-width:520px}
-.pbar{display:inline-block;width:46px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;vertical-align:middle;margin-right:6px}.pbar i{display:block;height:100%;background:var(--acc)}
-#tpTbl td,.mkt td{white-space:normal}#tpTbl td:first-child{white-space:nowrap}
-.lg{display:inline-block;font-size:11px;background:var(--pitch);color:#fff;border-radius:4px;padding:1px 6px;margin-right:4px;vertical-align:1px}
-.ok{color:var(--win);font-weight:800;font-size:18px}.ko{color:var(--loss);font-weight:800;font-size:18px}
-.mkt tr.grp td{background:light-dark(#f0f3ef,#222226);font-weight:700;color:var(--mut);font-size:13px}
-.mkt input{width:90px;min-height:34px;font-size:15px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right}
-.mkt td.val{font:700 13px Barlow,system-ui,sans-serif}
-.rdbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.rdbar select{font:600 17px Barlow,system-ui,sans-serif;min-height:46px;padding:6px 12px;border-radius:12px;border:2px solid var(--pitch);background:var(--card);color:var(--ink);flex:1 1 280px;max-width:520px}
-.nav{min-width:46px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;font-weight:700;cursor:pointer}
-.nav:hover:not(:disabled){border-color:var(--pitch)}.nav:disabled{opacity:.35;cursor:default}.nav.txt{font-size:15px;padding:0 14px}
-.nav:focus-visible{outline:2px solid var(--acc)}
-.rdbar .seg{margin:0}
-.rs{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:15px}
-.rs.mut{border-left-color:var(--line);font-size:14px}.rs .rl{color:var(--mut);flex-basis:100%}.rs .st em{font-style:normal;font-weight:700;color:var(--win);margin-left:2px}
-.chips2{display:flex;gap:6px;flex-wrap:wrap}
-.hit{font:600 13px Barlow,system-ui,sans-serif;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
-.hit.y{background:light-dark(#e3f5ea,#123a24);border-color:var(--win);color:var(--win)}
-.hit.n{background:light-dark(#fbe7e5,#3a1714);border-color:var(--loss);color:var(--loss)}
-.mfoot{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
-.mfoot .fl{font-size:13px;color:var(--mut)}.mfoot .mbtn{margin:0 0 0 auto}
-.sc2{font-weight:800;font-size:14px;padding:4px 10px;border-radius:8px}.sc2.y{color:var(--win)}.sc2.n{color:var(--loss)}
-.m .when b.score{font:800 34px/1 "Barlow Condensed",Barlow,system-ui,sans-serif;margin-bottom:4px}.m .when b.live{color:var(--loss)}
-.m.done{border-left:4px solid var(--acc)}
-.prob .act{box-shadow:inset 0 0 0 3px var(--acc);font-size:15px}
-table.fxl td{white-space:normal;vertical-align:middle}table.fxl td.mx{font-weight:800}table.fxl td.ac{background:light-dark(#fff4c2,#3a3410)}
-table.fxl .tm{display:flex;gap:6px;align-items:center}table.fxl .tm img{width:18px;height:18px;object-fit:contain}
-@media(max-width:860px){.mfoot .mbtn{margin-left:0}}
-@media(max-width:700px){.mgrid{grid-template-columns:1fr}.cmpr{grid-template-columns:48px 1fr 108px 1fr 48px}.pred{grid-template-columns:1fr 1fr}}
-.card h3{font-size:30px;margin:0 0 2px;line-height:1.1;display:flex;align-items:center;gap:10px}.card h3 img{width:34px;height:34px;object-fit:contain}
-.card .sub{margin:0 0 14px;color:var(--mut)}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.grid3 div{background:var(--bg);border-radius:10px;padding:10px}
-.grid3 b{display:block;font:800 26px/1 "Barlow Condensed",Barlow,system-ui,sans-serif}.grid3 span{font-size:13px;color:var(--mut)}
-.card p{margin:6px 0}.close{float:right;border:0;background:var(--bg);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
-.qnav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
-.qnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0}
-.qnav .wrap::-webkit-scrollbar{display:none}
-.qnav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
-.qnav a:hover{border-color:var(--pitch)}
-.qnav a:focus-visible{outline:2px solid var(--acc)}
-.sec{scroll-margin-top:52px}
-.rdnav{display:flex;gap:8px;align-items:center;flex:1 1 380px;max-width:620px}
-.odds label{align-content:start}
-.odds .val{white-space:normal;line-height:1.2}
-.rdnav select{flex:1 1 auto;min-width:0;max-width:none}
-@media(max-width:600px){
- .hd h1{font-size:30px}
- .hd p{display:none}
- .bar0{margin-bottom:10px}
- .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px)}
- .tabs::-webkit-scrollbar{display:none}
- .tab{flex:none;font-size:16px;padding:8px 13px}
- .band{padding-top:22px;padding-bottom:22px}
- h2{font-size:26px;margin-bottom:4px}
- .sub{font-size:14px}
- .rdnav{flex-basis:100%}
- .rdbar select{font-size:15px;padding:6px 8px}
- .rdbar .seg button{padding:7px 10px}
- .m{padding:12px;gap:10px}
- .teams{font-size:16px}
- .odds{gap:4px}
- .odds label{font-size:11px}
- .val{white-space:normal;line-height:1.2;font-size:11px}
- .hit{font-size:12px;padding:3px 8px}
- .mfoot .mbtn{width:100%;text-align:center}
- #tpTbl .pbar{display:none}
- .dlg{padding:0;align-items:stretch}
- .card,.card.wide{border-radius:0;max-height:none;height:100%;max-width:none;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
- .card h3{font-size:20px!important}
- .mh{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
- .mh .tn{font-size:16px;overflow-wrap:anywhere}
- .mh img{width:38px;height:38px}
- .mh .mid{font-size:26px}
- .pred b{font-size:22px}
- .mkt .pbar{display:none}
- .mkt td,.mkt th{padding-left:6px;padding-right:6px}
- .mkt{font-size:14px}
- .mkt input{width:58px;padding:4px 5px;font-size:14px}
- .mkt td.val{font-size:12px}
-}
-[hidden]{display:none!important}
-main .sec[data-scr]{display:none}
-main .sec.on{display:block}
-.scr{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
-.scr .wrap{display:flex;gap:6px;padding:8px 0}
-.scr button{display:flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Barlow,system-ui,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer}
-.scr button i{font-style:normal}
-.scr button[aria-current=page]{background:var(--pitch);border-color:var(--pitch);color:#fff}
-.scr button:focus-visible{outline:2px solid var(--acc)}
-.ib{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;width:30px;height:30px;font-size:16px;line-height:1;vertical-align:middle;cursor:pointer;margin-left:4px}
-.ib[aria-expanded=true]{color:var(--ink);border-color:var(--pitch)}
-.sub:empty{display:none}
-.h2b{margin-top:28px!important}
-.filt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 12px}
-.filt summary{cursor:pointer;font-weight:600;min-height:32px;line-height:1.4;padding:4px 0}
-.trk>small{display:none}
-.filt summary span{color:var(--mut);font-weight:400;font-size:14px}
-.filt[open] summary{margin-bottom:8px}
-.kstrip{margin:0 0 14px}
-.kt{font-size:14px;color:var(--mut);margin-bottom:6px}
-.kt b{color:var(--ink)}
-.kstrip .kpis{display:flex;flex-wrap:wrap;gap:6px}
-.kstrip .kpi{display:flex;gap:6px;align-items:baseline;padding:6px 10px;border-radius:10px}
-.kstrip .kpi b{display:inline;font-size:20px}
-.kstrip .kpi span{font-size:13px}
-.fx{grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));align-items:start}
-.fx>.scroll,.fx>.sub,.fx>.msg{grid-column:1/-1}
-.m{display:block}
-.mtop{display:flex;gap:14px;align-items:center;margin-bottom:10px}
-.m .mtop .when{display:block;flex:none;min-width:78px;white-space:normal}
-.m .mtop .when b{display:block}
-.mtop .teams{flex:1;font-size:18px;line-height:1.45}
-.mtop .tm .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.m .mfoot{border-top:0;padding-top:0;margin-top:10px}
-.mact{display:flex;gap:8px;margin-top:10px}
-.mact .mbtn{margin:0;flex:1;min-height:40px}
-.mmore[aria-expanded=true]{border-color:var(--pitch)}
-.more{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;display:grid;gap:10px;font-size:15px}
-.mrow .ml{display:block;color:var(--mut);font-size:13px;margin-bottom:2px}
-.mrow .fm{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.more .cap{margin:0}
-@media(max-width:600px){
- body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
- .hd h1{font-size:25px}
- .scr{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--line);border-bottom:0;padding:0 0 env(safe-area-inset-bottom);background:color-mix(in srgb,var(--bg) 94%,transparent)}
- .scr .wrap{gap:0;padding:4px 0}
- .scr button{flex:1;flex-direction:column;gap:1px;border:0;background:none;border-radius:10px;font-size:12px;padding:6px 2px;color:var(--mut)}
- .scr button i{font-size:20px}
- .scr button[aria-current=page]{background:none;color:var(--pitch)}
- .sub,.sec .sub{font-size:15px}
- .hit{font-size:14px;padding:4px 9px}
- .val{font-size:13px}
- .odds label{font-size:13px}
- .cap{font-size:13px}
- .r small,.teams small{font-size:14px}
- .mtop .teams{font-size:17px}
- .m .mtop .when{min-width:66px}
- .m .when b.score{font-size:30px}
- .mact .mbtn{font-size:15px}
- .hd h1{font-size:22px;margin-bottom:8px}
- .hd .ver{font-size:12px}
- .bar0{gap:8px;margin-bottom:8px}
- .bar0 .btn{min-height:34px;padding:5px 10px;font-size:14px}
- .upd{font-size:13px}
- .tab{font-size:15px;padding:7px 12px;min-height:38px}
- .kstrip .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
- .kstrip .kpi{display:block;padding:6px 8px}
- .kstrip .kpi b{display:block;font-size:20px}
- .kstrip .kpi span{font-size:12px;line-height:1.2;display:block}
-}
-#tpMode{margin:0 0 10px}
-#tpOddL select{margin:0 2px}
-.why{display:block;color:var(--mut);font-size:13px;line-height:1.4;margin-top:3px;font-weight:400}
-.why b{color:var(--ink);font-weight:600}
-.more .why{font-size:14px}
-#tpTbl .pm{display:none}
-@media(max-width:600px){#tpTbl .pm{display:block;font-size:14px;color:var(--ink);line-height:1.35}.why{font-size:14px}#tpTbl td{vertical-align:top}#tpTbl .pl{font-size:16px}}
-.sml,.swp{display:none}
-.why .mo{font-style:normal;white-space:nowrap}
-.why .wl,#tpTbl .why .wl{display:block}.why .wt{display:block!important;color:var(--pitch);font-weight:600}
-.why .wh{display:block}.more .why+.why{margin-top:8px}
-details.seas{margin-top:0;display:block}.seas summary{font-size:15px}.seas .sl{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px}
-@media(max-width:600px){
- .big{display:none}.sml{display:inline}
- .hd{padding-top:12px}
- .hd .wrap{position:relative}
- .hd h1{font-size:18px;margin:0 44px 2px 0;line-height:1.3;letter-spacing:0}
- .hd .ver{font-size:11px;margin-left:4px;padding:1px 6px}
- .bar0{margin-bottom:8px;min-height:20px;position:static}
- .bar0 .btn{position:absolute;right:0;top:0;width:40px;height:40px;padding:0;font-size:20px;z-index:2}
- .sec.band{padding-top:12px}
- .sec h2{font-size:24px}
- .rdbar{gap:6px;margin-bottom:8px}
- .rdbar .seg{flex-wrap:nowrap}
- .rdbar .seg button{padding:7px 9px;font-size:14px;min-height:38px}
- #rdCur:disabled{display:none}
- #stScope{flex-wrap:nowrap}#stScope button{padding:7px 10px;font-size:15px;white-space:nowrap}
- .swp{display:block;margin:0 0 6px;font-size:13px;color:var(--mut)}
- #stTbl{overflow:visible}
- #stTbl th:first-child,#stTbl td:first-child{position:sticky;left:0;z-index:1;background:#17171a;box-shadow:1px 0 0 var(--line);max-width:150px}
- #stTbl th:first-child{background:#222226}
- .oin,.rdbar select,.tctl select,.mkt input{font-size:16px}
- .mkt input{width:62px}
-}
-.tabw{display:flex;gap:8px;align-items:flex-end;position:relative;z-index:1}.tabw .tabs{flex:0 1 auto;min-width:0}
-.fl{width:22px;height:22px;object-fit:contain;flex:none}
-.ctw{position:relative;z-index:1;margin-bottom:14px}.ctry{display:contents}.ctw{display:flex;flex-wrap:wrap;gap:6px}
-.ct{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;background:rgba(0,0,0,.2);color:#fff;padding:6px 13px 6px 9px;min-height:38px;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
-.ct:hover{background:rgba(0,0,0,.34)}.ct[aria-pressed=true]{background:#fff;color:#1a1a1a}.ct:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
-#lgAdd{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);padding-left:13px}
-#ctBtn{display:none}
-.cgrid{clear:both;display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin:14px 0}
-.cgrid button{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 4px;cursor:pointer;min-width:0}
-.cgrid button[aria-pressed=true]{border-color:var(--pitch);box-shadow:inset 0 0 0 1px var(--pitch)}
-.cgrid .fl{width:30px;height:30px}.cgrid b{font-size:15px}.cgrid small{font-size:12px;color:var(--mut);text-align:center}
-.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:12px 0;align-items:start}
-.cl fieldset{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px 12px;min-width:0}
-.cl legend{float:left;width:100%;display:flex;gap:8px;align-items:center;padding:6px 0 2px}.cl legend+label{clear:both}
-.cl label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.cl label span{display:flex;gap:8px;align-items:center;min-width:0}
-.cl input{width:22px;height:22px;accent-color:var(--pitch);flex:none}.cl small{color:var(--mut);font-size:13px}
-@media(max-width:600px){.ctw{display:none}#ctBtn{display:inline-flex;flex:none;margin-bottom:5px;background:#fff;color:#1a1a1a;padding:5px 11px 5px 7px}#ctBtn i{font-style:normal;font-size:13px}
- .tabw .tabs{margin-right:calc(-1*max(5vw,16px));margin-left:0;padding:0 max(5vw,16px) 0 0}.cl{grid-template-columns:1fr;gap:6px}
- .cgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cgrid button{padding:8px 2px}.cgrid b{font-size:14px}}
-.lgq{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.grp td{background:var(--bg);text-align:left}
-#tpTbl .fl{width:15px;height:15px;vertical-align:-3px;margin:0 5px 0 0}
-.hd{padding-top:18px}.hd::after{right:-160px;top:-160px}
-.hd h1{font-size:30px;margin:0}
-.htop{display:flex;gap:12px;align-items:center;justify-content:space-between;position:relative;z-index:1}
-.hbt{display:flex;gap:6px;flex:none}
-.hsub{display:flex;gap:8px;align-items:center;min-height:24px;margin:2px 0 12px;position:relative;z-index:1}.hsub .ver{margin:0}
-.ctw{margin-bottom:10px}
-#updT{display:none}
-body[data-scr=td] #updT{display:inline}body[data-scr=td] #upd,body[data-scr=td] .ctw,body[data-scr=td] .tabw{display:none}
-body[data-scr=top][data-all="1"] .ctw,body[data-scr=top][data-all="1"] .tabw{display:none}
-.sec.band{padding-top:22px}
-.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:6px 0 12px}.days::-webkit-scrollbar{display:none}
-.days button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;font-weight:600;font-size:15px;cursor:pointer}
-.days button[aria-pressed=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}.days button:focus-visible{outline:2px solid var(--acc)}
-.sec h3{font-size:20px;margin:0 0 8px;line-height:1.2}
-.tdh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.tpc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;padding:12px 14px;margin-bottom:14px}
-.tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:2px 18px}
-.tpi{display:flex;gap:12px;align-items:center;padding:7px 0;cursor:pointer;border-radius:8px}.tpi:hover b,.tdr[data-e]:hover em{text-decoration:underline}
-.tpi:focus-visible,.tdr:focus-visible{outline:2px solid var(--acc)}
-.tpp{font:800 24px/1 "Barlow Condensed",Barlow,system-ui,sans-serif;color:var(--acc);min-width:46px}
-.tpi b{display:block;font-weight:600;line-height:1.3}.tpi small{display:block;color:var(--mut);font-size:14px;line-height:1.3}.tpi i{font-style:normal}
-.tpi .fl,.fr .fl{width:15px;height:15px;vertical-align:-3px;margin-right:5px}
-.tpm{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tpm .mbtn{margin-left:auto}
-#tdMsg .msg{margin-bottom:12px;padding:10px 14px;font-size:15px}
-.tdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:12px;align-items:start}
-.tdg{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.tdg h3{display:flex;align-items:center;gap:8px;font:600 15px Barlow,system-ui,sans-serif;margin:0;padding:8px 12px;background:#222226;letter-spacing:0}.tdg h3 span{color:var(--mut);font-weight:500}.tdg h3 .mbtn{margin:0 0 0 auto;padding:4px 10px;flex:none}
-.tdr{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line)}.tdr[data-e]{cursor:pointer}
-.tdw{font:600 13px/1.2 Barlow,system-ui,sans-serif;color:var(--mut)}.tdw .live{color:var(--loss)}
-.tdn>span{display:flex;align-items:center;gap:7px;line-height:1.5}.tdn img{width:18px;height:18px;object-fit:contain;flex:none}.tdn em{font-style:normal;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.tdn b{font:800 18px/1.2 "Barlow Condensed",Barlow,system-ui,sans-serif}
-.tdp{display:flex;gap:4px}.tdp i{font-style:normal;font-weight:600;font-size:14px;text-align:center;min-width:40px;padding:3px 0;border-radius:8px;background:var(--bg);color:var(--mut);line-height:1.25}.tdp i small{display:block;font-size:11px;font-weight:500}
-.tdp i.mx{background:var(--pitch);color:#fff}.tdp i.ac{box-shadow:0 0 0 2px var(--acc)}.tdp i.no{background:none;font-weight:400;font-size:13px;min-width:0}
-.gl{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-align:inherit;letter-spacing:inherit;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--mut)}
-.gl:focus-visible{outline:2px solid var(--acc);border-radius:3px}
-button.hit{color:var(--ink);cursor:help;text-decoration:none;min-height:32px;padding:4px 10px;border:1px solid var(--line);background:var(--bg);font:600 13px Barlow,system-ui,sans-serif}button.hit.y{color:var(--win);border-color:var(--win);background:#123a24}button.hit.n{color:var(--loss);border-color:var(--loss);background:#3a1714}
-.tip{position:fixed;z-index:20;width:max-content;max-width:min(320px,calc(100vw - 20px));background:#fff;color:#1a1a1a;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.4;box-shadow:0 8px 30px rgba(0,0,0,.5)}.tip b{display:block}
-.gls dt{font-weight:700;margin-top:12px}.gls dd{margin:0;color:var(--mut)}
-#fnd{width:100%;font-size:17px;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--pitch);background:var(--bg);color:var(--ink);margin:10px 0;clear:both}
-.fr{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:9px 4px;cursor:pointer;min-height:54px}.fr img:not(.fl){width:30px;height:30px;object-fit:contain}.fr b{display:block;line-height:1.3}.fr small{color:var(--mut);font-size:14px}.fr:hover{background:var(--bg)}.fr:focus-visible{outline:2px solid var(--acc)}
-.m[data-e]{cursor:pointer}.m[data-e]:hover{border-color:var(--pitch)}
-.m .mfoot .mbtn{margin:0 0 0 auto;width:auto;flex:none}
-.wys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}.wys .why{margin:0;font-size:14px}
-details.mkd{margin-top:18px}.mkd>summary{font:700 20px "Barlow Condensed",Barlow,system-ui,sans-serif;padding:6px 0}
-@media(max-width:600px){
- .hd{padding-top:10px}.hd h1{font-size:17px;margin:0}.htop{gap:6px}.hbt{gap:4px}.hbt .btn{width:38px;min-height:38px;height:38px;padding:0;font-size:17px}
- .hsub{margin:0 0 8px;min-height:20px}.hd .ver{margin:0}
- .sec.band{padding-top:12px}
- .days{margin-right:calc(-1*max(5vw,16px));padding-right:16px}
- .tdr{grid-template-columns:46px minmax(0,1fr) auto;gap:8px;padding:9px 10px}.tdp i{min-width:37px;font-size:13px}.tdn em{font-size:15px}
- .scr button{font-size:11px;padding:6px 0}
- .mkt th{white-space:normal;font-size:12px;line-height:1.2}.mkt td,.mkt th{padding-left:4px;padding-right:4px}.mkt input{width:54px}.mkt td.val{white-space:normal;width:50px}.mkt{font-size:14px}
- .m .mfoot{gap:6px}.m .mfoot .mbtn{min-height:36px}
-}
-.tpo{margin-left:auto;flex:none;text-align:right;font-size:14px;color:var(--mut);line-height:1.45}.tpo>span{display:block;white-space:nowrap}.tpi .tpo b{display:inline;font-weight:700;color:var(--ink);text-decoration:none}.tpi .tpo b.pos{color:var(--win)}.tpi .tpo b.neg{color:var(--loss)}
-@media(min-width:601px){.tpl{column-gap:40px}}
-.tpc.g-odds{border-left-color:var(--pitch)}.tpc.g-odds .tpp{color:var(--pitch)}.tpc .sub{margin:-4px 0 6px;font-size:14px}
-.pst{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:0 0 14px}.pst>summary{font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;list-style:none}.pst>summary::-webkit-details-marker{display:none}.pst>summary span{color:var(--mut);font-weight:400;font-size:14px}.pst>summary::after{content:"▾";margin-left:auto;color:var(--mut)}.pst[open]>summary::after{content:"▴"}
-.pst .msg{margin:0 0 10px;padding:10px 14px;font-size:15px}.pst .sub{margin:6px 0 10px;font-size:14px}
-.pdb{display:grid;grid-template-columns:1fr 76px 76px 16px;gap:8px;align-items:center;width:100%;min-height:46px;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:4px 2px}.pdb>span:first-child{font-weight:600}.pdb i{font-style:normal;color:var(--mut)}.pds{color:var(--mut);white-space:nowrap}.pds b{color:var(--ink)}.pdb:focus-visible{outline:2px solid var(--acc)}
-.pdo{padding:4px 0 2px}.pdo .tpc{background:var(--bg)}.pst .mbtn{margin-top:10px}
-@media(max-width:600px){.pst{padding:4px 10px}.pst>summary span{display:none}.pdo .tpc{padding:10px;margin-bottom:10px}.pdo .tpp{min-width:42px}.pdo .tpi{gap:8px}}
-.tpx{margin:0 0 14px;font-size:14px}
-.tpo .py{font-style:normal;font-size:13px;color:var(--mut)}.tpo .pyg{color:var(--win);font-weight:600}.tpo .pyl{color:var(--acc)}
-.tdv{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 14px;max-width:460px}.tdv button{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;min-height:42px;border-radius:9px;cursor:pointer}.tdv button[aria-pressed=true]{background:var(--pitch);color:#fff}.tdv button:focus-visible{outline:2px solid var(--acc)}
-#s-td[data-v=p] #tdL,#s-td[data-v=p] #tdPick,#s-td[data-v=m] #tdTop,#s-td[data-v=m] #pst{display:none}
-#tdTop>.msg{margin-bottom:14px}
-.tdn em{white-space:normal;overflow:visible;line-height:1.25;overflow-wrap:anywhere}.tdn>span{padding:2px 0}
-main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,255,.95)) drop-shadow(0 0 .7px rgba(255,255,255,.7))}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;margin-bottom:12px}.two .filt{margin:0;min-width:0}.two .filt[open]{grid-column:1/-1}.two summary span{color:var(--mut);font-weight:400}.two .trk{border:0;padding:0;margin:0;background:none}
-.dks{display:none}
-@media(max-width:600px){.two .filt{padding:6px 10px}.two summary{font-size:15px}.two summary span{display:block;font-size:13px;line-height:1.3}.dks{display:block;color:var(--mut);font-size:12px;white-space:nowrap}.scr button{letter-spacing:-.3px;font-size:10.5px;flex:1 1 auto;min-width:0}}
-.bst{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:10px 12px;margin:14px 0 4px}.bst small{display:block;color:var(--mut);font-size:13px}.bst>span>b{font-size:17px}
-.how summary{color:var(--mut);padding:6px 0}.how div{padding:2px 0}.how b{color:var(--ink)}
-.msg [data-near],.msg [data-seep]{margin-top:10px}.nodk{color:var(--mut);font-size:13px}#tpHint{margin:0 0 10px}
-.kpc{display:grid;justify-items:center;gap:5px;flex:none;min-width:62px}.kpc .tpp{min-width:0}
-.kp{font:600 12px/1 Barlow,system-ui,sans-serif;letter-spacing:0;color:var(--ink);background:none;border:1px solid #55555c;border-radius:99px;padding:6px 9px;cursor:pointer;position:relative;white-space:nowrap}.kp::after{content:"";position:absolute;inset:-9px -4px}.kp[aria-pressed=true],.kp.on{background:var(--pitch);border-color:var(--pitch);color:#fff}.kp:focus-visible,.fvb:focus-visible,.mydel:focus-visible{outline:2px solid var(--acc)}
-#tpTbl .kp{display:block;margin:7px 0 0 auto}.mkt .kp{padding:4px 7px;margin-left:4px}.mkt .kp::after{inset:-7px -3px}
-.fvb{border:0;background:none;color:var(--acc);font:600 14px/1 Barlow,system-ui,sans-serif;letter-spacing:0;min-height:40px;padding:0 6px;cursor:pointer;vertical-align:middle;white-space:nowrap}.fvb i{font-style:normal;font-size:20px;vertical-align:-2px}
-.fav{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px 4px;margin:0 0 14px}.fav h3{margin:0 0 2px;font-size:18px}
-.fvr{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);min-height:44px}.fav h3+.fvr{border-top:0}.fvr[data-e]{cursor:pointer}.fvr img{width:28px;height:28px;object-fit:contain;flex:none}.fvr b{display:block}.fvr small{color:var(--mut);font-size:14px}.fvr .live{display:inline;color:var(--loss)}.fvp{margin-left:auto;white-space:nowrap;color:var(--mut);font-size:14px;text-align:right}.fvp b{display:inline;color:var(--ink);font-size:16px}
-#s-td:not([data-v=my]) #tdMy,#s-td[data-v=my] :is(#tdNx,#tdDays,#tdFav,#tdMsg,#tdTop,#pst,#tdL,#tdPick){display:none}
-.myk{margin:0 0 12px;color:var(--mut)}.myk b{font:800 26px/1 "Barlow Condensed",Barlow,system-ui,sans-serif;color:var(--ink)}
-#tdMy .tpi .live{color:var(--loss);display:inline;font-weight:700}.mydel{flex:none;border:0;background:none;color:var(--mut);font-size:22px;min-width:36px;min-height:44px;margin-right:-8px;cursor:pointer}#tdMy .msg{margin-bottom:12px}#tdMy .tpi{border-bottom:1px solid var(--line)}
-.mid .lv{color:var(--loss)}.lin2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lin2 h4{margin:4px 0 6px;font-size:17px}.lin2 ol{list-style:none;margin:0;padding:0}.lin2 li{padding:3px 0;font-size:15px}.lin2 li i{font-style:normal;color:var(--mut);display:inline-block;min-width:22px}
+:root{color-scheme:dark;--bg:#0e0f11;--card:#191b1f;--ink:#f1f2f3;--mut:#9a9da5;--line:#25272c;--pitch:#f0702a;--acc:#ffd43b;--win:#3fd18a;--draw:#6f747d;--loss:#ff7a6e;--px:16px;--ff:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--ff);overflow-x:clip;font-variant-numeric:tabular-nums;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}h1,h2,h3,h4{line-height:1.2;margin:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+svg.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* frame: phone first, three columns on a wide screen */
+.md{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;gap:4px;padding:calc(6px + env(safe-area-inset-top)) 8px 2px var(--px);position:relative}
+.brand{flex:1;font-size:18px;font-weight:700}.ttl{display:none}
+.ic{display:grid;place-items:center;background:none;border:0;color:var(--mut);min-width:44px;height:44px;border-radius:10px}.ic span{display:none}
+.mnu{position:absolute;right:10px;top:calc(100% + 2px);z-index:12;width:min(300px,calc(100vw - 20px));background:#212329;border:1px solid #373a42;border-radius:14px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.mnu button{display:block;width:100%;text-align:left;background:none;border:0;min-height:46px;padding:6px 12px;border-radius:9px}.mnu button:hover{background:#2c2f36}.mnu button:disabled{opacity:.5}.mnu p{margin:6px 12px 8px;color:var(--mut);font-size:14px}
+.sd{position:fixed;inset:auto 0 0;z-index:8;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.sd .brand,.sd .lgs{display:none}
+.scr{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:0 auto;padding:4px 2px}
+.scr button{display:grid;justify-items:center;gap:3px;background:none;border:0;color:var(--mut);font-size:12.5px;padding:7px 0 6px;border-radius:10px;white-space:nowrap}.scr button[aria-current=page]{color:var(--pitch);font-weight:700}
+.sec{display:none;padding:0 var(--px) 24px}.sec.on{display:block}
+#pan{display:none}
+.days{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--px));padding:0 var(--px);border-bottom:1px solid var(--line)}.days::-webkit-scrollbar{display:none}
+.days button{flex:none;background:none;border:0;padding:0;min-height:44px;color:var(--mut)}.days button[aria-pressed=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--pitch)}
+.seg{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
+.seg button{background:none;border:0;padding:0;min-height:44px;color:var(--mut);white-space:nowrap}.seg button[aria-pressed=true],.seg button[aria-current=page]{color:var(--pitch);font-weight:700}
+.bar{display:flex;gap:4px 16px;align-items:center;justify-content:space-between;font-size:15px}.lnk{flex:none;background:none;border:0;padding:0;min-height:44px;color:var(--mut);white-space:nowrap}.lnk[aria-expanded=true]{color:var(--ink)}
+.sub{color:var(--mut);margin:8px 0;font-size:15px}.sub:empty{display:none}
+.msg{background:var(--card);border-radius:12px;padding:12px 16px;margin:12px 0;color:var(--mut)}.msg.err{color:var(--ink)}.msg .mbtn{margin-top:10px;color:var(--ink)}
+.mbtn{background:none;border:1px solid #3a3d45;border-radius:10px;padding:6px 14px;min-height:42px;font-weight:600}.mbtn:hover{border-color:var(--pitch)}.mbtn:disabled{opacity:.6}
+.fl{width:16px;height:16px;object-fit:contain;vertical-align:-2px;margin-right:6px;flex:none}
+img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,255,.8))}
+.lvs,.live,.lv{color:var(--loss)!important;font-weight:700}.ok{color:var(--win);font-style:normal;font-weight:800}.ko{color:var(--loss);font-style:normal;font-weight:800}
+/* one pick = one row */
+.pkh{display:none}
+.pk{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;grid-template-areas:"l p b" "m p b" "t o b";column-gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.pk.no{grid-template-areas:"l p b" "m p b" "t p b"}
+.pl{grid-area:l;font-size:17px;font-weight:600}.pmt{grid-area:m}.pmt img{display:none}.pt{grid-area:t;color:var(--mut);font-size:14px}.pt small{font-size:14px}.pt small::before{content:" · "}
+.pp{grid-area:p;font-size:24px;font-weight:700;text-align:right;line-height:1.1}.po{grid-area:o;text-align:right;color:var(--mut);font-size:14px;white-space:nowrap}.pk.no .po{display:none}.po i{font-style:normal}.pk .kp,.pk .mydel{grid-area:b}
+.kp,.mydel{display:grid;place-items:center;width:44px;height:48px;background:none;border:0;padding:0;color:var(--mut);margin-right:-6px;font-size:24px}.kp svg{pointer-events:none}.kp[aria-pressed=true],.kp.on{color:var(--pitch)}.kp[aria-pressed=true] svg,.kp.on svg{fill:currentColor}
+.rsh{padding:18px 0 8px;font-weight:600}.mor{text-align:center;padding:14px 0}
+/* one match = one row */
+.gh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px 0 4px;color:var(--mut);font-size:15px;font-weight:600}.gh button{background:none;border:0;padding:0;min-height:32px;text-align:left;color:inherit;font-weight:600}.gh b{font-weight:600}.gh button:hover{color:var(--ink)}
+.hd{display:flex;flex:none}.hd i,.tdp i{width:42px;text-align:right;font-style:normal;font-weight:500}
+.tdr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.tdr[data-e]{cursor:pointer}
+.tdw{color:var(--mut);font-size:14px;line-height:1.3}.tdw .fl{margin:4px 0 0}
+.tdn>span{display:flex;align-items:center;gap:8px;padding:2px 0}.tdn img{width:20px;height:20px;object-fit:contain;flex:none}.tdn em{font-style:normal;flex:1;line-height:1.2;overflow-wrap:anywhere}.tdn em.mx{font-weight:700}.tdn b{font-weight:700}
+.tdp{display:flex;color:var(--mut)}.tdp .mx{color:var(--ink);font-weight:700}.tdp .ac{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:5px}.tdp .no{width:auto;max-width:90px;font-size:13px}
+.fold{border-bottom:1px solid var(--line)}.fold>summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"›";margin-left:auto;color:var(--mut);font-size:20px;transition:transform .15s}.fold[open]>summary::after{transform:rotate(90deg)}.fold>summary span{color:var(--mut);font-size:14px}.fold[open]{padding-bottom:12px}
+.tdk{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mut);font-size:14px;margin:8px 0}.tdk u{text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:4px}
+#tdL>.tdall{padding:12px 0 0;color:var(--mut)}
+/* filters */
+.filt{background:var(--card);border-radius:12px;padding:8px 16px 14px;margin:4px 0 10px;font-size:15px}
+.tctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:6px 0}.tctl label,.chip{display:flex;gap:8px;align-items:center;min-height:40px}
+select{background:var(--bg);border:1px solid #3a3d45;border-radius:10px;min-height:44px;padding:4px 8px;font-size:16px;max-width:100%}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--pitch);flex:none}.chips{display:flex;flex-wrap:wrap;gap:0 18px}
+/* previous days */
+.pdb{display:grid;grid-template-columns:1fr 62px 62px 14px;gap:8px;align-items:center;width:100%;min-height:46px;background:none;border:0;border-top:1px solid var(--line);text-align:left;padding:4px 0}.pdb i{font-style:normal;color:var(--mut)}.pds{color:var(--mut);text-align:right}.pds b{color:var(--ink)}.pdh{color:var(--mut);font-size:14px;min-height:34px;border:0}
+.tpc h3{font-size:16px;padding:14px 0 2px}.tpm{display:flex;padding:12px 0 6px}
+.nxt,.fvh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:10px 14px;margin:12px 0}.nxt span,.fvh span{flex:1;min-width:150px}.fvh{color:var(--mut)}
+.wel{background:var(--card);border-radius:14px;padding:16px;margin:12px 0}.wel h3{font-size:18px}.wel p{margin:6px 0}.wel ul{margin:0 0 12px;padding-left:20px}.wel li{margin:5px 0}.wel .mbtn{margin:0 8px 6px 0}.welk{background:var(--pitch);border-color:var(--pitch);color:#1a0d05}
+/* leagues */
+.lgbar{display:none;padding:4px var(--px) 0}body[data-nav=lg] .lgbar,body[data-scr=top][data-all="0"] .lgbar{display:block}body[data-scr=top] #lgT{display:none}
+.lgn{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:0;min-height:46px;text-align:left}.lgn b{font-size:20px}.lgn .fl{width:24px;height:24px;margin:0}.lgn i{margin-left:auto;font-style:normal;color:var(--pitch);font-size:15px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}.tabs::-webkit-scrollbar{display:none}.tab{flex:none;background:var(--card);border:1px solid transparent;border-radius:99px;padding:4px 14px;min-height:40px;font-size:15px;color:var(--mut)}.tab[aria-selected=true]{color:var(--ink);font-weight:600;border-color:#4a4d56}.tab:only-child{display:none}
+.upd{color:var(--mut);font-size:14px}#lgT{border-bottom:1px solid var(--line);margin:0 calc(-1*var(--px));padding:0 var(--px)}
+.rdnav{display:flex;gap:6px;align-items:center;padding:10px 0 0}.rdnav select{flex:1}.nav{background:none;border:1px solid #3a3d45;border-radius:10px;min-width:44px;height:44px;font-size:20px}.nav:disabled{opacity:.3}.nav.txt{font-size:15px;padding:0 12px}#rdCur:disabled{display:none}
+.rs{font-size:15px;padding:8px 0;color:var(--mut)}.rs b{color:var(--ink);font-weight:600}.rl{display:block}.st{display:inline-block;margin:4px 16px 0 0}.st em{font-style:normal;color:var(--win);font-weight:700}.st em.md{color:var(--ink)}.st em.lo{color:var(--loss)}.seas summary{cursor:pointer;min-height:32px}
+.m{border-bottom:1px solid var(--line);padding:14px 0;cursor:pointer}.mtop{display:flex;gap:14px;align-items:center;margin-bottom:10px}.when{min-width:78px;color:var(--mut);font-size:14px}.when b{display:block;color:var(--ink);font-size:18px}.when .score{font-size:26px}
+.tm{display:flex;gap:8px;align-items:center;padding:2px 0;font-size:17px}.tm img{width:22px;height:22px;object-fit:contain}
+.prob{display:flex;gap:3px}.prob div{background:#33363d;border-radius:5px;height:26px;display:grid;place-items:center;font-size:14px;white-space:nowrap;overflow:hidden}.prob .mx{background:var(--pitch);color:#1a0d05;font-weight:700}.prob .act{box-shadow:inset 0 0 0 2px var(--acc)}
+.mfoot,.chips2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.mfoot{margin-top:10px}.mfoot .mbtn{margin-left:auto}.hit{background:var(--card);border:0;border-radius:8px;padding:5px 10px;font-size:14px;min-height:32px}.hit.y,.sc2.y{color:var(--win)}.hit.n,.sc2.n{color:var(--loss)}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:500;font-size:14px;color:var(--mut)}td.t,th.t{text-align:left;white-space:normal}td.t>span{display:flex;align-items:center;gap:10px}td.t img:not(.fl){width:22px;height:22px;object-fit:contain;flex:none}tr.row{cursor:pointer}td.pos{width:32px;color:var(--mut);text-align:left;padding-left:8px}td.pts,.hot{font-weight:700}.hot{color:var(--win)}.grp td{color:var(--mut);font-size:14px;padding-top:16px}
+.scroll{overflow-x:auto}.wdl{display:flex;height:6px;border-radius:3px;overflow:hidden;width:90px;margin-left:auto}.w{background:var(--win)}.d{background:var(--draw)}.l{background:var(--loss)}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin:12px 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+#stTbl th[data-c]{cursor:pointer}#stTbl th.on{color:var(--ink)}#stTbl th:first-child,#stTbl td:first-child{position:sticky;left:0;background:var(--bg);max-width:170px;z-index:1}
+.kt{color:var(--mut);font-size:14px;padding-top:12px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:14px 12px;padding:10px 0 6px}.kpi b{display:block;font-size:22px}.kpi span{color:var(--mut);font-size:14px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}.r .sc{font-weight:700;font-size:18px;grid-row:span 2}.r small{color:var(--mut);font-size:14px}.rc{display:inline-block;width:8px;height:11px;background:#d0453a;border-radius:1px;margin-left:2px}
+@media(max-width:700px){.hide-s{display:none}}
+/* favourites and kept picks */
+.sec h3{font-size:17px}.fav,.tpc{margin-top:12px}
+.fvr{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.fvr[data-e]{cursor:pointer}.fvr img{width:28px;height:28px;object-fit:contain;flex:none}.fvr b{display:block}.fvr small{color:var(--mut);font-size:14px}.fvr .live{display:inline}.fvp{flex:none;margin-left:auto;white-space:nowrap;color:var(--mut);font-size:14px;text-align:right}.fvp b{display:inline;color:var(--ink);font-size:17px}
+.myk{margin:18px 0 0;color:var(--mut)}.myk b{font-size:22px;color:var(--ink)}
+.fvb{background:none;border:0;color:var(--acc);font-size:14px;min-height:40px;padding:0 6px}.fvb i{font-style:normal;font-size:20px;vertical-align:-2px}.fvs{font-size:0;min-width:44px;min-height:44px}.fvs i{font-size:24px}
+/* windows and the analysis */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:9;align-items:center;justify-content:center}.dlg.on{display:flex}
+.card{background:var(--bg);width:100%;height:100%;overflow:auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.dlg{padding:20px}.card{max-width:520px;height:auto;max-height:94vh;border:1px solid #303239;border-radius:18px;padding:0 22px 24px}}
+.cbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;background:var(--bg);margin:0 -4px;padding:max(8px,env(safe-area-inset-top)) 4px 8px}.cbar h3{flex:1;display:flex;align-items:center;gap:10px;font-size:19px}.cbar h3 img:not(.fl){width:30px;height:30px;object-fit:contain}.close{background:none;border:0;color:var(--mut);font-size:28px;line-height:1;width:44px;height:44px;flex:none}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;text-align:center;padding:8px 0 16px;align-items:start}.tn{display:grid;justify-items:center;gap:3px;font-weight:700;font-size:16.5px;line-height:1.2;overflow-wrap:anywhere}.tn img{width:46px;height:46px;object-fit:contain;margin-bottom:4px}.tn small{font-weight:400;font-size:14px;color:var(--mut)}.tn .fvb{min-height:36px;margin:-4px 0}
+.vs .mid{max-width:96px;font-size:25px;font-weight:700;padding-top:12px;line-height:1.2}.vs .mid small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.form{display:inline-flex;gap:3px}.form i{font:700 11px/17px var(--ff);width:17px;text-align:center;border-radius:4px;color:#0e0f11}.form .W{background:var(--win)}.form .D{background:#9aa0aa}.form .L{background:var(--loss)}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr) 36px;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:14px 12px 14px 16px}.hero>b{font-size:36px;color:var(--pitch);line-height:1}.hero strong{display:block;font-size:18px;line-height:1.25}.hero small{display:block;color:var(--mut);font-size:14px}.hero small b{color:var(--ink)}
+.hw .mo{display:none}.hw{margin:3px 0}
+.why{color:var(--mut);font-size:14px;padding:6px 0}.why b{color:var(--ink);font-weight:600}.why .wh{display:block}.wl{display:block}.mo{font-style:normal}.wlo{color:var(--acc)}
+h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
+.pb{display:flex;gap:3px;height:10px}.pb i{background:#3a3d44;border-radius:3px}.pb .mx{background:var(--pitch)}.pbl{display:flex;justify-content:space-between;gap:10px;padding-top:7px;color:var(--mut)}.pbl .mx{color:var(--ink);font-weight:700}
+.k{display:grid;grid-template-columns:76px minmax(0,1fr) auto;padding:6px 0}.k span:first-child{color:var(--mut)}.k b{font-weight:700}
+.card .fold,.pan .fold{border:0;border-top:1px solid var(--line)}h4+.k~.fold:first-of-type{margin-top:12px}
+.pred{display:grid;gap:10px}.pred b{font-size:19px;margin-right:8px}.pred div>span{color:var(--mut);font-size:14px;display:block}.pred em{font-style:normal;color:var(--mut);font-size:14px}.pred strong{color:var(--ink)}.nw{white-space:nowrap;display:inline-block;margin-right:10px}.cap{color:var(--mut);font-size:14px;margin:10px 0}.cap b{color:var(--ink)}.cap summary{cursor:pointer;min-height:32px}
+.mkt{font-size:14px}.mkt th{white-space:normal;line-height:1.2;font-size:13px}.mkt td,.mkt th{padding:6px 4px}.mkt .kp{display:inline-grid;width:32px;height:34px;margin:0;vertical-align:middle}.mkt .kp svg{width:18px;height:18px}.mkt input{width:62px;min-height:38px;font-size:16px;padding:2px 6px;border:1px solid #3a3d45;border-radius:8px;background:var(--bg);text-align:right}.val{white-space:normal!important;width:52px;font-size:13px}.val.pos{color:var(--win)}.val.neg{color:var(--loss)}.val.chk{color:var(--acc)}.pbar{display:none}
+.cmpr{display:grid;grid-template-columns:44px 1fr 108px 1fr 44px;align-items:center;gap:8px;padding:6px 0}.cmpr .lb{text-align:center;font-size:13px;color:var(--mut);line-height:1.2}.cmpr .v{font-weight:600}.cmpr .vl{text-align:right}.cmpr .best{color:var(--win)}.hb{height:6px;border-radius:3px;background:var(--line);overflow:hidden;display:flex}.hb.hl{justify-content:flex-end}.hb i{background:#6d717b}
+.lst{font-size:15px}.lst>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding:7px 0;border-bottom:1px solid var(--line)}.lst small{color:var(--mut);font-size:13px}.res-W{color:var(--win);font-weight:700}.res-L{color:var(--loss);font-weight:700}.res-D{color:var(--mut);font-weight:700}
+.lin2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lin2 h4{padding-top:4px}.lin2 ol{list-style:none;margin:0;padding:0;font-size:15px}.lin2 li{padding:3px 0}.lin2 li i{font-style:normal;color:var(--mut);display:inline-block;min-width:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.grid3 b{display:block;font-size:22px}.grid3 span{color:var(--mut);font-size:14px}
+.ltm button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:4px 0;border:0;border-bottom:1px solid var(--line);background:none;font-size:15px;text-align:left}.ltm button>span:nth-child(2){flex:1}.ltm small,.ltm i{color:var(--mut);font-style:normal}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}.cgrid button{display:grid;justify-items:center;gap:3px;background:var(--card);border:1px solid transparent;border-radius:12px;padding:10px 4px}.cgrid button[aria-pressed=true]{border-color:var(--pitch)}.cgrid .fl{width:28px;height:28px;margin:0}.cgrid b{font-size:15px;font-weight:600}.cgrid small{font-size:13px;color:var(--mut)}
+.lgq{display:flex;gap:8px;margin:10px 0}.cl fieldset{margin:0;border:0;border-bottom:1px solid var(--line);padding:4px 0}.cl legend{float:left;width:100%;padding:8px 0 0}.cl legend+label{clear:both}.cl label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.cl small{color:var(--mut);margin-left:8px;font-size:14px}
+#fnd{width:100%;min-height:48px;font-size:17px;padding:8px 14px;border-radius:12px;border:1px solid #4a4d56;background:var(--card);margin:6px 0}.frw{display:flex;align-items:center;border-bottom:1px solid var(--line)}.fr{display:flex;flex:1;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:8px 0;min-height:56px}.fr img:not(.fl){width:30px;height:30px;object-fit:contain}.fr b{display:block;font-weight:600}.fr small{color:var(--mut);font-size:14px}
+.gls dt{font-weight:600;margin-top:14px}.gls dd{margin:2px 0 0;color:var(--mut)}.gl{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:inherit;cursor:help;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--mut)}button.hit.gl{text-decoration:none;padding:5px 10px;background:var(--card)}
+.tip{position:fixed;z-index:20;width:max-content;max-width:min(320px,calc(100vw - 20px));background:#f4f4f5;color:#17181b;border-radius:12px;padding:10px 14px;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.5)}.tip b{display:block}
 #tst{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#f4f4f5;color:#111;font-weight:600;border-radius:99px;padding:10px 18px;z-index:200;opacity:0;visibility:hidden;transition:opacity .2s;max-width:92vw;text-align:center;pointer-events:none}#tst.on{opacity:1;visibility:visible}
-@media(max-width:600px){.tdv button{font-size:14px;padding:0 4px;white-space:nowrap}.tdv button i{display:none}.tpi{gap:9px}}
-.tdv button i{font-style:normal}.tdv{max-width:560px;margin-top:8px}
-.lvs{color:var(--loss)!important;font-weight:700}.tpi .lvs,.pm .lvs{display:inline;white-space:nowrap}.m .when b.lvs{display:block;font-size:14px}
-.tdlv{border-color:var(--loss)}.tdlv h3 span{font-size:13px}.tdlv .tdw .fl{margin-top:5px}
-@media(max-width:640px){.tdr{gap:6px}.tdn>span{gap:5px}}
-.fvh{display:flex;gap:8px;align-items:center;border:1px dashed #55555c;border-radius:12px;padding:6px 6px 6px 12px;margin:0 0 14px;font-size:14px;color:var(--mut)}.fvh span{flex:1}.fvh .mbtn{margin:0;flex:none}.fvh .mydel{margin:0}
-.wel{background:var(--card);border:1px solid var(--pitch);border-radius:14px;padding:14px 16px;margin:10px 0 14px;max-width:720px}.wel h3{margin:0 0 4px;font-size:20px}.wel p{margin:0 0 8px}.wel ul{margin:0 0 12px;padding-left:20px}.wel li{margin:4px 0;line-height:1.4}.wel .mbtn{margin:0 8px 0 0}.wel .welk{background:var(--pitch);border-color:var(--pitch);color:#fff}
-.tdfin{grid-column:1/-1}.tdfin>summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;list-style:none}.tdfin>summary::-webkit-details-marker{display:none}.tdfin>summary::after{content:"▾";margin-left:auto;color:var(--mut)}.tdfin[open]>summary::after{content:"▴"}.tdfin>summary:focus-visible{outline:2px solid var(--acc)}
-.tdk{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 2px;font-size:14px;color:var(--mut)}.tdk span{display:inline-flex;align-items:center;gap:6px}.tdk i{width:16px;height:16px;border-radius:5px;background:var(--pitch)}.tdk .k2{background:none;box-shadow:inset 0 0 0 2px var(--acc)}.tdall .tdk{margin:4px 0 0}
-.tdw i{font-style:normal;font-weight:800;font-size:16px}
-.rsh td{font-weight:700;text-align:left!important;background:#222226;padding:10px 12px!important;white-space:normal!important}.rsh{scroll-margin-top:64px}
-.tph{margin-left:0!important}
-.frw{display:flex;align-items:center;border-bottom:1px solid var(--line)}.frw .fr{border-bottom:0;flex:1;min-width:0;width:auto}.fvs{font-size:0;min-width:48px;min-height:48px;flex:none}.fvs i{font-size:26px}.fnh{margin:8px 2px 4px;font-size:14px}
-.cbar{position:sticky;top:-22px;z-index:4;display:flex;align-items:center;gap:10px;margin:-22px -22px 8px;padding:12px 22px 10px;background:var(--card);border-bottom:1px solid var(--line)}.cbar h3{flex:1;min-width:0;margin:0;flex-wrap:wrap}.cbar .close{float:none;flex:none}
-.cbar .mtt{font-size:20px}.cbar .mtt span{min-width:0;overflow-wrap:break-word}.cbar .mtt small{display:block;font:500 13px/1.3 Barlow,system-ui,sans-serif;color:var(--mut);letter-spacing:0;margin-top:3px}
-@media(max-width:600px){.cbar{margin:-14px -14px 8px;padding:max(8px,env(safe-area-inset-top)) 14px 8px;top:-14px}.cbar .mtt{font-size:18px!important}}
-.nxt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px}.nxt span{flex:1;min-width:150px}.nxt .mbtn{margin:0;flex:none;background:var(--pitch);border-color:var(--pitch);color:#fff}
-.ft{padding:18px max(5vw,16px) 28px;text-align:center;color:var(--mut);font-size:14px}.ft p{margin:10px auto 0;max-width:560px;line-height:1.4}.ft .mbtn{margin:0}
-.tdn b{flex:none}
-@media(max-width:380px){.tdr{grid-template-columns:40px minmax(0,1fr) auto;gap:5px;padding:9px 8px}.tdw{font-size:12px}.tdp{gap:3px}.tdp i{min-width:31px;font-size:12px}.tdp i small{font-size:10px}.tdn em{font-size:14px}.tdn>span{gap:4px}.tdn img{width:16px;height:16px}.tdn b{font-size:16px}.tdlv h3 span{font-size:12px}}
-@media(max-width:345px){.tdn em{font-size:13px;letter-spacing:-.1px}.tdn>span{gap:3px}.tdr{gap:4px}.tdr{grid-template-columns:38px minmax(0,1fr) auto}}
-.kp{font-size:13px;padding:8px 6px;min-width:76px;text-align:center}.kpc{min-width:76px}.mkt .kp{min-width:0;padding:7px 10px}.mkt .kp::after{inset:-8px -4px}
-@media(max-width:345px){.kp{font-size:12px;padding:9px 3px;min-width:60px}.kpc{min-width:60px}.mkt .kp{padding:7px 8px}}
-.rs .st em.md{color:var(--ink)}.rs .st em.lo{color:var(--loss)}.val.chk{color:var(--acc)}
-@media(max-width:600px){table.fxl{font-size:14px}table.fxl th,table.fxl td{padding:8px 3px}table.fxl th:first-child,table.fxl td:first-child{padding-left:8px;width:46px}table.fxl th:nth-child(6),table.fxl td:nth-child(6){padding-right:8px}table.fxl td.pts{white-space:nowrap}table.fxl .tm{gap:5px}table.fxl .tm img{width:16px;height:16px}}
-@media(max-width:345px){table.fxl{font-size:13px}table.fxl th,table.fxl td{padding:8px 2px}table.fxl .tm img{display:none}table.fxl td:first-child{font-size:12px}table.fxl td.pts{font-size:17px}}
-@media(max-width:600px){table.fxl td.pts .lvs{display:block;font-size:10.5px;line-height:1.15;white-space:normal}}
-.nw{white-space:nowrap;display:inline-block;margin-right:10px}.tpt .mor td,.mor td{text-align:center!important;padding:12px!important}.mor .mbtn{margin:0;min-height:44px}
-.tn .fvb{white-space:normal;line-height:1.15}
-@media(max-width:345px){.lst>div{flex-wrap:wrap}#stScope button{padding-left:8px;padding-right:8px}}
-.why .wlo{color:var(--acc)}
-.ltm button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}.ltm button>span:nth-child(2){flex:1;min-width:0}.ltm small{color:var(--mut);white-space:nowrap}.ltm i{font-style:normal;color:var(--mut)}.ltm button:hover b{text-decoration:underline}
+.ft{padding:4px var(--px) 24px;color:var(--mut);font-size:13px;text-align:center}.ft p{margin:0}
+@media(max-width:345px){:root{--px:12px}.scr button{font-size:11px}.hd i,.tdp i{width:36px;font-size:14px}.tdr{grid-template-columns:40px minmax(0,1fr) auto;gap:6px}.tdn em{font-size:15px}.days{gap:18px}.seg{gap:0 14px}.bar{font-size:14px}.cmpr{grid-template-columns:40px 1fr 92px 1fr 40px;gap:6px}.hero{gap:10px;padding:12px 8px 12px 12px}.hero>b{font-size:30px}}
+@media(max-width:360px){.brand{font-size:17px}}
+/* wide screen: menu, list, analysis */
+@media(min-width:1100px){
+ :root{--px:26px}body{padding:0}
+ .app{display:grid;grid-template-columns:190px minmax(0,1fr) 344px;max-width:1560px;margin:0 auto;min-height:100vh}
+ .md{max-width:none;margin:0;width:100%;grid-column:2;grid-row:1}
+ .sd{position:sticky;top:0;inset:0 auto auto;height:100vh;overflow-y:auto;border:0;border-right:1px solid var(--line);padding:22px 14px;grid-column:1;grid-row:1;scrollbar-width:thin}
+ .sd .brand{display:block;font-size:19px;line-height:1.2;margin:0 8px 20px}.scr{display:block;padding:0}
+ .scr button{display:flex;gap:12px;align-items:center;width:100%;font-size:16px;padding:10px 8px}.scr button:hover{color:var(--ink)}.scr button[aria-current=page]{background:#1d1f24;color:var(--pitch)}
+ .sd .lgs{display:block;margin-top:24px}.lgs h5{margin:0 8px 6px;font-size:14px;font-weight:600;color:var(--mut)}.ct{display:flex;align-items:center;width:100%;background:none;border:0;border-radius:8px;padding:6px 8px;min-height:36px;text-align:left}.ct .fl{margin-right:10px}.ct:hover{background:var(--card)}body[data-nav=lg] .ct[aria-pressed=true]{background:#1d1f24;font-weight:600}.ct.or{color:var(--pitch)}
+ .top{padding:18px 18px 4px var(--px)}.top .brand{display:none}.ttl{display:block;flex:1;font-size:26px}
+ #srch{display:flex;gap:10px;border:1px solid var(--line);padding:0 50px 0 12px}#srch span{display:inline}#srch svg{width:20px;height:20px}#srch:hover,.ic:hover{color:var(--ink)}
+ #pan{display:block;grid-column:3;grid-row:1;position:sticky;top:0;height:100vh;overflow-y:auto;border-left:1px solid var(--line);padding:0 18px 24px;scrollbar-width:thin}.pan .close{display:none}.pan .cbar{padding-top:16px}.pan .cbar .mtt{font-size:15px;color:var(--mut);font-weight:600}.pan>.empty{color:var(--mut);text-align:center;margin-top:40vh}
+ .pk:hover,.tdr[data-e]:hover,tr.row:hover{background:#16181b}
+ .tdr{grid-template-columns:66px minmax(0,1fr) auto;margin:0 calc(-1*var(--px));padding:8px var(--px)}.hd i,.tdp i{width:56px}
+ .pk{margin:0 calc(-1*var(--px));padding-left:var(--px);padding-right:18px}.fold[open] .pk,.fold[open] .tdr{margin:0;padding-left:0;padding-right:0}
+ #stTbl th{white-space:normal;line-height:1.2;vertical-align:bottom}
+ .mnu{right:18px}.ft{text-align:left}#tst{bottom:28px}
+}
+@media(min-width:1260px){
+ .pkh,.pk,.pk.no{display:grid;grid-template-columns:76px minmax(120px,1.05fr) minmax(0,1.75fr) 78px 62px 34px;grid-template-areas:none;gap:10px;margin:0 calc(-1*var(--px));padding:0 14px 0 var(--px)}
+ .pkh{color:var(--mut);font-size:14px;padding-top:4px;padding-bottom:6px;border-bottom:1px solid var(--line)}.pkh :nth-child(n+4){text-align:right}
+ .pk{min-height:52px}.pk>*,.pk .kp,.pk .mydel{grid-area:auto}.pk>.pt{order:0}.pl{font-size:15px;line-height:1.25}.pmt{font-size:15px;line-height:1.35}.pmt img{display:inline-block;width:20px;height:20px;object-fit:contain;vertical-align:-5px;margin-right:7px}.pt{font-size:15px;line-height:1.25}.pt small{display:block;font-size:13px}.pt small::before{content:""}.pk .po,.pk.no .po{display:block;font-size:15px}.po .w0{display:none}.pp{font-size:20px}
+ .fold[open] :is(.pk,.pk.no,.pkh){margin:0;padding-left:0;padding-right:0}
+}
+@media(min-width:1400px){.app{grid-template-columns:208px minmax(0,1fr) 384px}}
 </style>
 </head>
-<body data-scr="td">
-<header class="band hd"><div class="wrap">
-  <div class="htop"><h1>Στατιστικά Ποδοσφαίρου</h1><div class="hbt"><button class="btn" id="srch" aria-label="Βρες ομάδα">🔍<span class="big"> Βρες ομάδα</span></button><button class="btn" id="help" aria-label="Τι σημαίνουν οι όροι">?<span class="big"> Τι σημαίνουν</span></button><button class="btn" id="refresh" aria-label="Ανανέωση">↻<span class="big"> Ανανέωση</span></button></div></div>
-  <div class="hsub"><span class="ver" id="ver"></span><span class="upd" id="upd"></span><span class="upd" id="updT"></span></div>
-  <div class="ctw"><div class="ctry" id="ctry" role="group" aria-label="Χώρες"></div><button class="ct" id="lgAdd" title="Διάλεξε ποια πρωταθλήματα θέλεις να βλέπεις">＋ Επιλογή</button></div>
-  <div class="tabw"><button class="ct" id="ctBtn"></button><div class="tabs" role="tablist" id="tabs"></div></div>
-</div></header>
-
-<nav class="scr" id="scr" aria-label="Οθόνες"><div class="wrap"><button data-s="td" aria-current="page"><i>📅</i>Σήμερα</button><button data-s="fx"><i>⚽</i>Πρωταθλήματα</button><button data-s="top"><i>⭐</i>Κορυφαίες</button><button data-s="tbl"><i>🏆</i>Βαθμολογία</button><button data-s="st"><i>📊</i>Ομάδες</button></div></nav>
+<body data-scr="top" data-nav="top">
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="card" id="card"></div></div>
+<div class="app">
+<nav class="sd" aria-label="Μενού"><div class="brand">Στατιστικά<br>Ποδοσφαίρου</div>
+ <div class="scr" id="scr"><button data-s="top" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Επιλογές</button><button data-s="td"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v5M16 2v5"/></svg>Αγώνες</button><button data-s="lg"><svg class="i" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 01-10 0zM12 15v5M8 20h8M7 6H3v1a4 4 0 004 4M17 6h4v1a4 4 0 01-4 4"/></svg>Πρωταθλήματα</button><button data-s="my"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>Δικές μου</button></div>
+ <div class="lgs"><h5>Πρωταθλήματα</h5><div id="ctry" role="group" aria-label="Χώρες"></div></div>
+</nav>
+<div class="md">
+<header class="top"><div class="brand">Στατιστικά Ποδοσφαίρου</div><h1 class="ttl" id="ttl">Επιλογές</h1>
+ <button class="ic" id="srch" aria-label="Βρες ομάδα"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Βρες ομάδα</span></button>
+ <button class="ic" id="mnB" aria-label="Περισσότερα" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/></svg></button>
+ <div class="mnu" id="mnu" hidden><button id="refresh">Ανανέωση</button><button id="help">Τι σημαίνουν οι όροι</button><button id="lgAdd">Ποια πρωταθλήματα βλέπω</button><button id="shr">Στείλε την σε φίλο</button><button id="abt">Πώς βγαίνουν τα νούμερα</button><button id="nwB">Τι νέο</button><p id="ver"></p></div>
+</header>
 <main>
-<section class="band sec on" id="s-td" data-scr="td"><div class="wrap">
-  <div class="tdh"><h2 id="tdT">Σήμερα</h2><span class="sub" id="tdN" style="margin:0"></span></div>
-  <div id="tdWel"></div>
-  <div class="tdv" id="tdV" role="group" aria-label="Τι να δείχνει"></div>
-  <div class="days" id="tdDays" role="group" aria-label="Ημέρα"></div>
-  <div id="tdFav"></div>
-  <div id="tdMy"></div>
-  <div id="tdMsg" role="status"></div>
-  <div id="tdNx"></div>
-  <div id="tdTop"></div>
-  <details class="pst" id="pst"><summary>🗂 Προηγούμενες ημέρες <span>πόσες έπεσαν μέσα</span></summary><div id="pstB"></div></details>
-  <div class="tdl" id="tdL"></div>
-  <button class="mbtn" id="tdPick" style="margin-top:16px">Ποια πρωταθλήματα θέλω να βλέπω</button>
-</div></section>
+<div class="lgbar"><button class="lgn" id="ctBtn"></button><div class="tabs" role="tablist" id="tabs"></div><div class="seg" id="lgT"><button data-s="fx">Αγώνες</button><button data-s="tbl">Βαθμολογία</button><button data-s="st">Στατιστικά</button></div></div>
 
-<section class="band sec" id="s-fx" data-scr="fx"><div class="wrap">
-  <h2>Πρωταθλήματα <button class="ib" aria-expanded="false" aria-label="Τι δείχνει αυτό">ⓘ</button></h2>
-  <p class="sub info" hidden>Διάλεξε αγωνιστική: τρέχουσα, επόμενες ή παλιές για να δεις αν έπεσαν μέσα οι προβλέψεις (✓/✗). Η μπάρα δείχνει την πιθανότητα: μοντέλο και αγορά (DraftKings) μισά-μισά όπου υπάρχουν αποδόσεις, αλλιώς μόνο το μοντέλο. Σε παιγμένο αγώνα, το κίτρινο περίγραμμα δείχνει τι έγινε. Ώρες Ελλάδας. Πάτα έναν αγώνα για την ανάλυσή του: γιατί, φόρμα, κόρνερ, κάρτες και αποδόσεις.</p>
-  <div class="rdbar"><div class="rdnav"><button class="nav" id="rdPrev" aria-label="Προηγούμενη αγωνιστική">‹</button><select id="rdSel" aria-label="Αγωνιστική"></select><button class="nav" id="rdNext" aria-label="Επόμενη αγωνιστική">›</button></div><button class="nav txt" id="rdCur">Τρέχουσα</button>
-    <span class="seg" id="fxView"></span><span class="seg" id="fxSort"></span></div>
-  <div id="rdSum"></div>
-  <div class="pickw" hidden><label for="pick"><strong>Ανάλυση αγώνα:</strong></label><select id="pick"></select></div>
-  <div class="fx" id="fx"></div>
-</div></section>
-
-<section class="band sec" id="s-top" data-scr="top"><div class="wrap">
-  <h2>Κορυφαίες επιλογές <button class="ib" aria-expanded="false" aria-label="Τι δείχνει αυτό">ⓘ</button></h2>
-  <p class="sub info" hidden>«Γιατί»: σε πόσους από τους προηγούμενους αγώνες κάθε ομάδας στη διοργάνωση βγήκε το ίδιο (μ.ό. = μέσος όρος ανά αγώνα). Η πιθανότητα βγαίνει από το μοντέλο, που μετράει και τη δύναμη των αντιπάλων, οπότε δεν είναι ο ίδιος αριθμός. «🎯 Απόδοση»: επιλογές με δίκαιη απόδοση μέσα στο εύρος που διαλέγεις (προεπιλογή 1,40–1,70, δηλαδή πιθανότητα περίπου 59%–71%), από το μοντέλο που μετράει όλους τους αγώνες της σεζόν του πρωταθλήματος. Παίζεται μόνο αν το πρακτορείο σου δίνει ίση ή μεγαλύτερη απόδοση από τη «δίκαιη». «⭐ Πιο πιθανές»: Οι πιο πιθανές επιλογές κατά το μοντέλο, από τη μεγαλύτερη πιθανότητα. Μεγάλη πιθανότητα σημαίνει μικρή απόδοση: παίζεται μόνο αν το πρακτορείο δίνει πάνω από τη «δίκαιη» απόδοση. ⚠ Κόρνερ: στις δοκιμές οι επιλογές πάνω από 70% έβγαιναν αισθητά λιγότερο απ' όσο έλεγε το μοντέλο, γι' αυτό είναι κλειστά από προεπιλογή. G/G: σχεδόν απρόβλεπτο, οι πιθανότητες μένουν κοντά στο ποσοστό του πρωταθλήματος. Το «πόσο έπεσε μέσα» μετράει παλιότερες αγωνιστικές (από την 4η), με πρόβλεψη μόνο από όσα ήξερε το μοντέλο πριν από κάθε αγωνιστική· αν το «κέρδισαν» είναι σταθερά κάτω από το «περίμενε», το μοντέλο είναι υπεραισιόδοξο σε αυτή την κατηγορία.</p>
-  <span class="seg" id="tpMode"></span>
+<section class="sec on" id="s-top" data-scr="top">
   <div class="days" id="tpDays" role="group" aria-label="Ημέρα"></div>
   <div class="tctl"><select id="tpRound" aria-label="Αγωνιστική"></select></div>
-  <p class="sub" id="tpHint"></p>
-  <div id="tpMsg" role="status"></div>
-  <div class="two"><details class="filt"><summary>⚙ Φίλτρα <span id="tpFsum"></span></summary>
-    <span class="seg" id="tpScope"></span>
-    <p class="sub" id="tpSub"></p>
+  <div id="tdWel"></div>
+  <div class="bar"><span class="seg" id="tpMode"></span><button class="lnk" id="tpFb" aria-expanded="false" aria-controls="tpF">Φίλτρα</button></div>
+  <div class="filt" id="tpF" hidden><span class="seg" id="tpScope"></span>
     <div class="tctl"><label id="tpMinL">Τουλάχιστον <select id="tpMin" aria-label="Ελάχιστη πιθανότητα"><option value="0.55">55%</option><option value="0.6">60%</option><option value="0.65">65%</option><option value="0.7">70%</option><option value="0.75">75%</option><option value="0.8">80%</option><option value="0.85">85%</option><option value="0.9">90%</option></select></label><label id="tpOddL">Απόδοση από <select id="tpOmin" aria-label="Απόδοση από"><option value="1.2">1,20</option><option value="1.25">1,25</option><option value="1.3">1,30</option><option value="1.35">1,35</option><option value="1.4">1,40</option><option value="1.45">1,45</option><option value="1.5">1,50</option><option value="1.55">1,55</option><option value="1.6">1,60</option><option value="1.65">1,65</option><option value="1.7">1,70</option><option value="1.75">1,75</option><option value="1.8">1,80</option><option value="1.9">1,90</option><option value="2">2,00</option><option value="2.2">2,20</option><option value="2.5">2,50</option></select> έως <select id="tpOmax" aria-label="Απόδοση έως"><option value="1.2">1,20</option><option value="1.25">1,25</option><option value="1.3">1,30</option><option value="1.35">1,35</option><option value="1.4">1,40</option><option value="1.45">1,45</option><option value="1.5">1,50</option><option value="1.55">1,55</option><option value="1.6">1,60</option><option value="1.65">1,65</option><option value="1.7">1,70</option><option value="1.75">1,75</option><option value="1.8">1,80</option><option value="1.9">1,90</option><option value="2">2,00</option><option value="2.2">2,20</option><option value="2.5">2,50</option></select></label><label><input type="checkbox" id="tpOne"> Μία ανά αγώνα (η πιο πιθανή)</label><label id="tpLowL"><input type="checkbox" id="tpLow"> Και όσες πληρώνουν κάτω από 1,05</label></div>
-    <div class="chips" id="tpMk"></div>
-  </details>
-  <details class="filt" id="tpTrk"><summary>📊 Έπεσαν μέσα <span id="tpTsum"></span></summary><div id="tpTrack"></div></details></div>
-  <div class="scroll"><table id="tpTbl"></table></div>
-</div></section>
+    <div class="chips" id="tpMk"></div><p class="sub" id="tpSub"></p></div>
+  <div id="tpMsg" role="status"></div>
+  <div id="tdNx"></div>
+  <div id="tpTbl"></div>
+  <p class="sub" id="tpHint"></p>
+  <details class="fold" id="pst"><summary>Προηγούμενες ημέρες</summary><div id="pstB"></div></details>
+  <details class="fold" id="tpTrk"><summary>Πόσο έπεσαν μέσα <span id="tpTsum"></span></summary><div id="tpTrack"></div></details>
+</section>
 
-<section class="band sec" id="s-tbl" data-scr="tbl"><div class="wrap">
-  <h2>Βαθμολογία</h2>
-  <div class="kstrip"><div class="kt"><b id="kpiT"></b> <span id="kpiS"></span></div><div class="kpis" id="kpis"></div></div>
-  <div class="scroll"><table id="tbl"></table></div>
+<section class="sec" id="s-td" data-scr="td">
+  <div class="days" id="tdDays" role="group" aria-label="Ημέρα"></div>
+  <p class="sub"><span id="tdN"></span><span id="updT"></span></p>
+  <div id="tdMsg" role="status"></div>
+  <div id="tdL"></div>
+</section>
+
+<section class="sec" id="s-my" data-scr="my"><div id="tdFav"></div><div id="tdMy"></div></section>
+
+<section class="sec" id="s-fx" data-scr="fx">
+  <div class="rdnav"><button class="nav" id="rdPrev" aria-label="Προηγούμενη αγωνιστική">‹</button><select id="rdSel" aria-label="Αγωνιστική"></select><button class="nav" id="rdNext" aria-label="Επόμενη αγωνιστική">›</button><button class="nav txt" id="rdCur">Τρέχουσα</button></div>
+  <div class="bar"><span class="upd" id="upd"></span><button class="lnk" id="fxB" aria-expanded="false" aria-controls="fxO">Εμφάνιση</button></div>
+  <div class="filt" id="fxO" hidden><span class="seg" id="fxView"></span><span class="seg" id="fxSort"></span></div>
+  <div id="rdSum"></div>
+  <div hidden><select id="pick" aria-label="Αγώνας"></select></div>
+  <div class="fx" id="fx"></div>
+</section>
+
+<section class="sec" id="s-tbl" data-scr="tbl">
+  <table id="tbl"></table>
   <div class="legend" id="legend"></div>
-  <h2 class="h2b">Τελευταία αποτελέσματα</h2>
-  <p class="sub" id="lastSub"></p>
-  <div class="res" id="res"></div>
-</div></section>
+  <details class="fold"><summary>Τελευταία αποτελέσματα <span id="lastSub"></span></summary><div class="res" id="res"></div></details>
+</section>
 
-<section class="band sec" id="s-st" data-scr="st"><div class="wrap">
-  <h2>Στατιστικά ομάδων <button class="ib" aria-expanded="false" aria-label="Τι δείχνει αυτό">ⓘ</button></h2>
-  <p class="sub info" id="stSub" hidden>Όλη η σεζόν, ανά αγώνα. Πάτα στην επικεφαλίδα μιας στήλης για ταξινόμηση.</p>
-  <div><span class="seg" id="stTabs"></span><span class="seg" id="stScope"></span></div>
-  <p class="swp">Σύρε αριστερά για κι άλλες στήλες →</p>
+<section class="sec" id="s-st" data-scr="st">
+  <div class="kt"><b id="kpiT"></b> <span id="kpiS"></span></div><div class="kpis" id="kpis"></div>
+  <h4>Ανά ομάδα</h4><div class="seg" id="stTabs"></div><div class="seg" id="stScope"></div>
   <div class="scroll"><table id="stTbl"></table></div>
-  <div class="note">
-    <details><summary>Πηγή, μοντέλο και πώς διαβάζονται τα νούμερα</summary>
-    <p><strong>Πηγή:</strong> ESPN (δωρεάν, χωρίς κλειδί). Τα στοιχεία κρατιούνται για 30 λεπτά· πάτα «Ανανέωση» για φρέσκα. Την πρώτη φορά σε κάθε πρωτάθλημα κατεβαίνει όλη η σεζόν (μερικά δευτερόλεπτα)· οι μήνες που έχουν τελειώσει φυλάγονται και δεν ξανακατεβαίνουν.</p>
+  <p class="sub" id="stSub"></p>
+</section>
+</main>
+<footer class="ft"><p>Μόνο για ενημέρωση, 21+. Οι προβλέψεις είναι εκτιμήσεις και χάνουν συχνά. Παίξε υπεύθυνα.</p></footer>
+<div id="abtT" hidden><p><strong>Πηγή:</strong> ESPN (δωρεάν, χωρίς κλειδί). Τα στοιχεία κρατιούνται για 30 λεπτά· πάτα ⋯ → Ανανέωση για φρέσκα. Την πρώτη φορά σε κάθε πρωτάθλημα κατεβαίνει όλη η σεζόν (μερικά δευτερόλεπτα)· οι μήνες που έχουν τελειώσει φυλάγονται και δεν ξανακατεβαίνουν.</p>
     <p><strong>Κάρτες:</strong> κίτρινες + κόκκινες (η δεύτερη κίτρινη μετράει όπως την καταγράφει η πηγή). <strong>Πρόβλεψη κόρνερ/καρτών:</strong> ίδιο μοντέλο με τα γκολ (τι κάνει η ομάδα, τι δέχεται ο αντίπαλος, εντός/εκτός), με αρνητική διωνυμική κατανομή που ταιριάζει καλύτερα στα κόρνερ και τις κάρτες. Η πηγή δεν είναι επίσημη υπηρεσία, οπότε κάποια μέρα μπορεί να αλλάξει.</p>
     <p><strong>Μοντέλο (v6):</strong> δύναμη επίθεσης και άμυνας κάθε ομάδας από όλους τους αγώνες της σεζόν, με διόρθωση για τη δυσκολία των αντιπάλων· οι πρόσφατοι αγώνες μετράνε περισσότερο (μισή βαρύτητα κάθε 90 ημέρες), οι ομάδες με λίγους αγώνες «τραβιούνται» προς τον μέσο όρο, πλεονέκτημα έδρας. Γκολ με Poisson + διόρθωση Dixon‑Coles. Όπου υπάρχουν αποδόσεις, η τελική πιθανότητα 1‑Χ‑2 (και Over/Under στη γραμμή του πρακτορείου) είναι ο μέσος όρος μοντέλου και αγοράς. Ρυθμίστηκε σε 502 αγώνες της σεζόν με πρόβλεψη μόνο από τα προηγούμενα. Είναι εκτίμηση, όχι εγγύηση.</p>
-    <p><strong>Αξία:</strong> πιθανότητα × απόδοση − 1. Θετικό = η απόδοση πληρώνει παραπάνω απ' όσο «αξίζει» κατά το μοντέλο. Τα πρακτορεία έχουν περιθώριο κέρδους, άρα ακόμα κι όταν υπάρχει αξία, χάνεις πολλές φορές πριν φανεί.</p>
-    </details>
-    <details><summary>Τι νέο</summary><ul id="news"></ul></details>
-  </div>
-</div></section>
-</main>
-<footer class="ft"><button type="button" class="mbtn" id="shr">📤 Στείλε την σε φίλο</button><p>Μόνο για ενημέρωση, 21+. Οι προβλέψεις είναι εκτιμήσεις και χάνουν συχνά. Παίξε υπεύθυνα.</p></footer>
+    <p><strong>Αξία:</strong> πιθανότητα × απόδοση − 1. Θετικό = η απόδοση πληρώνει παραπάνω απ' όσο «αξίζει» κατά το μοντέλο. Τα πρακτορεία έχουν περιθώριο κέρδους, άρα ακόμα κι όταν υπάρχει αξία, χάνεις πολλές φορές πριν φανεί.</p></div><ul id="news" hidden></ul>
+</div>
+<aside id="pan" class="pan" aria-label="Ανάλυση"><p class="empty">Πάτα έναν αγώνα για να δεις την ανάλυσή του.</p></aside>
+</div>
 <div id="tst" role="status" aria-live="polite"></div>
-
 <div class="tip" id="tip" role="status" hidden></div>
-<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="card" id="card"></div></div>
 
 <script>
 {
-const VERSION=33;
+const VERSION=34;
 const NEWS=[
+ [34,"Νέα, πιο καθαρή εμφάνιση, άλλη για κινητό και άλλη για υπολογιστή. Τέσσερις οθόνες: Επιλογές, Αγώνες, Πρωταθλήματα, Δικές μου. Στον υπολογιστή η ανάλυση ανοίγει δίπλα στη λίστα. Το σημάδι δίπλα σε μια επιλογή την κρατάει στις «Δικές μου», μαζί με τις αγαπημένες ομάδες. Οι προβλέψεις δεν άλλαξαν."],
  [33,"Διορθώθηκε η Σαουδική Αραβία, που δεν φόρτωνε σε νέους χρήστες. Το «Γιατί» εξηγεί πρώτα την επιλογή που προτείνουμε και λέει όταν το ιστορικό δεν τη στηρίζει. Η καρτέλα ομάδας δείχνει τους 5 τελευταίους αγώνες. Η φόρμα (Ν, Ι, Η) γραφόταν ανάποδα: τώρα ο πιο πρόσφατος είναι δεξιά."],
  [32,"Κορυφαίες: 30 επιλογές τη φορά και «Δείξε κι άλλες». Κρύβονται όσες πληρώνουν κάτω από 1,05 (τις ανοίγεις από τα Φίλτρα). Στους ζωντανούς αγώνες μπαίνει ✓ ή ✗ μόλις κριθεί η επιλογή."],
  [31,"Σωστός αριθμός αγωνιστικής και στα πρωταθλήματα με πολλές αναβολές, όπως η Ισπανία."],
@@ -616,6 +297,10 @@ const p3=q=>{const v=q.map(x=>x*100),r=v.map(Math.round),mx=v.indexOf(Math.max(.
   return r.map(x=>x+"%")};
 const ls={full:false,get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 
+const WD=matchMedia("(min-width:1100px)");
+// the analysis lives beside the list on a wide screen, in a window elsewhere
+const MCD=()=>$(WD.matches?"pan":"card"),CP=(t,f,c)=>["card","pan"].forEach(i=>$(i).addEventListener(t,f,c));
+function host(){const w=WD.matches,c=MCD();$(w?"card":"pan").innerHTML="";c.className=w?"pan":"card";if(w)closeDlg();else $("dlg").classList.add("on");return c}
 // hidden leagues are stored (not the visible ones), so that leagues added later show up by themselves
 let NEWU=false;try{NEWU=!Object.keys(localStorage).some(k=>k.startsWith("pf_"))}catch(e){}
 let HID=ls.get("pf_hid",[]);if(!Array.isArray(HID)||LEAGUES.every(l=>HID.includes(l[0])))HID=[];
@@ -624,15 +309,16 @@ let cur=ls.get("pf_league","gre.1");if(!visL().some(l=>l[0]===cur))cur=visL()[0]
 const odds=ls.get("pf_odds",{});
 let DATA=null;
 
-$("ver").textContent="Έκδοση "+VERSION;
+$("ver").innerHTML=`Έκδοση ${VERSION}`;
 $("news").innerHTML=NEWS.map(([v,t])=>`<li><b>v${v}</b> — ${esc(t)}</li>`).join("");
 const visC=()=>CTR.filter(c=>c[2].some(l=>!HID.includes(l[0])));
 const LASTL={}; // last league opened in each country
 function drawTabs(){const c=ctrOf(cur);LASTL[c[0]]=cur;
-  $("ctry").innerHTML=visC().map(x=>`<button class="ct" data-c="${x[0]}" aria-pressed="${x===c}">${flag(x[0])}${esc(x[1])}</button>`).join("");
-  $("ctBtn").innerHTML=`${flag(c[0])}<b>${esc(c[1])}</b><i>▾</i>`;$("ctBtn").setAttribute("aria-label",`Χώρα: ${c[1]}. Άλλαξε χώρα`);
+  const V=visC(),S8=V.slice(0,8);if(!S8.includes(c))S8.push(c);
+  $("ctry").innerHTML=S8.map(x=>`<button class="ct" data-c="${x[0]}" aria-pressed="${x===c}">${flag(x[0])}${esc(x[1])}</button>`).join("")+(V.length>S8.length?`<button class="ct or" data-callc>Όλες οι χώρες (${V.length})</button>`:"");
+  $("ctBtn").innerHTML=`${flag(c[0])}<b>${esc(c[1])}${c[2].filter(l=>!HID.includes(l[0])).length===1?" · "+esc(c[2].find(l=>l[0]===cur)[1]):""}</b><i>Αλλαγή</i>`;$("ctBtn").setAttribute("aria-label",`Χώρα: ${c[1]}. Άλλαξε χώρα`);
   $("tabs").innerHTML=c[2].filter(l=>!HID.includes(l[0])).map(([k,n])=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${k===cur}">${esc(n)}</button>`).join("");showTab()}
-function setL(k){cur=k;ls.set("pf_league",cur);drawTabs();go(false)}
+function setL(k){PU=false;cur=k;ls.set("pf_league",cur);drawTabs();go(false)}
 function setC(id){const L=CTR.find(c=>c[0]===id)[2].map(l=>l[0]).filter(k=>!HID.includes(k));setL(L.includes(LASTL[id])?LASTL[id]:L[0])}
 function openCountries(){const c=ctrOf(cur);
   $("card").className="card";
@@ -641,28 +327,28 @@ function openCountries(){const c=ctrOf(cur);
   <button class="mbtn" id="ctEdit">Ποια θέλω να βλέπω</button>`;
   $("dlg").classList.add("on");$("cls").focus()}
 $("ctBtn").addEventListener("click",openCountries);
-$("ctry").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b)setC(b.dataset.c)});
-$("card").addEventListener("click",e=>{if(e.target.closest("#ctEdit"))return openLeagues();const b=e.target.closest(".cgrid [data-c]");if(b){closeDlg();setC(b.dataset.c)}});
+$("ctry").addEventListener("click",e=>{if(e.target.closest("[data-callc]"))return openCountries();const b=e.target.closest("[data-c]");if(!b)return;if(!lgScr())openScr(LGS);setC(b.dataset.c);scrollTo(0,0)});
+CP("click",e=>{if(e.target.closest("#ctEdit"))return openLeagues();const b=e.target.closest(".cgrid [data-c]");if(b){closeDlg();if(!lgScr()&&!(document.body.dataset.scr==="top"&&!TP.all))openScr(LGS);setC(b.dataset.c)}});
 function showTab(){const t=$("tabs"),b=t.querySelector('[aria-selected="true"]');if(b&&t.scrollWidth>t.clientWidth)t.scrollLeft=b.offsetLeft-(t.clientWidth-b.offsetWidth)/2}
 function openLeagues(){
   $("card").className="card";
-  $("card").innerHTML=`<div class="cbar"><h3 id="dlgT">Ποια πρωταθλήματα θέλεις;</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div><p class="sub">Τσέκαρε όσα θέλεις να βλέπεις πάνω και στις «Κορυφαίες». Το θυμάται σε αυτή τη συσκευή.</p>
+  $("card").innerHTML=`<div class="cbar"><h3 id="dlgT">Ποια πρωταθλήματα θέλεις;</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div><p class="sub">Τσέκαρε όσα θέλεις να βλέπεις σε όλες τις οθόνες. Το θυμάται σε αυτή τη συσκευή.</p>
   <div class="lgq"><button class="mbtn" data-lgq="all">Όλα</button><button class="mbtn" data-lgq="main">Μόνο τα βασικά</button></div>
   <div class="cl">${CTR.map(([c,n,L])=>{const box=([k,t],h)=>`<label><input type="checkbox" data-lg="${k}" ${HID.includes(k)?"":"checked"}><span>${h||esc(t)}</span></label>`;
     return L.length>1?`<fieldset><legend>${flag(c)}<b>${esc(n)}</b></legend>${L.map(l=>box(l)).join("")}</fieldset>`:`<fieldset class="one">${box(L[0],`${flag(c)}<b>${esc(n)}</b><small>${esc(L[0][1])}</small>`)}</fieldset>`}).join("")}</div><p class="sub" id="lgMsg" role="status"></p>`;
   $("dlg").classList.add("on");$("cls").focus()}
 $("lgAdd").addEventListener("click",openLeagues);
-$("card").addEventListener("change",e=>{const c=e.target.closest("[data-lg]");if(!c)return;const k=c.dataset.lg;
+CP("change",e=>{const c=e.target.closest("[data-lg]");if(!c)return;const k=c.dataset.lg;
   if(!c.checked&&visL().length===1){c.checked=true;$("lgMsg").textContent="Πρέπει να μείνει τουλάχιστον ένα πρωτάθλημα.";return}
   $("lgMsg").textContent="";HID=HID.filter(x=>x!==k);if(!c.checked)HID.push(k);hidDone()});
-$("card").addEventListener("click",e=>{const b=e.target.closest("[data-lgq]");if(!b)return;
+CP("click",e=>{const b=e.target.closest("[data-lgq]");if(!b)return;
   HID=b.dataset.lgq==="all"?[]:LEAGUES.map(l=>l[0]).filter(k=>!MAIN.includes(k));
   $("lgMsg").textContent="";document.querySelectorAll("[data-lg]").forEach(c=>c.checked=!HID.includes(c.dataset.lg));hidDone()});
 function hidDone(){ls.set("pf_hid",HID);
-  if(HID.includes(cur)){cur=visL()[0][0];ls.set("pf_league",cur);drawTabs();go(false)}else{drawTabs();renderTop()}if(document.body.dataset.scr==="td"){renderToday();loadDay(TD.o);if($("pst").open)loadPast()}}
+  if(HID.includes(cur)){cur=visL()[0][0];ls.set("pf_league",cur);drawTabs();go(false)}else{drawTabs();renderTop()}renderToday();loadDay(TD.o);if($("pst").open)loadPast()}
 drawTabs();
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)setL(b.dataset.k)});
-$("refresh").addEventListener("click",()=>{const s=document.body.dataset.scr;if(s==="td"){loadDay(TD.o,true);if(UI.tdv==="my")loadMy(true)}else if(s==="top"&&TP.all&&TP.day!=="all")loadDay(TP.day,true);else go(true)});
+$("refresh").addEventListener("click",()=>{const s=document.body.dataset.scr;$("mnu").hidden=true;tst("Ανανέωση…");if(s==="td")loadDay(TD.o,true);else if(s==="my"){loadMy(true);loadDay(0,true)}else if(s==="top"&&TP.all&&TP.day!=="all")loadDay(TP.day,true);else go(true)});
 
 // ---------- data ----------
 async function getJ(u){const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
@@ -965,18 +651,32 @@ function track(L,upto,f){const R=roundsOf(L),T={n:0,w:0,ep:0,g:{}};
   R.slice(3,upto).forEach(rd=>roundRows(L,rd,f).forEach(({e,x})=>{if(!isDone(e))return;const w=x.win(e);if(w==null)return;
     T.n++;T.w+=w?1:0;T.ep+=x.p;const g=T.g[x.g]=T.g[x.g]||{n:0,w:0,ep:0};g.n++;g.w+=w?1:0;g.ep+=x.p}));
   return T}
-let TPN=30,TPK="";
+let TPN=30,TPK="",DVT="";
+// short name of a league: the country, with the division when it is not the first
+const lgS=k=>{const c=ctrOf(k),i=c[2].findIndex(l=>l[0]===k);return c[0]==="uefa"?c[2][i][1]:c[1]+(i?" "+["","Β΄","Γ΄"][i]:"")};
+const mkW=w=>w==null?"":w?'<i class="ok">✓</i> ':'<i class="ko">✗</i> ';
+const PKH=o=>`<div class="pkh" aria-hidden="true"><span>Ώρα</span><span>Επιλογή</span><span>Αγώνας</span><span>${o||"Απόδοση"}</span><span>Πιθαν.</span><span></span></div>`;
+const pkRow=r=>`<div class="pk${r.od?"":" no"}" tabindex="0" role="button" data-e="${esc(r.id)}" data-k="${esc(r.k)}"><span class="pt">${r.t}<small>${esc(lgS(r.k))}</small></span><span class="pl">${mkW(r.w)}${esc(r.lb)}</span><span class="pmt">${r.m}</span><span class="po">${r.od||"–"}</span><b class="pp">${r.p}</b>${r.b||"<span></span>"}</div>`;
+const pkM=e=>`${logo(e.h.logo)}${esc(e.h.nm)} – ${logo(e.a.logo)}${esc(e.a.nm)}${isDone(e)?` <b>${e.h.sc}‑${e.a.sc}</b>`:""}`;
+// what the row says about odds: the bookmaker's, or the fair ones when the list is about odds
+const pkO=(e,x,fair)=>{const b=bkOf(e,x);return b?`<i class="w0">απόδοση </i>${b[1]?"≈":""}${n2(b[0])}`:fair?`<i>δίκαιη ${n2(1/x.p)}</i>`:""};
+const pkOf=({k,e,x},day,fair)=>pkRow({id:e.id,k,t:e.st==="in"?lvS(e):(day?esc(fmtD(e.date))+" ":"")+esc(fmtT(e.date)),w:resOf(e,x),lb:x.lb,m:pkM(e),od:pkO(e,x,fair),p:pc(x.p),b:kpB(k,e,x)});
+const HD='<span class="hd" aria-hidden="true"><i>1</i><i>Χ</i><i>2</i></span>';
+function mRow(k,{e,m},o={}){const ps=m?[m.p1,m.px,m.p2]:null,mx=ps?ps.indexOf(Math.max(...ps)):-1,oc=isDone(e)?(e.h.sc>e.a.sc?0:e.h.sc===e.a.sc?1:2):-1,sh=isDone(e)||e.st==="in",tm=(t,i)=>`<span>${logo(t.logo)}<em${i===mx?' class="mx"':""}>${isFav(t.id)?"★ ":""}${esc(t.nm)}</em>${sh?`<b>${t.sc??""}</b>`:""}</span>`;
+  return `<div class="tdr"${m?` tabindex="0" role="button" data-e="${esc(e.id)}" data-k="${k}"`:""}><span class="tdw">${o.day?esc(fmtD(e.date))+"<br>":""}${isDone(e)&&ps?mkW(oc===mx):isDone(e)?"Τελικό":stTx(e)||esc(fmtT(e.date))}${o.fl?`<br>${flag(ctrOf(k)[0])}`:""}</span><span class="tdn">${tm(e.h,0)}${tm(e.a,2)}</span><span class="tdp">${ps?p3(ps).map((p,j)=>`<i class="${j===mx?"mx":""}${j===oc?" ac":""}">${p}</i>`).join(""):o.msg?'<i class="no">…</i>':'<i class="no">χωρίς πρόβλεψη</i>'}</span></div>`}
+const LEG='<p class="tdk"><span><b class="ok">✓</b> έπεσε μέσα</span><span><b class="ko">✗</b> δεν έπεσε</span><span><u>υπογραμμισμένο</u> = τι βγήκε</span></p>';
+const DAYS=(sel,x)=>[...new Set([-1,0,1,2,3,4,5,6,sel])].filter(d=>d!=="all").sort((a,b)=>a-b).concat(x?["all"]:[]).map(d=>`<button data-o="${d}" aria-pressed="${d===sel}">${d==="all"?"Όλες οι επόμενες":esc(dayName(d))}</button>`).join("");
 function renderTop(){
   document.body.dataset.all=TP.all?"1":"0";
   if(!DATA&&!TP.all)return;
   $("tpDays").hidden=!TP.all;
-  $("tpDays").innerHTML=[...new Set([0,1,TP.day,"all"])].sort((a,b)=>a==="all"?1:b==="all"?-1:a-b).map(d=>`<button data-o="${d}" aria-pressed="${d===TP.day}">${d==="all"?"Όλες οι επόμενες":esc(dayName(d))}</button>`).join("");
+  $("tpDays").innerHTML=DAYS(TP.day,true);const dk=String(TP.day)+document.body.dataset.scr;if(dk!==DVT){DVT=dk;dayVis($("tpDays"))}
   $("tpScope").innerHTML=[[true,"Όλα τα πρωταθλήματα"],[false,"Ένα πρωτάθλημα"]].map(([v,n])=>`<button data-all="${v?1:0}" aria-pressed="${TP.all===v}">${n}</button>`).join("");
   const OM=TP.mode==="odds",F=OM?Object.assign({},TP,{min:1/TP.omax-1e-9,max:1/TP.omin+1e-9,bk:[TP.omin,TP.omax]}):TP,on2=v=>n2(v);
-  $("tpMode").innerHTML=[["top","⭐ Πιο πιθανές"],["odds",`🎯 Απόδοση ${on2(TP.omin)}–${on2(TP.omax)}`]].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${TP.mode===k}">${n}</button>`).join("");
+  $("tpMode").innerHTML=[["top","Πιο πιθανές"],["odds",`Απόδοση ${on2(TP.omin)}–${on2(TP.omax)}`]].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${TP.mode===k}">${n}</button>`).join("");
   $("tpOmin").value=String(TP.omin);$("tpOmax").value=String(TP.omax);$("tpMinL").hidden=OM;$("tpOddL").hidden=!OM;
   $("tpMin").value=String(TP.min);$("tpOne").checked=TP.one;$("tpLow").checked=!!TP.low;$("tpLowL").hidden=OM;
-  $("tpFsum").textContent=`${TP.all?"όλα τα πρωταθλήματα":"ένα πρωτάθλημα"} · ${OM?`απόδοση ${on2(TP.omin)}–${on2(TP.omax)}`:"από "+pc(TP.min)}${TP.one?" · μία ανά αγώνα":""}`;
+  const TK=$("tpTrk").open;
   $("tpRound").parentElement.hidden=!!TP.all;
   $("tpMk").innerHTML=MK_G.map(([g,n])=>`<label class="chip"><input type="checkbox" data-g="${g}" ${TP.mk[g]?"checked":""}> ${n}</label>`).join("");
   let rows=[],tr={n:0,w:0,ep:0,g:{}},past=false,missing=[];
@@ -988,44 +688,46 @@ function renderTop(){
     $("tpRound").hidden=false;
     $("tpRound").innerHTML=R.map((r,i)=>i<=ci+2?`<option value="${i}" ${i===TP.round?"selected":""}>${esc(rLabel(r,i))}${(t=>t?` (${t})`:"")(rTag(r,i,ci))}</option>`:"").join("");
     rows=R[TP.round]?roundRows(L,R[TP.round],F):[];past=TP.round<ci||rows.some(r=>isDone(r.e)||resOf(r.e,r.x)!=null);
-    addT(track(L,Math.min(TP.round,ci),F));
+    if(TK)addT(track(L,Math.min(TP.round,ci),F));
   }else{
     $("tpRound").hidden=true;
     if(TP.day!=="all"){rows=dayPicks(TP.day,F);past=rows.some(r=>isDone(r.e)||resOf(r.e,r.x)!=null)}
     visL().forEach(([k])=>{const L=lg(k);if(!L){if(TP.day==="all")missing.push(k);return}
-      const R=roundsOf(L),ci=curRoundIdx(R);if(TP.day==="all"&&R[ci]&&!R[ci].every(isDone))[R[ci],mostLeft(R[ci])?null:R[ci+1]].forEach(r=>{if(r)rows.push(...roundRows(L,r,F).filter(x=>!isDone(x.e)))});addT(track(L,ci,F))});
+      const R=roundsOf(L),ci=curRoundIdx(R);if(TP.day==="all"&&R[ci]&&!R[ci].every(isDone))[R[ci],mostLeft(R[ci])?null:R[ci+1]].forEach(r=>{if(r)rows.push(...roundRows(L,r,F).filter(x=>!isDone(x.e)))});if(TK)addT(track(L,ci,F))});
   }
   const rk=r=>isDone(r.e)?2:r.e.st==="in"?0:1;rows.sort((a,b)=>(past?rk(a)-rk(b):0)||b.x.p-a.x.p);const tk=JSON.stringify([TP.all,TP.day,TP.round,TP.mode,TP.min,TP.omin,TP.omax,TP.one,TP.low,TP.mk,TP.all||DATA.k]);if(tk!==TPK){TPK=tk;TPN=30}
   const shown=rows.slice(0,TPN),left=rows.length-shown.length;
   const dn=past?rows.filter(r=>isDone(r.e)&&r.x.win(r.e)!=null):[],dw=dn.filter(r=>r.x.win(r.e)).length;let dh=dn.length>0;
-  const lgN=k=>LEAGUES.find(l=>l[0]===k)[1];
-  const g2=x=>`${x.n} επιλογές, κέρδισαν ${x.w} (${pc(x.w/x.n)}) · το μοντέλο περίμενε ${pc(x.ep/x.n)}`;
+    const g2=x=>`${x.n} επιλογές, κέρδισαν ${x.w} (${pc(x.w/x.n)}) · το μοντέλο περίμενε ${pc(x.ep/x.n)}`;
   $("tpMsg").innerHTML=(TP.all&&TP.day!=="all"&&dayLoad(TP.day)?`<div class="msg" style="margin-bottom:10px">${dayLoad(TP.day)}</div>`:"")+(missing.length?`<div class="msg" style="margin-bottom:10px">Λείπουν ακόμα ${missing.length} πρωταθλήματα. <button class="mbtn" id="tpLoad">Φόρτωσέ τα (λίγα δευτερόλεπτα)</button></div>`:"");
-  $("tpTrk").hidden=!tr.n;$("tpTsum").textContent=tr.n?`${pc(tr.w/tr.n)} ως τώρα (${tr.w} από ${tr.n})`:"";
+  $("tpTsum").textContent=tr.n?`${pc(tr.w/tr.n)} (${tr.w} από ${tr.n})`:"";
   $("tpTrack").innerHTML=
-    (tr.n?`<div class="trk"><b>${gl("hit","Πόσο έπεσε μέσα")} ως τώρα, με αυτά τα φίλτρα:</b> ${g2(tr)}.<table><thead><tr><th class="t">Κατηγορία</th><th>Επιλογές</th><th>Κέρδισαν</th><th>Περίμενε</th></tr></thead><tbody>${MK_G.filter(([g])=>tr.g[g]).map(([g,n])=>{const v=tr.g[g];return `<tr><td class="t">${n}</td><td>${v.n}</td><td>${pc(v.w/v.n)}</td><td>${pc(v.ep/v.n)}</td></tr>`}).join("")}</tbody></table>
-      <small>Μέτρηση σε παλιότερες αγωνιστικές (από την 4η), με πρόβλεψη μόνο από όσα ήξερε το μοντέλο πριν από κάθε αγωνιστική. Αν το «κέρδισαν» είναι σταθερά κάτω από το «περίμενε», το μοντέλο είναι υπεραισιόδοξο σε αυτή την κατηγορία.</small></div>`:"");
-  const LL={};
-  $("tpTbl").innerHTML=shown.length?`<thead><tr><th>${gl("p","Πιθ.")}</th><th class="t">Επιλογή</th><th class="t hide-s">Αγώνας</th><th class="hide-s">Ημέρα</th><th>${gl("fair","Δίκαιη")}</th><th class="hide-s">${gl("dk","DK")}</th>${past?"<th>Έβγε;</th>":""}</tr></thead><tbody>`+
-    shown.map(({k,e,x})=>{const w=resOf(e,x);const bk=bkOf(e,x),val=bk?x.p*bk[0]-1:null,wy=whyTxt(LL[k]=LL[k]||lg(k),e,x);let hd="";if(dh&&isDone(e)){dh=false;hd=`<tr class="rsh" id="tpRes"><td colspan="7">Αποτελέσματα: έπεσαν μέσα ${dw} από ${dn.length}</td></tr>`}
-      return hd+`<tr class="row" tabindex="0" data-e="${esc(e.id)}" data-k="${esc(k)}"><td><span class="pbar"><i style="width:${x.p*100}%"></i></span><b>${pc(x.p)}</b>${kpB(k,e,x)}</td><td class="t"><b class="pl">${esc(x.lb)}</b><span class="pm">${TP.all?`${flag(ctrOf(k)[0])}${esc(lgN(k))} · `:""}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` ${e.h.sc}‑${e.a.sc}`:""}<br>${e.st==="in"?lvS(e):`${esc(fmtD(e.date))} ${esc(fmtT(e.date))}`}</span>${wy?`<small class="why"><span class="wt">Γιατί</span>${wy}</small>`:""}</td><td class="t hide-s">${TP.all?`<small class="lg">${flag(ctrOf(k)[0])}${esc(lgN(k))}</small> `:""}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` <b>${e.h.sc}‑${e.a.sc}</b>`:""}</td><td class="hide-s">${e.st==="in"?lvS(e):`${esc(fmtD(e.date))} ${esc(fmtT(e.date))}`}</td><td>${OM?`<b>${n2(1/x.p)}</b>`:n2(1/x.p)}<small class="dks">${bk?`DK ${bk[1]?"≈":""}${n2(bk[0])}`:isDone(e)?"":"χωρίς DK"}</small></td><td class="hide-s">${bk?`${bk[1]?"≈":""}${n2(bk[0])} <span class="val ${val>0?"pos":"neg"}">${val>0?"+":""}${n1(val*100)}%</span>`:isDone(e)?"—":'<span class="nodk">χωρίς DK</span>'}</td>${past?`<td>${w==null?"—":w?'<span class="ok">✓</span>':'<span class="ko">✗</span>'}</td>`:""}</tr>`}).join("")+(left?`<tr class="mor"><td colspan="7"><button type="button" class="mbtn" data-more>Δείξε κι άλλες (${left}) ›</button></td></tr>`:"")+"</tbody>"
-    :`<tbody><tr><td class="t">${!TP.all&&DATA&&(r=>r&&fewData(DATA,r))(roundsOf(DATA)[TP.round])?"Αρχή της σεζόν: θα βγάλει επιλογές όταν κάθε ομάδα έχει περίπου 3 αγώνες.</td></tr><tr hidden><td>":""}${TP.all&&TP.day!=="all"?(dayLoad(TP.day)?"Περίμενε λίγο…":"Καμία επιλογή για αυτή τη μέρα. Δες άλλη μέρα από πάνω ή κατέβασε"):"Καμία επιλογή με αυτά τα φίλτρα. Κατέβασε"}${TP.all&&TP.day!=="all"&&dayLoad(TP.day)?"</td></tr><tr hidden><td>":""} την ελάχιστη πιθανότητα ή άνοιξε κι άλλες κατηγορίες.</td></tr></tbody>`;
-  $("tpHint").innerHTML=OM?"Η <b>δίκαιη</b> είναι υπολογισμένη, δεν είναι του πρακτορείου. Όπου γράφει «χωρίς DK», δες τι δίνει το δικό σου.":"Βγαίνουν πιο συχνά, αλλά με μικρή απόδοση.";
+    (!tr.n?'<p class="sub">Δεν υπάρχουν ακόμα στοιχεία.</p>':`<div class="trk"><p class="sub">Ως τώρα, με αυτά τα φίλτρα: ${g2(tr)}.</p><table><thead><tr><th class="t">Κατηγορία</th><th>Επιλογές</th><th>Κέρδισαν</th><th>Περίμενε</th></tr></thead><tbody>${MK_G.filter(([g])=>tr.g[g]).map(([g,n])=>{const v=tr.g[g];return `<tr><td class="t">${n}</td><td>${v.n}</td><td>${pc(v.w/v.n)}</td><td>${pc(v.ep/v.n)}</td></tr>`}).join("")}</tbody></table>
+      <small class="sub" style="display:block">Μέτρηση σε παλιότερες αγωνιστικές (από την 4η), με πρόβλεψη μόνο από όσα ήξερε το μοντέλο πριν από κάθε αγωνιστική. Αν το «κέρδισαν» είναι σταθερά κάτω από το «περίμενε», το μοντέλο είναι υπεραισιόδοξο σε αυτή την κατηγορία.</small></div>`);
+  const ld=TP.all&&TP.day!=="all"&&dayLoad(TP.day),D0=TP.all&&TP.day!=="all";
+  $("tpTbl").innerHTML=shown.length?PKH(OM?"Απόδοση":"")+shown.map(r=>{let hd="";if(dh&&isDone(r.e)){dh=false;hd=`<div class="rsh" id="tpRes">Έπεσαν μέσα ${dw} από ${dn.length}</div>`}return hd+pkOf(r,!D0,OM)}).join("")+(left?`<div class="mor"><button type="button" class="mbtn" data-more>Δείξε κι άλλες (${left})</button></div>`:"")
+    :ld?"":D0&&!dayItems(TP.day).length?noDay(TP.day):`<div class="msg">${!TP.all&&DATA&&(r=>r&&fewData(DATA,r))(roundsOf(DATA)[TP.round])?"Αρχή της σεζόν: θα βγάλει επιλογές όταν κάθε ομάδα έχει περίπου 3 αγώνες.":"Καμία επιλογή εδώ. Δες άλλη μέρα ή άλλαξε τα φίλτρα."}</div>`;
+  const IT=TP.day===0&&TP.all?dayItems(0):[];
+  $("tdNx").innerHTML=IT.length&&!ld&&!IT.some(x=>x.e.st==="pre")?`<div class="nxt"><span>Οι σημερινοί αγώνες έχουν ξεκινήσει.</span><button type="button" class="mbtn" data-near="1">Δες τους ${dayItems(1).length?"αυριανούς":"επόμενους"}</button></div>`:"";
+  $("tpHint").innerHTML=shown.length?(OM?`${gl("fair","Δίκαιη")} = υπολογισμένη από εμάς. Δες τι δίνει το δικό σου πρακτορείο.`:"")+` ${gl("dk","Απόδοση")} = του DraftKings, όπου υπάρχει (≈ υπολογισμένη από το 1‑Χ‑2).`:"";
+  drawWel();autoPan();
   $("tpSub").textContent=(OM?`Επιλογές με δίκαιη απόδοση ${on2(TP.omin)}–${on2(TP.omax)} (πιθανότητα ${pc(1/TP.omax)}–${pc(1/TP.omin)}). Όσες πληρώνουν εκτός ορίων στο πρακτορείο (DK) βγαίνουν. `:"")+(TP.all?(TP.day==="all"?"Ό,τι μένει από την τρέχουσα αγωνιστική κάθε πρωταθλήματος, μαζί με την επόμενη όταν έχει παιχτεί η μισή.":""):past?rows.some(r=>!isDone(r.e))?"Η αγωνιστική παίζεται ακόμα: ✓ και ✗ μπαίνουν μόλις κριθεί κάθε επιλογή.":"Παιγμένη αγωνιστική: δες τι προέβλεπε το μοντέλο και τι βγήκε.":"");
 }
 $("tpScope").addEventListener("click",e=>{const b=e.target.closest("[data-all]");if(!b)return;TP.all=b.dataset.all==="1";tpSave();renderTop();if(TP.all&&TP.day!=="all")loadDay(TP.day)});
-$("tpDays").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(!b)return;TP.day=b.dataset.o==="all"?"all":+b.dataset.o;renderTop();if(TP.day!=="all")loadDay(TP.day)});
+$("tpDays").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(!b)return;if(b.dataset.o==="all"){TP.day="all";PU=false;renderTop()}else setDay(+b.dataset.o)});
+const tgl=(b,p)=>$(b).addEventListener("click",()=>{const h=$(p).hidden=!$(p).hidden;$(b).setAttribute("aria-expanded",String(!h))});tgl("tpFb","tpF");tgl("fxB","fxO");
+$("tpTrk").addEventListener("toggle",()=>{if($("tpTrk").open)renderTop()});
 $("tpRound").addEventListener("change",e=>{TP.round=+e.target.value;TP.man=true;renderTop()});
 $("tpMin").addEventListener("change",e=>{TP.min=+e.target.value;tpSave();renderTop()});
-$("tpMode").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;TP.mode=b.dataset.mode;tpSave();renderTop()});
+$("tpMode").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;TP.mode=b.dataset.mode;PU=false;tpSave();renderTop()});
 $("tpOmin").addEventListener("change",e=>{TP.omin=+e.target.value;if(TP.omin>TP.omax)TP.omax=TP.omin;tpSave();renderTop()});
 $("tpOmax").addEventListener("change",e=>{TP.omax=+e.target.value;if(TP.omax<TP.omin)TP.omin=TP.omax;tpSave();renderTop()});
 $("tpLow").addEventListener("change",e=>{TP.low=e.target.checked;tpSave();renderTop()});
 $("tpOne").addEventListener("change",e=>{TP.one=e.target.checked;tpSave();renderTop()});
 $("tpMk").addEventListener("change",e=>{const c=e.target.closest("[data-g]");if(!c)return;TP.mk[c.dataset.g]=c.checked?1:0;tpSave();renderTop()});
-$("tpTbl").addEventListener("click",e=>{if(e.target.closest("[data-more]")){const n=TPN;TPN+=30;renderTop();const r=$("tpTbl").querySelectorAll("tr.row")[n];if(r)r.focus({preventScroll:true});return}const r=e.target.closest("tr.row[data-e]");if(r){openMatch(r.dataset.e,r.dataset.k);$("cls").focus()}});
-$("tpTbl").addEventListener("keydown",e=>{const r=e.target.closest("tr.row[data-e]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openMatch(r.dataset.e,r.dataset.k);$("cls").focus()}});
-$("tpTrack").addEventListener("click",async e=>{if(!e.target.closest("#tpLoad"))return;const b=e.target;b.disabled=true;
+$("tpTbl").addEventListener("click",e=>{if(e.target.closest("[data-more]")){const n=TPN;TPN+=30;renderTop();const r=$("tpTbl").querySelectorAll(".pk")[n];if(r)r.focus({preventScroll:true});return}if(tdOpen(e))return});
+$("tpTbl").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".pk")){e.preventDefault();tdOpen(e)}});
+$("tpMsg").addEventListener("click",async e=>{if(!e.target.closest("#tpLoad"))return;const b=e.target;b.disabled=true;
   const Q=visL().map(l=>l[0]).filter(k=>!lg(k)),tot=Q.length;let n=0;b.textContent=`Φορτώνω 0 από ${tot}…`;
   await Promise.all([0,1,2].map(async()=>{while(Q.length){try{await load(Q.shift(),false)}catch(x){}n++;b.textContent=`Φορτώνω ${n} από ${tot}…`}}));
   renderTop()});
@@ -1033,7 +735,7 @@ $("tpTrack").addEventListener("click",async e=>{if(!e.target.closest("#tpLoad"))
 try{Object.keys(localStorage).filter(x=>x.startsWith("pf_c_")).forEach(x=>localStorage.removeItem(x))}catch(e){}
 
 // ---------- matches by round ----------
-const FX=Object.assign({view:"cards",sort:"time"},ls.get("pf_fx",{}));FX.round=null;FX.rk=null;FX.man=false;FX.open=new Set();
+const FX=Object.assign({view:"list",sort:"time"},ls.get("pf_fx",{}));FX.round=null;FX.rk=null;FX.man=false;FX.open=new Set();
 const fxSave=()=>ls.set("pf_fx",{view:FX.view,sort:FX.sort});
 const MPN={res:"1‑Χ‑2",gl:"Γκολ 2.5",gg:"G/G",co:"Κόρνερ 9.5",ca:"Κάρτες 4.5"};
 // the model's main call per market: the more likely side
@@ -1064,8 +766,8 @@ function renderRound(){
   if(!FX.man||FX.round==null||FX.round<0||FX.round>=R.length){FX.round=ci;FX.man=false}
   $("rdSel").innerHTML=R.map((r,i)=>`<option value="${i}" ${i===FX.round?"selected":""}>${i===ci?"● ":""}${esc(innerWidth<=600?shLabel(rLabel(r,i)):rLabel(r,i))}${innerWidth<=600?"":(t=>t?" · "+t:"")(rTag(r,i,ci))}</option>`).join("");
   $("rdPrev").disabled=FX.round<=0;$("rdNext").disabled=FX.round>=R.length-1;$("rdCur").disabled=FX.round===ci;
-  $("fxView").innerHTML=[["cards",'<span class="big">▦ </span>Αναλυτικά'],["list",'<span class="big">☰ </span>Λίστα']].map(([k,n])=>`<button data-v="${k}" aria-pressed="${FX.view===k}">${n}</button>`).join("");
-  $("fxSort").innerHTML=[["time",'<span class="big">🕒 </span>Ώρα'],["prob",'<span class="big">⬆ Πιο σίγουρο φαβορί</span><span class="sml">Φαβορί</span>']].map(([k,n])=>`<button data-s="${k}" aria-pressed="${FX.sort===k}">${n}</button>`).join("");
+  $("fxView").innerHTML=[["list","Λίστα"],["cards","Κάρτες με προβλέψεις"]].map(([k,n])=>`<button data-v="${k}" aria-pressed="${FX.view===k}">${n}</button>`).join("");
+  $("fxSort").innerHTML=[["time","Με την ώρα"],["prob","Πρώτα τα φαβορί"]].map(([k,n])=>`<button data-s="${k}" aria-pressed="${FX.sort===k}">${n}</button>`).join("");
   const rd=R[FX.round];if(!rd){$("rdSum").innerHTML="";$("fx").innerHTML=`<div class="msg">Δεν υπάρχουν αγώνες.</div>`;return}
   const items=roundPreds(L,rd);
   if(FX.sort==="prob")items.sort((a,b)=>Math.max(b.m.p1,b.m.px,b.m.p2)-Math.max(a.m.p1,a.m.px,a.m.p2));else items.sort((a,b)=>a.e.date<b.e.date?-1:1);
@@ -1076,10 +778,7 @@ function renderRound(){
     (Object.keys(season).length?`<details class="rs mut seas"${FX.seas?" open":""}><summary>Πόσο πέφτουμε μέσα στη σεζόν${season.res?` · 1‑Χ‑2 <b>${pc(season.res.w/season.res.n)}</b>`:""}</summary><div class="sl"><span class="rl">Αγωνιστικές 4–${ci}:</span>${statLine(season)}</div></details>`:"");
   const outc=e=>isDone(e)?(e.h.sc>e.a.sc?0:e.h.sc===e.a.sc?1:2):-1;
   if(FX.view==="list"){
-    $("fx").innerHTML=`<div class="scroll"><table class="fxl"><thead><tr><th class="t">Ημέρα</th><th class="t">Αγώνας</th><th>Σκορ</th><th>1</th><th>Χ</th><th>2</th><th class="t hide-s">Προβλέψεις</th></tr></thead><tbody>`+
-      items.map(({e,m,mp})=>{const ps=[m.p1,m.px,m.p2],mx=ps.indexOf(Math.max(...ps)),oc=outc(e);
-        return `<tr class="row" tabindex="0" data-e="${esc(e.id)}"><td class="t">${esc(fmtD(e.date))}<br><small>${esc(fmtT(e.date))}</small></td><td class="t"><span class="tm">${logo(e.h.logo)}${esc(e.h.nm)}</span><span class="tm">${logo(e.a.logo)}${esc(e.a.nm)}</span></td><td class="pts">${isDone(e)?`${e.h.sc}‑${e.a.sc}`:e.st==="in"?`${e.h.sc??0}‑${e.a.sc??0}<br><small class="lvs">● ${esc(e.det||"LIVE")}</small>`:"–"}</td>${p3(ps).map((p,j)=>`<td class="${j===mx?"mx":""} ${j===oc?"ac":""}">${p}</td>`).join("")}<td class="t hide-s"><div class="chips2">${chipsHtml(e,mp)}</div></td></tr>`}).join("")+`</tbody></table></div>
-      <p class="sub" style="font-size:13px;margin-top:6px">Με έντονα: το πιο πιθανό κατά το μοντέλο. Με κίτρινο φόντο: αυτό που έγινε. Πάτα έναν αγώνα για την ανάλυσή του.</p>`;
+    let dy="";$("fx").innerHTML=(FX.sort==="prob"?`<div class="gh"><span>Πρώτα τα φαβορί</span>${HD}</div>`:"")+items.map(x=>{let h="";if(FX.sort!=="prob"){const d=fmtD(x.e.date);if(d!==dy){dy=d;h=`<div class="gh"><span>${esc(d)}</span>${HD}</div>`}}return h+mRow(L.k,x,{day:FX.sort==="prob"})}).join("")+(nd?LEG:"");autoPan();
     return;
   }
   $("fx").innerHTML=items.map(({e,m,mp})=>{const dn=isDone(e);
@@ -1088,8 +787,8 @@ function renderRound(){
     return `<div class="m${dn?" done":""}" data-e="${esc(e.id)}">
     <div class="mtop"><div class="when">${dn?`<b class="score">${e.h.sc}‑${e.a.sc}</b>Τελικό · ${esc(fmtD(e.date))}`:e.st==="in"?`<b class="score">${e.h.sc??0}‑${e.a.sc??0}</b><b class="lvs">● ${esc(e.det||"LIVE")}</b>`:`<b>${esc(fmtT(e.date))}</b>${esc(fmtD(e.date))}`}</div>
       <div class="teams"><div class="tm">${logo(e.h.logo)}<span class="nm">${esc(e.h.nm)}</span></div><div class="tm">${logo(e.a.logo)}<span class="nm">${esc(e.a.nm)}</span></div></div></div>
-    <div class="prob" aria-label="Πιθανότητα: 1 ${pt[0]}, Χ ${pt[1]}, 2 ${pt[2]}">${["p1","px","p2"].map((c,j)=>`<div class="${c}${j===oc?" act":""}" style="width:${ps[j]*100}%">${ps[j]<.12?"":["1 · ","Χ ","2 · "][j]}${pt[j]}</div>`).join("")}</div>
-    <div class="mfoot"><div class="chips2">${chipsHtml(e,mp.slice(0,3))}</div>${dn?`<span class="sc2 ${ok*2>=nn?"y":"n"}">${ok}/${nn} σωστές</span>`:""}<button class="mbtn" data-e="${esc(e.id)}">Ανάλυση ›</button></div></div>`}).join("");
+    <div class="prob" aria-label="Πιθανότητα: 1 ${pt[0]}, Χ ${pt[1]}, 2 ${pt[2]}">${["p1","px","p2"].map((c,j)=>`<div class="${ps[j]===Math.max(...ps)?"mx":""}${j===oc?" act":""}" style="width:${ps[j]*100}%">${ps[j]<.12?"":["1 · ","Χ ","2 · "][j]}${pt[j]}</div>`).join("")}</div>
+    <div class="mfoot"><div class="chips2">${chipsHtml(e,mp.slice(0,3))}</div>${dn?`<span class="sc2 ${ok*2>=nn?"y":"n"}">${ok}/${nn} σωστές</span>`:""}<button class="mbtn" data-e="${esc(e.id)}">Ανάλυση</button></div></div>`}).join("");autoPan();
 }
 $("rdSel").addEventListener("change",e=>{FX.round=+e.target.value;FX.man=true;renderRound()});
 $("rdPrev").addEventListener("click",()=>{FX.round--;FX.man=true;renderRound()});
@@ -1102,15 +801,32 @@ $("fxSort").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if
 // ---------- screens ----------
 // each screen, and an open window, is one step of the browser's history, so the phone's "back" stays inside the app
 const SCY={},hs=()=>history.state||{},hSet=(f,x)=>{try{history[f+"State"](x,"")}catch(e){}};
-function showScr(sc,back){const was=document.body.dataset.scr;if(sc!==was){SCY[was]=scrollY;if(!back)hSet(hs().d?"replace":"push",{s:sc})}
-  document.body.dataset.scr=sc;hideTip();document.querySelectorAll("main .sec[data-scr]").forEach(x=>x.classList.toggle("on",x.dataset.scr===sc));
-  document.querySelectorAll("#scr button").forEach(b=>b.setAttribute("aria-current",b.dataset.s===sc?"page":"false"));scrollTo(0,0)}
-$("scr").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;openScr(b.dataset.s)});
-function openScr(s,back){showScr(s,back);if(s==="td"){renderToday();renderPast();loadDay(TD.o)}else if(s==="top"){renderTop();if(TP.all&&TP.day!=="all")loadDay(TP.day)}else showTab();if(back)scrollTo(0,SCY[s]||0)}
+const LGG=["fx","tbl","st"],lgScr=()=>LGG.includes(document.body.dataset.scr),TTX={top:"Επιλογές",td:"Αγώνες",my:"Δικές μου"};let LGS="fx",PU=false;
+function showScr(sc,back){const B=document.body.dataset,was=B.scr,lg=LGG.includes(sc);if(sc!==was){SCY[was]=scrollY;if(!back)hSet(hs().d?"replace":"push",{s:sc})}
+  if(lg)LGS=sc;B.scr=sc;B.nav=lg?"lg":sc;hideTip();$("ttl").textContent=TTX[sc]||"Πρωταθλήματα";
+  document.querySelectorAll("main .sec").forEach(x=>x.classList.toggle("on",x.dataset.scr===sc));
+  document.querySelectorAll("#scr button,#lgT button").forEach(b=>b.setAttribute("aria-current",b.dataset.s===sc||b.dataset.s===B.nav?"page":"false"));scrollTo(0,0)}
+$("scr").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(b)openScr(b.dataset.s==="lg"?LGS:b.dataset.s)});
+$("lgT").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(b){const y=scrollY;openScr(b.dataset.s);scrollTo(0,Math.min(y,60))}});
+function openScr(s,back){showScr(s,back);if(s==="td"){renderToday();loadDay(TD.o)}else if(s==="my"){renderToday();loadMy();loadFav()}else if(s==="top"){renderTop();renderPast();if(TP.all&&TP.day!=="all")loadDay(TP.day)}else{showTab();autoPan()}if(back)scrollTo(0,SCY[s]||0)}
+// wide screen: the first match of the list is open until the user picks one
+function autoPan(){if(!WD.matches||PU)return;const r=document.querySelector("main .sec.on :is(.pk,.tdr,.m)[data-e]");if(!r)return;const k=r.dataset.k||(DATA&&DATA.k),P=$("pan");if(!k||!lg(k)||(P.dataset.e===r.dataset.e&&P.querySelector(".vs")))return;openMatch(r.dataset.e,k)}
+document.addEventListener("click",e=>{if(e.target.closest("[data-e],[data-nx],[data-ft],#tbl tr.row,#stTbl tr.row"))PU=true},true);
+// the open match stays marked in the lists
+const SEL=document.head.appendChild(document.createElement("style"));
+const markSel=id=>{SEL.textContent=/^\d+$/.test(id||"")?`@media(min-width:1100px){main :is(.pk,.tdr)[data-e="${id}"]{background:#1d1f24;box-shadow:inset 3px 0 var(--pitch)}}`:""};
+WD.addEventListener("change",()=>{closeDlg();if(WD.matches){PU=false;autoPan()}else markSel("")});
+// ---------- the "more" menu ----------
+$("mnB").addEventListener("click",e=>{e.stopPropagation();const h=$("mnu").hidden=!$("mnu").hidden;$("mnB").setAttribute("aria-expanded",String(!h));if(!h){const F=FEED[dayKey(TD.o)];$("ver").textContent=`Έκδοση ${VERSION}${F?" · ενημέρωση "+new Date(F.t).toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}):""}`}});
+const mnX=()=>{if(!$("mnu").hidden){$("mnu").hidden=true;$("mnB").setAttribute("aria-expanded","false")}};
+document.addEventListener("click",mnX);document.addEventListener("keydown",e=>{if(e.key==="Escape")mnX()});
+const txtW=(t,h)=>{$("card").className="card";$("card").innerHTML=`<div class="cbar"><h3 id="dlgT">${t}</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div>${h}`;$("dlg").classList.add("on");$("cls").focus()};
+$("abt").addEventListener("click",()=>txtW("Πώς βγαίνουν τα νούμερα",$("abtT").innerHTML));
+$("nwB").addEventListener("click",()=>txtW("Τι νέο",`<ul style="padding-left:18px">${$("news").innerHTML}</ul>`));
 hSet("replace",{s:document.body.dataset.scr});
 new MutationObserver(()=>{const on=$("dlg").classList.contains("on");if(on&&!hs().d)hSet("push",{s:document.body.dataset.scr,d:1});else if(!on&&hs().d)history.back()}).observe($("dlg"),{attributes:true,attributeFilter:["class"]});
 addEventListener("popstate",e=>{const x=e.state||{};if(!x.d&&$("dlg").classList.contains("on"))closeDlg();if(x.s&&x.s!==document.body.dataset.scr)openScr(x.s,true)});
-document.addEventListener("click",e=>{const b=e.target.closest(".ib");if(!b)return;const p=b.closest(".wrap").querySelector(".info");if(!p)return;p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden))});
+
 
 // ---------- render ----------
 const formHtml=f=>f?`<span class="form" title="Φόρμα, πιο πρόσφατος δεξιά">${[...f.slice(0,5)].reverse().map(c=>`<i class="${c}">${{W:"Ν",D:"Ι",L:"Η"}[c]||c}</i>`).join("")}</span>`:"";
@@ -1123,14 +839,14 @@ async function go(force){
   try{const d=await load(k,force,(i,n)=>{if(k===cur)$("upd").textContent=`Φόρτωση σεζόν: μήνας ${i} από ${n}…`});if(k!==cur)return;DATA=d;render()}
   catch(e){if(k!==cur)return;const c=cached(k);
     if(c){DATA=c;render();$("upd").insertAdjacentText("beforeend"," · ⚠ Δεν ανανεώθηκε (internet;)")}
-    else{$("fx").innerHTML=`<div class="msg err">Δεν φορτώθηκαν στοιχεία: ${esc(e.message)}. Έλεγξε τη σύνδεση και πάτα «Ανανέωση».</div>`;$("upd").textContent=""}}
+    else{$("fx").innerHTML=`<div class="msg err">Δεν φορτώθηκαν στοιχεία: ${esc(e.message)}. Έλεγξε τη σύνδεση και πάτα ⋯ → Ανανέωση.</div>`;$("upd").textContent=""}}
   finally{$("refresh").disabled=false}
 }
 
 function render(){
   const L=DATA,T={};L.st.forEach((t,i)=>T[t.id]=Object.assign({pos:i+1},t));
   const Fnow=getFit(L,nowKey());
-  $("upd").innerHTML=`<span class="big">${esc(L.season)} · </span>ενημέρωση ${new Date(L.t).toLocaleString("el-GR",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})}${ls.full?" · ⚠ Γέμισε ο χώρος: κλείσε πρωταθλήματα από το ＋":""}`;
+  $("upd").innerHTML=`ενημέρωση ${new Date(L.t).toLocaleString("el-GR",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})}${ls.full?" · ⚠ Γέμισε ο χώρος: κλείσε πρωταθλήματα από το ⋯":""}`;
   const now=Date.now();
   const done=L.ev.filter(e=>e.done&&e.h.sc!=null).reverse();
   const next=L.ev.filter(e=>e.st==="pre"&&new Date(e.date).getTime()>now-3*3600e3);
@@ -1170,17 +886,17 @@ function openTeam(id){
   if(nx){const m=predict(fitOf(L,nx),nx.h.id,nx.a.id,nx.o),pt=p3([m.p1,m.px,m.p2]);nextTxt=`${nx.h.nm} – ${nx.a.nm}, ${fmtD(nx.date)} ${fmtT(nx.date)} · Πιθανότητα: νίκη ${pt[nx.h.id===id?0:2]}, ισοπαλία ${pt[1]}.`}
   const form=(last&&(last.h.id===id?last.h.form:last.a.form))||(nx&&(nx.h.id===id?nx.h.form:nx.a.form))||"";
   const p=t.p||1;
-  $("card").className="card";
-  $("card").innerHTML=`<div class="cbar"><h3 id="dlgT">${logo(t.logo)}${esc(t.nm)} ${favB(t.id,L.k,t.nm)}</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div><p class="sub">${t.pos||i+1}η θέση${t.g?` (${esc(t.g)})`:""} · ${esc(LEAGUES.find(l=>l[0]===L.k)[1])}${t.note?" · "+esc(zn(t.note.t,L.k)):""}</p>
+  const C=host();delete C.dataset.e;markSel("");C.scrollTop=0;
+  C.innerHTML=`<div class="cbar"><h3 id="dlgT">${logo(t.logo)}${esc(t.nm)} ${favB(t.id,L.k,t.nm,true)}</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div><p class="sub">${t.pos||i+1}η θέση${t.g?` (${esc(t.g)})`:""} · ${esc(LEAGUES.find(l=>l[0]===L.k)[1])}${t.note?" · "+esc(zn(t.note.t,L.k)):""}</p>
   <div class="grid3"><div><b>${t.pts}</b><span>βαθμοί</span></div><div><b>${n2(t.pts/p)}</b><span>β. ανά αγώνα</span></div><div><b>${n1(t.gf/p)}–${n1(t.ga/p)}</b><span>γκολ υπέρ–κατά /αγ.</span></div></div>
   <p><strong>Ρεκόρ:</strong> ${t.w} ${t.w===1?"νίκη":"νίκες"}, ${t.d} ${t.d===1?"ισοπαλία":"ισοπαλίες"}, ${t.l} ${t.l===1?"ήττα":"ήττες"} σε ${t.p} ${t.p===1?"αγώνα":"αγώνες"}</p>
   ${form?`<p><strong>${gl("form","Φόρμα")}:</strong> ${formHtml(form)}</p>`:""}
-  <p><strong>Επόμενος:</strong> ${esc(nextTxt)}</p>${nx?`<button class="mbtn" data-nx="${esc(nx.id)}" data-k="${L.k}">Ανάλυση επόμενου αγώνα ›</button>`:""}
+  <p><strong>Επόμενος:</strong> ${esc(nextTxt)}</p>${nx?`<button class="mbtn" data-nx="${esc(nx.id)}" data-k="${L.k}">Ανάλυση επόμενου αγώνα</button>`:""}
   ${last?`<p style="margin-top:12px"><strong>Τελευταίοι αγώνες στη διοργάνωση</strong></p><div class="ltm">${mine.filter(isDone).slice(-5).reverse().map(x=>{const hm=x.h.id===id,a=hm?x.h.sc:x.a.sc,b=hm?x.a.sc:x.h.sc,o=hm?x.a:x.h;
     return `<button type="button" data-nx="${esc(x.id)}" data-k="${L.k}"><span class="res-${a>b?"W":a<b?"L":"D"}">${a>b?"Ν":a<b?"Η":"Ι"}</span><span>${hm?"εντός":"εκτός"} – ${esc(o.nm)} <b>${a}‑${b}</b></span><small>${esc(fmtD(x.date))}</small><i>›</i></button>`}).join("")}</div>`:""}
   ${(()=>{const row=(lbl,a)=>a.n?`<tr><td class="t">${lbl}</td><td>${a.n}</td><td>${n2(a.gf/a.n)}–${n2(a.ga/a.n)}</td><td>${a.nc?n1(a.cf/a.nc)+"–"+n1(a.ca/a.nc):"—"}</td><td>${n1(a.kf/a.n)}–${n1(a.ka/a.n)}</td></tr>`:"";
     return `<p style="margin-top:12px"><strong>Ανά αγώνα</strong> (υπέρ–κατά)</p><div class="scroll"><table><thead><tr><th class="t"></th><th>Αγ</th><th>Γκολ</th><th>Κόρνερ</th><th>Κάρτες</th></tr></thead><tbody>${row("Όλοι",agg(L.ev,id,"all"))}${row("Εντός",agg(L.ev,id,"home"))}${row("Εκτός",agg(L.ev,id,"away"))}${row("Τελ. 5",agg(L.ev,id,"l5"))}</tbody></table></div>`})()}`;
-  $("dlg").classList.add("on");$("cls").focus();
+  $("cls").focus();
 }
 // ---------- match analysis ----------
 const MS=[["ha","Εντός / Εκτός"],["all","Όλοι οι αγώνες"],["l5","Τελευταίοι 5"]];
@@ -1203,7 +919,7 @@ function lastList(ev,id,n){
     return `<div><span><span class="res-${r}">${{W:"Ν",D:"Ι",L:"Η"}[r]}</span> ${esc(e.h.id===id?"εντός":"εκτός")} – ${esc(op.nm)} <b>${me.sc}‑${op.sc}</b></span><small>${esc(fmtD(e.date))}${me.cor!=null?` · κόρ ${me.cor}‑${op.cor}`:""} · κάρ ${cards(me)}‑${cards(op)}</small></div>`}).join("")||`<div><small>Δεν υπάρχουν αγώνες.</small></div>`;
 }
 const midH=e=>isDone(e)?`${e.h.sc}‑${e.a.sc}<small>Τελικό · ${esc(fmtD(e.date))}</small>`:e.st==="in"?`${e.h.sc??0}‑${e.a.sc??0}<small><b class="lv">● ${esc(e.det||"LIVE")}</b></small>`:`${esc(fmtT(e.date))}<small>${esc(fmtD(e.date))}</small>`;
-function liveCard(){const c=$("card"),M=c.querySelector(".mh .mid");if(!M||!$("dlg").classList.contains("on"))return;const L=lg(c.dataset.k),e=L&&L.ev.find(x=>x.id===c.dataset.e);if(!e)return;
+function liveCard(){const c=MCD(),M=c.querySelector(".vs .mid");if(!M||(!WD.matches&&!$("dlg").classList.contains("on")))return;const L=lg(c.dataset.k),e=L&&L.ev.find(x=>x.id===c.dataset.e);if(!e)return;
   const st=isDone(e)?"post":e.st;
   // started or finished meanwhile: draw it all again, at the same place
   if(c.dataset.st!==st){const y=c.scrollTop,ln=c.querySelector(".lin"),op=ln&&ln.open;openMatch(e.id,c.dataset.k);if(op)c.querySelector(".lin").open=true;c.scrollTop=y;if(!c.contains(document.activeElement))$("cls").focus({preventScroll:true})}
@@ -1216,7 +932,7 @@ function openMatch(eid,k){
   // the model only sees matches played before this one
   const m=predict(fitOf(L,e),e.h.id,e.a.id,e.o);
   const th=T[e.h.id],ta=T[e.a.id];
-  const tn=(s,t)=>`<div class="tn">${s.logo?`<img src="${esc(s.logo)}" alt="">`:""}${esc(s.nm)}${favB(s.id,L.k,s.nm)}<small>${t?`${t.pos}η · ${t.pts} β.`:""}</small>${formHtml(s.form)}</div>`;
+  const tn=(s,t)=>`<div class="tn">${s.logo?`<img src="${esc(s.logo)}" alt="">`:""}<span>${esc(s.nm)}</span><small>${t?`${t.pos}η · ${t.pts} β.`:""}</small>${formHtml(s.form)}${favB(s.id,L.k,s.nm,true)}</div>`;
   const mid=midH(e);
   let actual="";
   if(isDone(e)){
@@ -1229,39 +945,44 @@ function openMatch(eid,k){
   const pk=picksFor(e,m);
   const mkTable=MK_G.map(([g,gn])=>{const rows=pk.filter(x=>x.g===g);if(!rows.length)return"";
     return `<tr class="grp"><td class="t" colspan="${isDone(e)?6:5}">${gl(g,gn)}</td></tr>`+rows.map(x=>{const key=`${L.k}|${e.id}|${x.lb}`,u=odds[key]??odds[key.replace(e.h.nm,e.h.en||e.h.nm).replace(e.a.nm,e.a.en||e.a.nm)]??(g==="res"&&odds[`${L.k}|${e.id}`]||[])["1Χ2".indexOf(x.lb[0])]??"",w=resOf(e,x);
-      return `<tr><td class="t">${isDone(e)||w==null?"":w?'<span class="ok">✓</span> ':'<span class="ko">✗</span> '}${esc(x.lb)} ${kpB(L.k,e,x)}</td><td><span class="pbar"><i style="width:${x.p*100}%"></i></span>${x.s||pc(x.p)}</td><td>${n2(1/x.p)}</td><td><input class="oin" inputmode="decimal" placeholder="${x.od?esc(n2(x.od)):innerWidth>600?"γράψε":"—"}" data-key="${esc(key)}" data-p="${x.p}" data-b="${x.od||""}" value="${esc(u)}" aria-label="Απόδοση για ${esc(x.lb)}"></td><td class="val" data-v></td>${isDone(e)?`<td>${w==null?"—":w?'<span class="ok">✓</span>':'<span class="ko">✗</span>'}</td>`:""}</tr>`}).join("")}).join("");
-  const OPN=UI.mkd==null?innerWidth>600:UI.mkd,fold=k=>(UI[k]==null?innerWidth>600:UI[k])?" open":"";
+      return `<tr><td class="t">${isDone(e)||w==null?"":w?'<span class="ok">✓</span> ':'<span class="ko">✗</span> '}${esc(x.lb)} ${kpB(L.k,e,x)}</td><td><span class="pbar"><i style="width:${x.p*100}%"></i></span>${x.s||pc(x.p)}</td><td>${n2(1/x.p)}</td><td><input class="oin" inputmode="decimal" placeholder="${x.od?esc(n2(x.od)):"—"}" data-key="${esc(key)}" data-p="${x.p}" data-b="${x.od||""}" value="${esc(u)}" aria-label="Απόδοση για ${esc(x.lb)}"></td><td class="val" data-v></td>${isDone(e)?`<td>${w==null?"—":w?'<span class="ok">✓</span>':'<span class="ko">✗</span>'}</td>`:""}</tr>`}).join("")}).join("");
+  const fold=k=>UI[k]?" open":"";
   // the same pick that the lists show for this match
   const rd0=roundsOf(L).find(r=>r.some(x=>x.id===e.id)),bp=rd0&&!fewData(L,rd0)?selPicks(e,m,{mk:TP.mk,min:0,one:true,low:TP.low})[0]:null,bb=bp&&bkOf(e,bp),bw=bp?resOf(e,bp):null;
-  const best=bp?`<div class="bst"><span class="kpc"><span class="tpp">${pc(bp.p)}</span>${kpB(L.k,e,bp)}</span><span><small>Πιο πιθανή επιλογή${isDone(e)||e.st==="in"?" πριν τον αγώνα":""}</small><b>${bw==null?"":bw?'<i class="ok">✓</i> ':'<i class="ko">✗</i> '}${esc(bp.lb)}</b></span><span class="tpo"><span>${bb?`DK <b>${bb[1]?"≈":""}${n2(bb[0])}</b>`:isDone(e)?"":"χωρίς DK"}</span><span>δίκαιη <b>${n2(1/bp.p)}</b></span>${bb?`<span>${payTx(bp.p,bb[0])}</span>`:""}</span></div>`:"";
+  const bwy=bp?whyTxt(L,e,bp):"";
+  const best=bp?`<div class="hero"><b>${pc(bp.p)}</b><div><strong>${mkW(bw)}${esc(bp.lb)}</strong>${bwy?`<small class="hw">Στους αγώνες της σεζόν:${bwy}</small>`:""}<small>${bb?`απόδοση <b>${bb[1]?"≈":""}${n2(bb[0])}</b> · `:""}δίκαιη <b>${n2(1/bp.p)}</b></small></div>${kpB(L.k,e,bp)}</div>`:"";
+  const MP=mainPicks(e,m).filter(x=>x.k!=="res"),mxI=(q=>q.indexOf(Math.max(...q)))([m.p1,m.px,m.p2]);
+  const kRow=x=>{const N={gl:"Γκολ",gg:"",co:"Κόρνερ",ca:"Κάρτες"}[x.k],T=x.k==="gg"?(x.lb==="G/G"?"Σκοράρουν και οι δύο":"Δεν σκοράρουν και οι δύο"):x.lb.replace(/^(Κόρνερ|Κάρτες) /,"");return `<div class="k"><span>${N}</span><span>${mkW(resOf(e,x))}${esc(T)}</span><b>${pc(x.p)}</b></div>`};
   const l3=q=>{const t=p3(q);return `1 <b>${t[0]}</b> · Χ <b>${t[1]}</b> · 2 <b>${t[2]}</b>`},pt=p3([m.p1,m.px,m.p2]);
   const mk=m.mk?`<details class="cap how"><summary>Μέσος όρος του μοντέλου και του πρακτορείου</summary><div>Το μοντέλο: ${l3([m.m.p1,m.m.px,m.m.p2])}</div><div>Το πρακτορείο: ${l3([m.mk.p1,m.mk.px,m.mk.p2])}</div><div>Αποδόσεις ${gl("dk",esc(e.o.by||"DK"))}: ${[e.o.h,e.o.d,e.o.a].map(n2).join(" · ")}</div></details>`:`<div class="cap">Μόνο από το μοντέλο: δεν υπάρχουν αποδόσεις πρακτορείου.</div>`;
-  $("card").className="card wide";
-  $("card").innerHTML=`<div class="cbar"><h3 id="dlgT" class="mtt"><span>${esc(e.h.nm)} – ${esc(e.a.nm)}<small>Ανάλυση αγώνα · ${esc(LEAGUES.find(l=>l[0]===L.k)[1])}</small></span></h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div>
-  <div class="mh">${tn(e.h,th)}<div class="mid">${mid}</div>${tn(e.a,ta)}</div>
-  ${actual}
+  const C=host();
+  C.innerHTML=`<div class="cbar"><h3 id="dlgT" class="mtt">${esc(lgS(L.k))}</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div>
+  <div class="vs">${tn(e.h,th)}<div class="mid">${mid}</div>${tn(e.a,ta)}</div>
   ${best}
-  <h4>${isDone(e)||e.st==="in"?"Πρόβλεψη πριν τον αγώνα":"Ποιος κερδίζει"}</h4>
-  <div class="prob"><div class="p1" style="width:${m.p1*100}%">1 · ${pt[0]}</div><div class="px" style="width:${m.px*100}%">Χ ${pt[1]}</div><div class="p2" style="width:${m.p2*100}%">2 · ${pt[2]}</div></div>
-  ${mk}
+  ${actual}
+  <h4>${isDone(e)||e.st==="in"?"Ποιος κέρδιζε, πριν τον αγώνα":"Ποιος κερδίζει"}</h4>
+  <div class="pb">${[m.p1,m.px,m.p2].map((p,j)=>`<i class="${j===mxI?"mx":""}" style="width:${p*100}%"></i>`).join("")}</div>
+  <div class="pbl"><span class="${mxI===0?"mx":""}">${esc(e.h.nm)} ${pt[0]}</span><span class="${mxI===1?"mx":""}">Χ ${pt[1]}</span><span class="${mxI===2?"mx":""}" style="text-align:right">${esc(e.a.nm)} ${pt[2]}</span></div>
+  <h4>Τι περιμένουμε</h4>${MP.map(kRow).join("")}
+  <details class="fold mkd" data-f="mwhy"${fold("mwhy")} style="margin-top:12px"><summary>Γιατί</summary>
+  ${(w=>w?`<p class="sub">Σε πόσους αγώνες της σεζόν βγήκε το ίδιο, μέχρι ${isDone(e)||e.st==="in"?"τότε":"τώρα"}.</p><div class="wys">${w}</div>`:"")(whyList(e,m,bp).map(x=>{const y=whyTxt(L,e,x);return y?`<div class="why"><b class="wh">${esc(x.k==="res"?{"1":"1 · νίκη "+e.h.nm,"Χ":"Χ · ισοπαλία","2":"2 · νίκη "+e.a.nm}[x.lb]||x.lb:x.lb)} · ${pc(x.p)}</b>${y}</div>`:""}).join(""))}
   <div class="pred">${pb(gl("xp","Αναμενόμενα γκολ"),`${n1(m.lh)}–${n1(m.la)}`,[["Over 2.5",m.go[2.5]],["G/G",m.gg]])}
    ${m.c?pb(gl("xp","Αναμενόμενα κόρνερ"),`${n1(m.c.lam)} <small>(${n1(m.c.lh)}–${n1(m.c.la)})</small>`,[["Over 8.5",m.c.over[8.5]],["Over 9.5",m.c.over[9.5]],["Over 10.5",m.c.over[10.5]]]):""}
    ${m.k?pb(gl("xp","Αναμενόμενες κάρτες"),`${n1(m.k.lam)} <small>(${n1(m.k.lh)}–${n1(m.k.la)})</small>`,[["Over 3.5",m.k.over[3.5]],["Over 4.5",m.k.over[4.5]],["Over 5.5",m.k.over[5.5]]]):""}</div>
-  ${(w=>w?`<h4>Γιατί</h4><p class="sub" style="margin:0 0 6px">Σε πόσους αγώνες της σεζόν βγήκε το ίδιο, μέχρι ${isDone(e)||e.st==="in"?"τότε":"τώρα"}.</p><div class="wys">${w}</div>`:"")(whyList(e,m,bp).map(x=>{const y=whyTxt(L,e,x);return y?`<div class="why"><b class="wh">${esc(x.k==="res"?{"1":"1 · νίκη "+e.h.nm,"Χ":"Χ · ισοπαλία","2":"2 · νίκη "+e.a.nm}[x.lb]||x.lb:x.lb)} · ${pc(x.p)}</b>${y}</div>`:""}).join(""))}
-  <details class="mkd lin"><summary>Ενδεκάδες</summary><div id="linB"></div></details>
-  <details class="mkd"${OPN?" open":""}><summary>Όλες οι επιλογές και έλεγχος απόδοσης</summary>
+  ${mk}</details>
+  <details class="fold mkd"${fold("mall")} data-f="mall"><summary>Όλες οι επιλογές και αποδόσεις</summary>
   <p class="sub" style="margin:0 0 6px">Γράψε την απόδοση του πρακτορείου σου: θετική «Αξία» = πληρώνει πάνω από τη δίκαιη.</p>
   <div class="scroll"><table class="mkt"><thead><tr><th class="t">Επιλογή</th><th>${gl("p","Πιθ.")}</th><th>${gl("fair","Δίκαιη")}</th><th>Απόδοσή σου</th><th>${gl("val","Αξία")}</th>${isDone(e)?"<th>Έβγε;</th>":""}</tr></thead><tbody>${mkTable}</tbody></table></div></details>
-  <details class="mkd" data-f="mcmp"${fold("mcmp")}><summary>Σύγκριση ομάδων${isDone(e)?" (ως πριν τον αγώνα)":""}</summary>
+  <details class="fold mkd" data-f="mcmp"${fold("mcmp")}><summary>Σύγκριση ομάδων${isDone(e)?" (ως πριν τον αγώνα)":""}</summary>
   <span class="seg" id="mScope">${MS.map(([k2,n])=>`<button data-ms="${k2}" aria-pressed="${sc===k2}">${n}</button>`).join("")}</span>
   <p class="sub" style="margin:0">${sc==="ha"?`${esc(e.h.nm)} στην έδρα της, ${esc(e.a.nm)} εκτός έδρας.`:sc==="l5"?"Οι 5 τελευταίοι αγώνες της καθεμιάς.":"Όλοι οι αγώνες της σεζόν."} Με πράσινο η καλύτερη τιμή.</p>
   ${cmpHtml(cmpRows(H,A))}</details>
-  <details class="mkd" data-f="mlst"${fold("mlst")}><summary>Τελευταίοι αγώνες</summary>
+  <details class="fold mkd" data-f="mlst"${fold("mlst")}><summary>Τελευταίοι αγώνες</summary>
   <div class="mgrid"><div><h4>Τελευταίοι 5 · ${esc(e.h.nm)}</h4><div class="lst">${lastList(base,e.h.id,5)}</div></div><div><h4>Τελευταίοι 5 · ${esc(e.a.nm)}</h4><div class="lst">${lastList(base,e.a.id,5)}</div></div></div>
-  <h4>Μεταξύ τους φέτος</h4><div class="lst">${h2h.length?h2h.map(x=>`<div><span>${esc(x.h.nm)} – ${esc(x.a.nm)} <b>${x.h.sc}‑${x.a.sc}</b></span><small>${esc(fmtD(x.date))}${x.h.cor!=null?` · κόρ ${x.h.cor}‑${x.a.cor}`:""} · κάρ ${cards(x.h)}‑${cards(x.a)}</small></div>`).join(""):`<div><small>Δεν έχουν παίξει μεταξύ τους αυτή τη σεζόν.</small></div>`}</div></details>`;
-  $("card").dataset.e=eid;$("card").dataset.st=isDone(e)?"post":e.st;$("card").dataset.k=L.k;
-  $("card").querySelectorAll("input.oin").forEach(oinVal);
-  $("dlg").classList.add("on");
+  <h4>Μεταξύ τους φέτος</h4><div class="lst">${h2h.length?h2h.map(x=>`<div><span>${esc(x.h.nm)} – ${esc(x.a.nm)} <b>${x.h.sc}‑${x.a.sc}</b></span><small>${esc(fmtD(x.date))}${x.h.cor!=null?` · κόρ ${x.h.cor}‑${x.a.cor}`:""} · κάρ ${cards(x.h)}‑${cards(x.a)}</small></div>`).join(""):`<div><small>Δεν έχουν παίξει μεταξύ τους αυτή τη σεζόν.</small></div>`}</div></details>
+  <details class="fold mkd lin"><summary>Ενδεκάδες</summary><div id="linB"></div></details>`;
+  if(C.dataset.e!==eid)C.scrollTop=0;C.dataset.e=eid;C.dataset.st=isDone(e)?"post":e.st;C.dataset.k=L.k;markSel(eid);
+  C.querySelectorAll("input.oin").forEach(oinVal);
 }
 function oinVal(inp){
   const out=inp.closest("tr").querySelector("[data-v]");
@@ -1274,11 +995,11 @@ function oinVal(inp){
   const edge=(+inp.dataset.p)*v-1;
   out.textContent=(edge>0?"+":"")+n1(edge*100)+"%"+(typed>1?"":" (DK)");out.className="val "+(edge>0?"pos":"neg");
 }
-$("card").addEventListener("toggle",e=>{if(e.target.matches(".mkd:not(.lin)")&&e.target.isConnected){UI[e.target.dataset.f||"mkd"]=e.target.open;ls.set("pf_ui",UI)}},true);
-$("card").addEventListener("input",e=>{const i=e.target.closest("input.oin");if(!i)return;oinVal(i);odds[i.dataset.key]=i.value;ls.set("pf_odds",odds)});
-$("card").addEventListener("click",e=>{const b=e.target.closest("[data-ms]");if(!b)return;UI.ms=b.dataset.ms;ls.set("pf_ui",UI);const sc=$("card").scrollTop;openMatch($("card").dataset.e,$("card").dataset.k);$("card").scrollTop=sc});
-$("fx").addEventListener("click",e=>{if(e.target.closest("input"))return;const b=e.target.closest(".m[data-e],tr.row[data-e]");if(b){openMatch(b.dataset.e);$("cls").focus()}});
-$("fx").addEventListener("keydown",e=>{const r=e.target.closest("tr.row[data-e]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openMatch(r.dataset.e);$("cls").focus()}});
+CP("toggle",e=>{if(e.target.matches(".mkd:not(.lin)")&&e.target.isConnected){UI[e.target.dataset.f||"mkd"]=e.target.open;ls.set("pf_ui",UI)}},true);
+CP("input",e=>{const i=e.target.closest("input.oin");if(!i)return;oinVal(i);odds[i.dataset.key]=i.value;ls.set("pf_odds",odds)});
+CP("click",e=>{const b=e.target.closest("[data-ms]");if(!b)return;UI.ms=b.dataset.ms;UI.mcmp=true;ls.set("pf_ui",UI);const C=MCD(),sc=C.scrollTop;openMatch(C.dataset.e,C.dataset.k);C.scrollTop=sc});
+$("fx").addEventListener("click",e=>{if(e.target.closest("input"))return;const b=e.target.closest(".m[data-e],.tdr[data-e]");if(b){openMatch(b.dataset.e);$("cls").focus()}});
+$("fx").addEventListener("keydown",e=>{const r=e.target.closest(".tdr[data-e]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openMatch(r.dataset.e);$("cls").focus()}});
 $("res").addEventListener("click",e=>{const r=e.target.closest(".r[data-e]");if(r){openMatch(r.dataset.e);$("cls").focus()}});
 $("res").addEventListener("keydown",e=>{const r=e.target.closest(".r[data-e]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openMatch(r.dataset.e);$("cls").focus()}});
 $("pick").addEventListener("change",e=>{const v=e.target.value;if(v){openMatch(v);$("cls").focus()}e.target.value=""});
@@ -1363,22 +1084,20 @@ async function loadDay(o,force){
       D.n++;drawDay()}}));
   const er=D.err;delete DLD[key];DERR[key]=er;drawDay()}
 const DERR={};
-let dayT=0;function drawDay(){if(dayT)return;dayT=setTimeout(()=>{dayT=0;const s=document.body.dataset.scr;if(s==="td")renderToday();else if(s==="top"&&TP.all)renderTop()},60)}
-const dayLoad=o=>{const D=DLD[dayKey(o)];return D?(D.tot?`Υπολογίζω προβλέψεις: ${D.n} από ${D.tot} πρωταθλήματα…`:"Φορτώνω τους αγώνες…"):DERR[dayKey(o)]?navigator.onLine===false?"⚠ Χωρίς internet. Βλέπεις τα τελευταία στοιχεία που είχαν φορτωθεί· τα σκορ μπορεί να έχουν αλλάξει.":"⚠ Κάποια στοιχεία δεν φορτώθηκαν. Έλεγξε το internet και πάτα «Ανανέωση».":""};
+let dayT=0;function drawDay(){if(dayT)return;dayT=setTimeout(()=>{dayT=0;const s=document.body.dataset.scr;if(s==="td")renderToday();else if(s==="my")renderToday();else if(s==="top"&&TP.all)renderTop()},60)}
+const dayLoad=o=>{const D=DLD[dayKey(o)];return D?(D.tot?`Υπολογίζω προβλέψεις: ${D.n} από ${D.tot} πρωταθλήματα…`:"Φορτώνω τους αγώνες…"):DERR[dayKey(o)]?navigator.onLine===false?"⚠ Χωρίς internet. Βλέπεις τα τελευταία στοιχεία που είχαν φορτωθεί· τα σκορ μπορεί να έχουν αλλάξει.":"⚠ Κάποια στοιχεία δεν φορτώθηκαν. Έλεγξε το internet και πάτα ⋯ → Ανανέωση.":""};
 
 const TD={o:0};
 const lgT=k=>{const c=ctrOf(k),l=c[2].find(x=>x[0]===k);return `${flag(c[0])}<b>${esc(c[1])}</b> <span>${esc(l[1])}</span>`};
 const stTx=e=>isDone(e)?"Τελικό":e.st==="in"?`<b class="live">● ${esc(e.det||"LIVE")}</b>`:e.st==="post"?"Αναβολή":"";
-const GRP=m=>m==="top"?["⭐ Οι πιο πιθανές","Βγαίνουν πιο συχνά, αλλά με μικρή απόδοση.",{min:.7,max:1}]:[`🎯 Απόδοση ${n2(TP.omin)}–${n2(TP.omax)}`,`Πιθανότητα ${pc(1/TP.omax)}–${pc(1/TP.omin)}: χάνονται πιο συχνά από τις πάνω. Πρώτες όσες έχουν τέτοια απόδοση και στο πρακτορείο· στις «χωρίς DK» είναι μόνο υπολογισμένη.`,{min:1/TP.omax-1e-9,max:1/TP.omin+1e-9,bk:[TP.omin,TP.omax]}];
+const GRP=m=>m==="top"?["Πιο πιθανές","Βγαίνουν πιο συχνά, αλλά με μικρή απόδοση.",{min:.7,max:1}]:[`Απόδοση ${n2(TP.omin)}–${n2(TP.omax)}`,`Πιθανότητα ${pc(1/TP.omax)}–${pc(1/TP.omin)}: χάνονται πιο συχνά από τις πάνω. Πρώτες όσες έχουν τέτοια απόδοση και στο πρακτορείο· στις «χωρίς DK» είναι μόνο υπολογισμένη.`,{min:1/TP.omax-1e-9,max:1/TP.omin+1e-9,bk:[TP.omin,TP.omax]}];
 // how the bookmaker pays against the fair odds, in words
 const payTx=(p,b)=>{const v=p*b-1;return v>=.02?'<em class="py pyg">πληρώνει καλά</em>':v>-.02?'<em class="py">κοντά στη δίκαιη</em>':'<em class="py pyl">πληρώνει λίγο</em>'};
 const lvS=e=>`<b class="lvs">● ${esc(e.det||"LIVE")} ${e.h.sc??0}‑${e.a.sc??0}</b>`;
 // two groups of picks, one per match: the most likely ones, and those inside the wanted odds
   function dayGrp(o,mode,past){const [h,note,f]=GRP(mode);let pk=dayPicks(o,Object.assign({},TP,f,{one:true}));const all=pk.length,dn=pk.filter(y=>isDone(y.e)&&y.x.win(y.e)!=null),ok=dn.filter(y=>y.x.win(y.e)).length;
     const pre=pk.filter(y=>!isDone(y.e));if(pre.length)pk=pre;pk.sort((a,b)=>(f.bk?!!bkOf(b.e,b.x)-!!bkOf(a.e,a.x):0)||b.x.p-a.x.p);
-    return pk.length?`<div class="tpc g-${mode}"><h3>${h}</h3>${note&&!past?`<p class="sub">${note}</p>`:""}<div class="tpl">${pk.slice(0,innerWidth>600?6:4).map(({k,e,x})=>{const w=resOf(e,x),bk=bkOf(e,x);
-      return `<div class="tpi" tabindex="0" role="button" data-e="${esc(e.id)}" data-k="${k}"><span class="kpc"><span class="tpp">${pc(x.p)}</span>${kpB(k,e,x)}</span><span><b>${w==null?"":w?'<i class="ok">✓</i> ':'<i class="ko">✗</i> '}${esc(x.lb)}</b><small>${flag(ctrOf(k)[0])}${isDone(e)?"":(e.st==="in"?lvS(e):esc(fmtT(e.date)))+" · "}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` · ${e.h.sc}‑${e.a.sc}`:""}</small></span><span class="tpo"><span>${bk?`DK <b>${bk[1]?"≈":""}${n2(bk[0])}</b>`:isDone(e)?"":"χωρίς DK"}</span><span>δίκαιη <b>${n2(1/x.p)}</b></span>${bk?`<span>${payTx(x.p,bk[0])}</span>`:""}</span></div>`}).join("")}</div>
-    <div class="tpm">${dn.length?`<button class="mbtn tph" data-grp="${mode}" data-d="${o}" data-res="1">✓ ${ok} από ${dn.length} μέσα ›</button>`:""}<button class="mbtn" data-grp="${mode}" data-d="${o}">Όλες (${all}) ›</button></div></div>`:""}
+    return pk.length?`<div class="tpc"><h3>${h}</h3>${pk.slice(0,6).map(r=>pkOf(r)).join("")}<div class="tpm"><button class="mbtn" data-grp="${mode}" data-d="${o}">Όλες (${all})${dn.length?` · ${ok} από ${dn.length} μέσα`:""}</button></div></div>`:""}
 // ---------- previous days: one line per day, opened on tap ----------
 const PST={n:14,day:null,ld:null,err:false};
 // scores are kept until a league, a filter or the date changes
@@ -1391,9 +1110,9 @@ function renderPast(){
   for(let d=1;d<=PST.n;d++){const a=dayScore(-d,"top"),b=dayScore(-d,"odds");if(!a.n&&!b.n)continue;T.top.n+=a.n;T.top.w+=a.w;T.odds.n+=b.n;T.odds.w+=b.w;R.push([-d,a,b])}
   const sc=r=>r.n?`<b>${r.w}</b>/${r.n}`:"—",tot=r=>r.n?`<b>${r.w} από ${r.n}</b> (${pc(r.w/r.n)})`:"—";
   const ld=PST.ld?`<div class="msg">Φορτώνω τα πρωταθλήματα: ${PST.ld[0]} από ${PST.ld[1]}…</div>`:PST.err?`<div class="msg">⚠ Κάποια πρωταθλήματα δεν φορτώθηκαν. Έλεγξε το internet, κλείσε και άνοιξε ξανά.</div>`:"";
-  $("pstB").innerHTML=ld+(R.length?`<p class="sub">${PST.ld?"Μέχρι στιγμής, τελευταίες":"Τελευταίες"} ${PST.n} ημέρες: ⭐ ${tot(T.top)} · 🎯 ${tot(T.odds)}</p>
-    ${R.map(([o,a,b])=>`<div class="pd"><button type="button" class="pdb" data-pd="${o}" aria-expanded="${PST.day===o}"><span>${esc(dayName(o))}</span><span class="pds">⭐ ${sc(a)}</span><span class="pds">🎯 ${sc(b)}</span><i>${PST.day===o?"▴":"▾"}</i></button>${PST.day===o?`<div class="pdo">${dayGrp(o,"top",true)}${dayGrp(o,"odds",true)}</div>`:""}</div>`).join("")}`:ld?"":`<p class="sub">Δεν υπάρχουν επιλογές στις τελευταίες ${PST.n} ημέρες.</p>`)
-    +`${PST.n<90?`<button type="button" class="mbtn" data-pmore>Πιο παλιές ημέρες</button>`:""}<p class="sub">⭐ = οι πιο πιθανές, 🎯 = απόδοση ${n2(TP.omin)}–${n2(TP.omax)}. Υπολογίζονται ξανά, μόνο με όσα ήταν γνωστά πριν από κάθε αγώνα και συνήθως χωρίς αποδόσεις πρακτορείου. Μπορεί να διαφέρουν λίγο από όσες έδειχνε εκείνη την ημέρα.</p>`}
+  $("pstB").innerHTML=ld+(R.length?`<p class="sub">${PST.ld?"Μέχρι στιγμής, τελευταίες":"Τελευταίες"} ${PST.n} ημέρες. Πιο πιθανές: ${tot(T.top)}. Απόδοση ${n2(TP.omin)}–${n2(TP.omax)}: ${tot(T.odds)}.</p><div class="pdb pdh"><span></span><span class="pds">Πιθανές</span><span class="pds">Απόδ.</span><i></i></div>
+    ${R.map(([o,a,b])=>`<div class="pd"><button type="button" class="pdb" data-pd="${o}" aria-expanded="${PST.day===o}"><span>${esc(dayName(o))}</span><span class="pds">${sc(a)}</span><span class="pds">${sc(b)}</span><i>${PST.day===o?"▴":"▾"}</i></button>${PST.day===o?`<div class="pdo">${dayGrp(o,"top",true)}${dayGrp(o,"odds",true)}</div>`:""}</div>`).join("")}`:ld?"":`<p class="sub">Δεν υπάρχουν επιλογές στις τελευταίες ${PST.n} ημέρες.</p>`)
+    +`${PST.n<90?`<button type="button" class="mbtn" data-pmore>Πιο παλιές ημέρες</button>`:""}<p class="sub">Υπολογίζονται ξανά, μόνο με όσα ήταν γνωστά πριν από κάθε αγώνα και συνήθως χωρίς αποδόσεις πρακτορείου. Μπορεί να διαφέρουν λίγο από όσες έδειχνε εκείνη την ημέρα.</p>`}
 async function loadPast(){
   if(PST.ld)return;
   const Q=visL().map(l=>l[0]).filter(k=>{const L=lg(k);return !L||Date.now()-L.t>6*3600e3});PST.err=false;
@@ -1406,54 +1125,39 @@ $("pstB").addEventListener("click",e=>{const b=e.target.closest("[data-pd]"),m=e
   if(m)PST.n+=14;else PST.day=PST.day===+b.dataset.pd?null:+b.dataset.pd;
   const y=b&&b.getBoundingClientRect().top;renderPast();
   if(b){const n=$("pstB").querySelector(`[data-pd="${b.dataset.pd}"]`);scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})}});
-const drawUpd=()=>{const F=FEED[dayKey(TD.o)];$("updT").textContent=F?`ενημέρωση ${new Date(F.t).toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"})}${liveOn(0)||liveOn(-1)?" · αυτόματα":""}`:""};
+const drawUpd=()=>{const F=FEED[dayKey(TD.o)];$("updT").textContent=F?` · ενημέρωση ${new Date(F.t).toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"})}${liveOn(0)||liveOn(-1)?" · αυτόματα":""}`:""};
 function drawWel(){const W=$("tdWel"),on=!!UI.wel;if(on===!!W.firstChild)return;
-  W.innerHTML=on?`<div class="wel"><h3>👋 Καλώς ήρθες!</h3><p>Εδώ βλέπεις πόσο πιθανό είναι να συμβεί κάτι σε έναν αγώνα, με βάση τα στατιστικά της σεζόν.</p>
-    <ul><li><b>Επιλογές</b>: τα πιο πιθανά της ημέρας. <b>Αγώνες</b>: όλα τα παιχνίδια και τα σκορ.</li><li><b>80%</b> σημαίνει ότι περιμένουμε να βγει 8 στις 10 φορές. Πάτα έναν αγώνα για να δεις το γιατί.</li><li>Είναι εκτιμήσεις, <b>όχι σιγουριά</b>.</li></ul>
+  W.innerHTML=on?`<div class="wel"><h3>Καλώς ήρθες!</h3><p>Εδώ βλέπεις πόσο πιθανό είναι να συμβεί κάτι σε έναν αγώνα, με βάση τα στατιστικά της σεζόν.</p>
+    <ul><li><b>80%</b> σημαίνει ότι περιμένουμε να βγει 8 στις 10 φορές. Πάτα μια επιλογή για να δεις το γιατί.</li><li>Το σημάδι δεξιά την κρατάει στις «Δικές μου», για να δεις αν έπεσε μέσα.</li><li>Είναι εκτιμήσεις, <b>όχι σιγουριά</b>.</li></ul>
     <div><button type="button" class="mbtn welk" data-wel="1">Κατάλαβα</button><button type="button" class="mbtn" data-wel="2">Τι σημαίνουν οι όροι</button></div></div>`:""}
-function drawV(){const v=["m","my"].includes(UI.tdv)?UI.tdv:"p",w=MY.filter(p=>!p.sc).length;$("s-td").dataset.v=v;
-  $("tdV").innerHTML=[["p","⭐","Επιλογές"],["m","⚽",`Αγώνες (${TD.n||0})`],["my","🔖",`Δικές μου${w?` (${w})`:""}`]].map(([k,i,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===v}"><i>${i} </i>${n}</button>`).join("")}
 let DVK="";
-function dayVis(){const D=$("tdDays"),p=D.querySelector('[aria-pressed="true"]');if(!p||!D.clientWidth)return;const l=p.offsetLeft-D.offsetLeft,m=44;
+function dayVis(D){const p=D.querySelector('[aria-pressed="true"]');if(!p||!D.clientWidth)return;const l=p.offsetLeft-D.offsetLeft,m=44;
   if(l-m<D.scrollLeft)D.scrollLeft=l-m;else if(l+p.offsetWidth+m>D.scrollLeft+D.clientWidth)D.scrollLeft=l+p.offsetWidth+m-D.clientWidth}
 function renderToday(){
-  const o=TD.o,key=dayKey(o);
-  $("tdDays").innerHTML=[...new Set([-1,0,1,2,3,4,5,6,o])].sort((a,b)=>a-b).map(d=>`<button data-o="${d}" aria-pressed="${d===o}">${esc(dayName(d))}</button>`).join("");
-  $("tdT").textContent=UI.tdv==="my"?"Δικές μου επιλογές":o===0?"Σήμερα":o===1?"Αύριο":o===-1?"Χθες":dayName(o);
-  settle();drawUpd();
-  const it=dayItems(o).map(x=>Object.assign(x,{m:dayPred(x)})),msg=dayLoad(o);
-  const tp=dayGrp(o,"top")+dayGrp(o,"odds");
-  $("tdTop").innerHTML=tp&&tp+`<p class="sub tpx">Αποδόσεις: ${gl("dk","DK")} = πρακτορείο, ≈ υπολογισμένη από το 1‑Χ‑2, «χωρίς DK» = δεν τη βρίσκουμε, δες το δικό σου πρακτορείο. ${gl("fair","Δίκαιη")} = όσο αξίζει κατά το μοντέλο. «Πληρώνει λίγο» = κάτω από τη δίκαιη: βγαίνει συχνά, αλλά δεν συμφέρει.</p>`;
-  TD.n=it.length;drawWel();drawV();drawFav();drawMy();
-  const dk=key+(UI.tdv==="my");if(dk!==DVK){DVK=dk;dayVis()}
-  if(!tp&&!msg)$("tdTop").innerHTML=it.length?'<div class="msg">Δεν υπάρχουν επιλογές για αυτή τη μέρα.</div>':noDay(o);
-  $("tdNx").innerHTML=o===0&&it.length&&!msg&&!it.some(x=>x.e.st==="pre")?`<div class="nxt"><span>Οι σημερινοί αγώνες έχουν ξεκινήσει.</span><button type="button" class="mbtn" data-near="1">Δες τις ${dayItems(1).length?"αυριανές":"επόμενες"} ›</button></div>`:"";
-  const G={};it.forEach(x=>(G[x.k]=G[x.k]||[]).push(x));
+  const o=TD.o,key=dayKey(o);settle();drawFav();drawMy();if(document.body.dataset.scr!=="td")return;
+  $("tdDays").innerHTML=DAYS(o);if(key!==DVK){DVK=key;dayVis($("tdDays"))}drawUpd();
+  const it=dayItems(o).map(x=>Object.assign(x,{m:dayPred(x)})),msg=dayLoad(o),G={};it.forEach(x=>(G[x.k]=G[x.k]||[]).push(x));
   $("tdMsg").innerHTML=msg?`<div class="msg">${msg}</div>`:"";
-  $("tdN").textContent=UI.tdv!=="my"&&it.length?`${it.length===1?"1 αγώνας":it.length+" αγώνες"} σε ${Object.keys(G).length===1?"1 πρωτάθλημα":Object.keys(G).length+" πρωταθλήματα"} · ώρες Ελλάδας`:"";
-  const rowT=(k,{e,m},fl)=>{const ps=m?[m.p1,m.px,m.p2]:null,mx=ps?ps.indexOf(Math.max(...ps)):-1,oc=isDone(e)?(e.h.sc>e.a.sc?0:e.h.sc===e.a.sc?1:2):-1,sh=isDone(e)||e.st==="in";
-      return `<div class="tdr"${m?` tabindex="0" role="button" data-e="${esc(e.id)}" data-k="${k}"`:""}><span class="tdw">${stTx(e)||esc(fmtT(e.date))}${ps&&oc>=0?`<br>${oc===mx?'<i class="ok">✓</i>':'<i class="ko">✗</i>'}`:""}${fl?`<br>${flag(ctrOf(k)[0])}`:""}</span><span class="tdn"><span>${logo(e.h.logo)}<em>${isFav(e.h.id)?"★ ":""}${esc(e.h.nm)}</em>${sh?`<b>${e.h.sc??""}</b>`:""}</span><span>${logo(e.a.logo)}<em>${isFav(e.a.id)?"★ ":""}${esc(e.a.nm)}</em>${sh?`<b>${e.a.sc??""}</b>`:""}</span></span>
-      <span class="tdp">${ps?p3(ps).map((p,j)=>`<i class="${j===mx?"mx":""}${j===oc?" ac":""}"><small>${["1","Χ","2"][j]}</small>${p}</i>`).join(""):msg?'<i class="no">…</i>':'<i class="no">χωρίς πρόβλεψη</i>'}</span></div>`};
+  $("tdN").textContent=it.length?`${it.length===1?"1 αγώνας":it.length+" αγώνες"}`:"";
   const over=x=>isDone(x.e)||x.e.st==="post",fin=it.filter(over),some=fin.length<it.length;
   const ox=e=>e.h.sc>e.a.sc?0:e.h.sc===e.a.sc?1:2,hx=fin.filter(x=>x.m&&isDone(x.e)),hw=hx.filter(({e,m})=>{const p=[m.p1,m.px,m.p2];return p.indexOf(Math.max(...p))===ox(e)}).length;
-  const tally=hx.length?` · 1‑Χ‑2: ${hw} από ${hx.length} μέσα`:"",leg=hx.length?'<p class="tdk"><span><i class="k1"></i>πρόβλεψη</span><span><i class="k2"></i>τι βγήκε</span><span><b class="ok">✓</b> έπεσε μέσα</span><span><b class="ko">✗</b> δεν έπεσε</span></p>':"";
-  const secs=f=>Object.entries(G).map(([k,A])=>{A=A.filter(f).sort((a,b)=>a.e.date<b.e.date?-1:1);return A.length?`<section class="tdg"><h3>${lgT(k)}<button class="mbtn" data-go="${k}">Όλα ›</button></h3>${A.map(x=>rowT(k,x)).join("")}</section>`:""}).join("");
+  const tally=hx.length?`${hw} από ${hx.length} μέσα στο 1‑Χ‑2`:"",leg=hx.length?LEG:"";
+  const secs=f=>Object.entries(G).map(([k,A])=>{A=A.filter(f).sort((a,b)=>a.e.date<b.e.date?-1:1);const c=ctrOf(k);return A.length?`<section><div class="gh"><button data-go="${k}">${flag(c[0])}${esc(c[1])} · ${esc(c[2].find(l=>l[0]===k)[1])} ›</button>${HD}</div>${A.map(x=>mRow(k,x,{msg})).join("")}</section>`:""}).join("");
   const lv=it.filter(x=>x.e.st==="in").sort((a,b)=>a.e.date<b.e.date?-1:1);
-  $("tdL").innerHTML=((lv.length?`<section class="tdg tdlv"><h3><b class="lvs">●</b><b>Παίζουν τώρα (${lv.length})</b><span>ποσοστά πριν τον αγώνα</span></h3>${lv.map(x=>rowT(x.k,x,true)).join("")}</section>`:"")+(some?secs(x=>x.e.st!=="in"&&!over(x))+(fin.length?`<details class="tdfin"${UI.fin?" open":""}><summary>Τελείωσαν (${fin.length})${tally}</summary>${leg}<div class="tdl">${secs(over)}</div></details>`:""):(tally?`<div class="tdfin tdall"><b>${tally.replace(" · ","")}</b>${leg}</div>`:"")+secs(over)))
+  $("tdL").innerHTML=((lv.length?`<section><div class="gh"><span><b class="lvs">●</b> Παίζουν τώρα (${lv.length})</span>${HD}</div>${lv.map(x=>mRow(x.k,x,{fl:true,msg})).join("")}</section>`:"")+(some?secs(x=>x.e.st!=="in"&&!over(x))+(fin.length?`<details class="fold tdfin"${UI.fin?" open":""}><summary>Τελείωσαν (${fin.length}) <span>${tally}</span></summary>${leg}${secs(over)}</details>`:""):(tally?`<div class="tdall">${tally}${leg}</div>`:"")+secs(over)))
     ||(msg?"":noDay(o));
-}
-$("tdV").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;UI.tdv=b.dataset.v;ls.set("pf_ui",UI);myUn=null;renderToday();if(UI.tdv==="my")loadMy();$("tdV").querySelector(`[data-v="${UI.tdv}"]`).focus({preventScroll:true})});
-function setDay(o){TD.o=o;renderToday();loadDay(o)}
+  autoPan()}
+// one day for both lists
+function setDay(o){TD.o=o;TP.day=o;PU=false;if(document.body.dataset.scr==="top")renderTop();else renderToday();loadDay(o)}
 // nearest day with matches: back from a past day, forward otherwise
-const noDay=o=>`<div class="msg">${o<0?"Δεν είχε":"Δεν έχει"} αγώνες ${o===0?"σήμερα":o===-1?"χθες":o===1?"αύριο":"αυτή τη μέρα"} στα πρωταθλήματα που βλέπεις.<br><button type="button" class="mbtn" data-near="${o<0?-1:1}">${o<0?"‹ Τελευταία μέρα με αγώνες":"Επόμενη μέρα με αγώνες ›"}</button></div>`;
+const noDay=o=>`<div class="msg">${o<0?"Δεν είχε":"Δεν έχει"} αγώνες ${o===0?"σήμερα":o===-1?"χθες":o===1?"αύριο":"αυτή τη μέρα"} στα πρωταθλήματα που βλέπεις.<br><button type="button" class="mbtn" data-near="${o<0?-1:1}">${o<0?"Τελευταία μέρα με αγώνες":"Επόμενη μέρα με αγώνες"}</button></div>`;
 async function nearDay(b){
   const o=TD.o,s=+b.dataset.near;b.disabled=true;b.textContent="Ψάχνω…";let er=false;
   for(let i=1;i<=21;i++){const d=o+s*i;if(!dayItems(d).length){try{await getFeed(d)}catch(e){er=true;break}}
     if(TD.o!==o)return;
-    if(dayItems(d).length){setDay(d);const D=$("tdDays"),p=D.querySelector('[aria-pressed="true"]');D.scrollLeft=p.offsetLeft-D.offsetLeft-16;p.focus({preventScroll:true});return}}
-  document.querySelectorAll("#s-td [data-near]").forEach(x=>x.outerHTML=er?"Δεν μπόρεσα να ψάξω. Έλεγξε το internet και πάτα ξανά τη μέρα.":"Δεν βρήκα αγώνες στις 3 κοντινές εβδομάδες.")}
+    if(dayItems(d).length){setDay(d);return}}
+  document.querySelectorAll("main [data-near]").forEach(x=>x.outerHTML=er?"Δεν μπόρεσα να ψάξω. Έλεγξε το internet και πάτα ξανά τη μέρα.":"Δεν βρήκα αγώνες στις 3 κοντινές εβδομάδες.")}
 $("tdDays").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b)setDay(+b.dataset.o)});
-$("tdPick").addEventListener("click",openLeagues);
 $("shr").addEventListener("click",async()=>{
   // the copy on the Mac sends the public address, not the file
   const url=location.protocol==="https:"?location.origin+location.pathname:"https://roumelos-lgtm.github.io/podosfairo/";
@@ -1461,17 +1165,17 @@ $("shr").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(url);tst("Ο σύνδεσμος αντιγράφηκε. Κάνε επικόλληση όπου θέλεις.")}catch(e){tst(url)}});
 // stays open while the scores refresh
 $("tdL").addEventListener("toggle",e=>{if(e.target.matches("details.tdfin"))UI.fin=e.target.open?1:0},true);
-const tdOpen=e=>{const wl=e.target.closest("[data-wel]");if(wl){delete UI.wel;ls.set("pf_ui",UI);drawWel();drawFav();if(wl.dataset.wel==="2")$("help").click();else $("tdV").querySelector("button").focus({preventScroll:true});return true}
+const tdOpen=e=>{const wl=e.target.closest("[data-wel]");if(wl){delete UI.wel;ls.set("pf_ui",UI);drawWel();drawFav();if(wl.dataset.wel==="2")$("help").click();return true}
   if(e.target.closest("[data-fvs]")){$("srch").click();return true}if(e.target.closest("[data-fvx]")){UI.favh=1;ls.set("pf_ui",UI);drawFav();return true}
   const md=e.target.closest("[data-mydel]");if(md){const i=MY.findIndex(p=>myKey(p)===md.dataset.mydel);if(i>=0){myUn={i,p:MY[i]};MY.splice(i,1);keep("pf_my",MY);renderToday()}return true}
   if(e.target.closest("[data-myun]")){if(myUn){MY.splice(myUn.i,0,myUn.p);myUn=null;keep("pf_my",MY);renderToday()}return true}
-  if(e.target.closest("[data-seep]")){$("tdV").querySelector('[data-v="p"]').click();return true}
+  if(e.target.closest("[data-seep]")){openScr("top");return true}
   const nb=e.target.closest("[data-near]");if(nb){nearDay(nb);return true}
-  const al=e.target.closest("[data-grp]");if(al){TP.all=true;TP.mode=al.dataset.grp;TP.day=+al.dataset.d;showScr("top");renderTop();scrollTo(0,0);if(al.dataset.res){TPN=500;renderTop();if($("tpRes"))$("tpRes").scrollIntoView()}loadDay(TP.day);return true}
+  const al=e.target.closest("[data-grp]");if(al){TP.all=true;TP.mode=al.dataset.grp;TD.o=TP.day=+al.dataset.d;PU=false;renderTop();scrollTo(0,0);loadDay(TP.day);return true}
   const g=e.target.closest("[data-go]");if(g){showScr("fx");setL(g.dataset.go);return true}
   const r=e.target.closest("[data-e]");if(r){const go2=()=>{openMatch(r.dataset.e,r.dataset.k);if($("cls"))$("cls").focus()};if(lg(r.dataset.k))go2();else{tst("Φορτώνω το πρωτάθλημα…");load(r.dataset.k,false).then(go2).catch(()=>tst("⚠ Δεν φορτώθηκε. Έλεγξε το internet."))}return true}};
-$("s-td").addEventListener("click",tdOpen);
-$("s-td").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-e]")){e.preventDefault();tdOpen(e)}});
+["s-td","s-my","pstB","tdWel","tdNx"].forEach(i=>$(i).addEventListener("click",tdOpen));
+["s-td","s-my","pstB"].forEach(i=>$(i).addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-e]")){e.preventDefault();tdOpen(e)}}));
 
 // ---------- find a team ----------
 const nrm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ς/g,"σ");
@@ -1492,11 +1196,11 @@ function drawFind(){const q=nrm($("fnd").value.trim()),out=$("fndR");if(q.length
   out.innerHTML=R.slice(0,30).map(({k,t,c,n})=>`<div class="frw"><button class="fr" data-ft="${esc(t[0])}" data-fk="${k}">${logo(t[3])}<span><b>${esc(t[1])}</b><small>${flag(c[0])}${esc(c[1])} · ${esc(n)}</small></span></button>${favB(t[0],k,t[1],true)}</div>`).join("")||`<p class="sub">Δεν βρέθηκε ομάδα. ${HID.length?"Ψάχνει μόνο στα πρωταθλήματα που έχεις επιλέξει.":"Δοκίμασε λιγότερα γράμματα."}</p>`}
 $("srch").addEventListener("click",()=>{
   $("card").className="card";
-  $("card").innerHTML=`<div class="cbar"><h3 id="dlgT">Βρες ομάδα</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div><input id="fnd" type="search" placeholder="π.χ. Άρσεναλ" autocomplete="off" autocorrect="off" aria-label="Όνομα ομάδας"><p class="sub fnh">Πάτα το ☆ για να βλέπεις την ομάδα πρώτη στο «Σήμερα».</p><div id="fndR"></div>`;
+  $("card").innerHTML=`<div class="cbar"><h3 id="dlgT">Βρες ομάδα</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div><input id="fnd" type="search" placeholder="π.χ. Άρσεναλ" autocomplete="off" autocorrect="off" aria-label="Όνομα ομάδας"><p class="sub fnh">Πάτα το ☆ για να βλέπεις την ομάδα στις «Δικές μου».</p><div id="fndR"></div>`;
   $("dlg").classList.add("on");$("fnd").focus();$("fnd").addEventListener("input",drawFind);drawFind();
   loadTeams().then(bad=>{if(!$("fnd"))return;drawFind();if(bad)$("fndR").insertAdjacentHTML("beforeend",`<p class="sub">⚠ Κάποια πρωταθλήματα δεν φορτώθηκαν (internet;).</p>`)})});
-$("card").addEventListener("click",async e=>{
-  const n=e.target.closest("[data-nx]");if(n){openMatch(n.dataset.nx,n.dataset.k);$("card").scrollTop=0;$("cls").focus();return}
+CP("click",async e=>{
+  const n=e.target.closest("[data-nx]");if(n){openMatch(n.dataset.nx,n.dataset.k);MCD().scrollTop=0;$("cls").focus();return}
   const b=e.target.closest("[data-ft]");if(!b)return;const k=b.dataset.fk,id=b.dataset.ft;
   cur=k;ls.set("pf_league",k);drawTabs();const p=go(false);
   if(!DATA||DATA.k!==k){$("fndR").innerHTML=`<p class="sub">Φορτώνω το πρωτάθλημα…</p>`;await p;if(!$("fnd")||!$("dlg").classList.contains("on"))return}
@@ -1504,7 +1208,7 @@ $("card").addEventListener("click",async e=>{
 
 // ---------- kept on this device: my picks and favourite teams ----------
 let MY=ls.get("pf_my",[]),FAV=ls.get("pf_fav",[]);if(!Array.isArray(MY))MY=[];if(!Array.isArray(FAV))FAV=[];
-if(UI.tdv==="my")UI.tdv="p";delete UI.fin;
+delete UI.tdv;delete UI.fin;
 let tstT=0;function tst(t){const b=$("tst");b.textContent=t;b.classList.add("on");clearTimeout(tstT);tstT=setTimeout(()=>b.classList.remove("on"),3200)}
 // if the storage is full, drop the stored season of leagues that are not on screen (it downloads again)
 function keep(k,v){if(ls.set(k,v))return true;
@@ -1515,9 +1219,9 @@ const persist=()=>{try{navigator.storage&&navigator.storage.persist&&navigator.s
 const pkCode=x=>x.g==="res"||x.g==="dc"?x.g+" "+x.lb.split(" ")[0]:x.lb;
 const myKey=p=>`${p.k}|${p.id}|${p.c}`;
 const canKeep=e=>e.st==="pre"&&new Date(e.date).getTime()>Date.now();
-const kpT=on=>on?"Κράτησα":"Κράτα";
+const KPI='<svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>';
 function kpB(k,e,x){const id=`${k}|${e.id}|${pkCode(x)}`,on=MY.some(p=>myKey(p)===id);
-  return canKeep(e)?`<button type="button" class="kp" data-mk="${esc(id)}" aria-pressed="${on}" aria-label="${esc("Κράτα την επιλογή: "+x.lb)}">${kpT(on)}</button>`:on?`<span class="kp on">${kpT(true)}</span>`:""}
+  return canKeep(e)?`<button type="button" class="kp" data-mk="${esc(id)}" aria-pressed="${on}" title="Κράτα την επιλογή" aria-label="${esc("Κράτα την επιλογή: "+x.lb)}">${KPI}</button>`:on?`<span class="kp on">${KPI}</span>`:""}
 function togMy(id){const i=MY.findIndex(p=>myKey(p)===id),old=MY.slice();
   if(i>=0)MY.splice(i,1);
   else{const [k,eid,...r]=id.split("|"),c=r.join("|"),L=lg(k),e=L&&L.ev.find(x=>x.id===eid);if(!e)return;
@@ -1525,8 +1229,8 @@ function togMy(id){const i=MY.findIndex(p=>myKey(p)===id),old=MY.slice();
     const x=picksFor(e,predict(fitOf(L,e),e.h.id,e.a.id,e.o)).find(y=>pkCode(y)===c);if(!x)return;const b=bkOf(e,x);
     MY.push({k,id:eid,c,lb:x.lb,p:x.p,s:x.s||undefined,od:b?b[0]:null,ap:b?b[1]:false,h:e.h.nm,a:e.a.nm,date:e.date,w:null,sc:""});persist()}
   if(!keep("pf_my",MY)){MY=old;return}
-  const on=i<0;document.querySelectorAll("[data-mk]").forEach(b=>{if(b.dataset.mk===id){b.setAttribute("aria-pressed",on);b.textContent=kpT(on)}});
-  drawV();tst(on?"Μπήκε στο Σήμερα → Δικές μου":"Βγήκε από τις Δικές μου")}
+  const on=i<0;document.querySelectorAll("[data-mk]").forEach(b=>{if(b.dataset.mk===id){b.setAttribute("aria-pressed",on)}});
+  tst(on?"Μπήκε στις Δικές μου":"Βγήκε από τις Δικές μου")}
 ["click","keydown"].forEach(t=>document.addEventListener(t,e=>{const b=e.target.closest&&e.target.closest("[data-mk]");if(!b)return;e.stopPropagation();if(t==="click")togMy(b.dataset.mk)},true));
 const STUB={p1:0,px:0,p2:0,gg:0,go:{},c:{over:{}},k:{over:{}}};
 const myEv=p=>{const L=lg(p.k);return L&&L.ev.find(e=>e.id===p.id)};
@@ -1545,17 +1249,17 @@ async function loadMy(force){
   MYL.n=0;renderToday()}
 let myUn=null;
 function drawMy(){
-  if(UI.tdv!=="my")return;settle();
+  if(document.body.dataset.scr!=="my")return;
   const D=MY.filter(p=>p.w!=null),ok=D.filter(p=>p.w).length,A=MY.filter(p=>!p.sc).sort((a,b)=>a.date<b.date?-1:1),Z=MY.filter(p=>p.sc).sort((a,b)=>a.date<b.date?1:-1);
   const row=p=>{const e=myEv(p),lv=e&&e.st==="in",lx=lv&&p.w==null?picksFor(e,STUB).find(y=>pkCode(y)===p.c):null,pw=lx?resOf(e,lx):p.w,st=p.sc?p.sc:lv?`<b class="live">● ${e.h.sc??0}‑${e.a.sc??0} ${esc(e.det||"")}</b>`:e&&e.st==="post"&&!isDone(e)?"Αναβολή":esc(fmtT(p.date));
-    return `<div class="tpi" tabindex="0" role="button" data-e="${esc(p.id)}" data-k="${esc(p.k)}"><span class="tpp">${p.s||pc(p.p)}</span><span><b>${pw==null?"":pw?'<i class="ok">✓</i> ':'<i class="ko">✗</i> '}${esc(p.lb)}</b><small>${flag(ctrOf(p.k)[0])}${esc(fmtD(p.date))} ${st} · ${esc(p.h)} – ${esc(p.a)}${p.sc&&p.w==null?" · χωρίς στοιχεία":""}</small></span><span class="tpo"><span>${p.od?`DK <b>${p.ap?"≈":""}${n2(p.od)}</b>`:"χωρίς DK"}</span><span>δίκαιη <b>${n2(1/p.p)}</b></span></span><button type="button" class="mydel" data-mydel="${esc(myKey(p))}" aria-label="Βγάλε την: ${esc(p.lb)}">×</button></div>`};
+    return pkRow({id:p.id,k:p.k,t:`${esc(fmtD(p.date))} ${lv||!p.sc?st:""}`,w:pw,lb:p.lb,m:e?pkM(e):`${esc(p.h)} – ${esc(p.a)}${p.sc?` <b>${p.sc}</b>`:""}`,od:p.od?`<i class="w0">απόδοση </i>${p.ap?"≈":""}${n2(p.od)}`:"",p:p.s||pc(p.p),b:`<button type="button" class="mydel" data-mydel="${esc(myKey(p))}" aria-label="Βγάλε την: ${esc(p.lb)}">×</button>`})};
   $("tdMy").innerHTML=(myUn?`<div class="msg">Βγήκε: ${esc(myUn.p.lb)}. <button type="button" class="mbtn" data-myun>Αναίρεση</button></div>`:"")+
-    (MYL.n?'<div class="msg">Φέρνω τα αποτελέσματα…</div>':MYL.err?'<div class="msg">⚠ Κάποια αποτελέσματα δεν φορτώθηκαν. Έλεγξε το internet και πάτα «Ανανέωση».</div>':"")+
+    (MYL.n?'<div class="msg">Φέρνω τα αποτελέσματα…</div>':MYL.err?'<div class="msg">⚠ Κάποια αποτελέσματα δεν φορτώθηκαν. Έλεγξε το internet και πάτα ⋯ → Ανανέωση.</div>':"")+
     (MY.length?(D.length?`<div class="myk"><b>${ok} από ${D.length}</b> <span>έπεσαν μέσα (${pc(ok/D.length)}) · το μοντέλο περίμενε ${pc(D.reduce((s,p)=>s+p.p,0)/D.length)}</span></div>`:"")+
-      (A.length?`<div class="tpc"><h3>Περιμένουν (${A.length})</h3><div class="tpl">${A.map(row).join("")}</div></div>`:"")+
-      (Z.length?`<div class="tpc"><h3>Τελείωσαν (${Z.length})</h3><div class="tpl">${Z.map(row).join("")}</div></div>`:"")+
+      (A.length?`<div class="tpc"><h3>Περιμένουν (${A.length})</h3>${PKH()}${A.map(row).join("")}</div>`:"")+
+      (Z.length?`<div class="tpc"><h3>Τελείωσαν (${Z.length})</h3>${PKH()}${Z.map(row).join("")}</div>`:"")+
       '<p class="sub">Πιθανότητα και απόδοση όπως ήταν όταν τις κράτησες. Μένουν μόνο σε αυτή τη συσκευή και σε αυτόν τον browser.</p>'
-    :'<div class="msg">Δεν έχεις κρατήσει καμία ακόμα. Πάτα «Κράτα» δίπλα σε μια επιλογή, πριν ξεκινήσει ο αγώνας. Εδώ θα δεις αν έπεσε μέσα.<br><button type="button" class="mbtn" data-seep>Δες τις επιλογές ›</button></div>')}
+    :'<div class="msg">Δεν έχεις κρατήσει καμία ακόμα. Πάτα το σημάδι δεξιά από μια επιλογή, πριν ξεκινήσει ο αγώνας. Εδώ θα δεις αν έπεσε μέσα.<br><button type="button" class="mbtn" data-seep>Δες τις επιλογές</button></div>')}
 // ---------- favourite teams ----------
 const UEFA=LEAGUES.map(l=>l[0]).filter(k=>k.startsWith("uefa"));
 const isFav=id=>FAV.some(f=>f.id===id);
@@ -1565,8 +1269,8 @@ function togFav(id,k){const i=FAV.findIndex(f=>f.id===id),old=FAV.slice(),L=lg(k
   if(i>=0){nm=FAV[i].nm;FAV.splice(i,1)}else{let t=L&&(L.st.find(x=>x.id===id)||L.ev.flatMap(e=>[e.h,e.a]).find(x=>x.id===id));if(!t){const q=TMS[k]&&TMS[k].a.find(x=>x[0]===id);if(!q)return;t={nm:q[1],logo:q[3]}}nm=t.nm;FAV.push({id,k,nm,logo:t.logo||""});persist()}
   if(!keep("pf_fav",FAV)){FAV=old;return}
   document.querySelectorAll("[data-fav]").forEach(b=>{if(b.dataset.fav===id){b.setAttribute("aria-pressed",i<0);b.innerHTML=fvT(i<0)}});
-  tst(i<0?`${nm}: θα τη βλέπεις πρώτη στο Σήμερα`:`${nm}: βγήκε από τις αγαπημένες`);renderToday();if(i<0)loadFav()}
-$("card").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(b)togFav(b.dataset.fav,b.dataset.fk2)});
+  tst(i<0?`${nm}: μπήκε στις Δικές μου`:`${nm}: βγήκε από τις αγαπημένες`);renderToday();if(i<0)loadFav()}
+CP("click",e=>{const b=e.target.closest("[data-fav]");if(b)togFav(b.dataset.fav,b.dataset.fk2)});
 // its own league and the European cups it plays in
 const favLs=f=>[...new Set([f.k,...LEAGUES.map(l=>l[0]).filter(k=>TMS[k]&&!HID.includes(k)&&TMS[k].a.some(t=>t[0]===f.id))])];
 let favN=0;
@@ -1579,17 +1283,17 @@ function favNext(f){let C=[];favLs(f).forEach(k=>{const L=lg(k);if(L)L.ev.forEac
   const now=Date.now(),td=dayKey(0);C=C.filter(({e})=>e.st==="in"||(isDone(e)?dkOf(e.date)===td:e.st==="pre"&&new Date(e.date).getTime()>now-3*3600e3));
   return C.sort((a,b)=>(b.e.st==="in")-(a.e.st==="in")||(a.e.date<b.e.date?-1:1))[0]}
 function drawFav(){
-  if(!FAV.length){$("tdFav").innerHTML=TD.o===0&&!UI.favh&&!UI.wel?'<div class="fvh"><span>☆ Έχεις αγαπημένη ομάδα; Βάλ\' την να τη βλέπεις εδώ πρώτη.</span><button type="button" class="mbtn" data-fvs>Βρες την</button><button type="button" class="mydel" data-fvx aria-label="Κρύψε το">×</button></div>':"";return}
-  $("tdFav").innerHTML=TD.o===0?`<div class="fav"><h3>★ Οι ομάδες μου</h3>${FAV.map(f=>{const n=favNext(f);
+  if(!FAV.length){$("tdFav").innerHTML=!UI.favh?'<div class="fvh"><span>Έχεις αγαπημένη ομάδα; Βάλ\' την να βλέπεις εδώ τον επόμενο αγώνα της.</span><button type="button" class="mbtn" data-fvs>Βρες την</button><button type="button" class="mydel" data-fvx aria-label="Κρύψε το">×</button></div>':"";return}
+  $("tdFav").innerHTML=`<div class="fav"><h3>Οι ομάδες μου</h3>${FAV.map(f=>{const n=favNext(f);
     if(!n)return `<div class="fvr">${logo(f.logo)}<span><b>${esc(f.nm)}</b><small>${favN?"Φορτώνω…":"Δεν βρήκα επόμενο αγώνα."}</small></span></div>`;
     const {k,e}=n,hm=e.h.id===f.id,m=dayPred(n),sh=isDone(e)||e.st==="in";
-    return `<div class="fvr" tabindex="0" role="button" data-e="${esc(e.id)}" data-k="${k}">${logo(f.logo)}<span><b>${esc(f.nm)}</b><small>${stTx(e)||(dkOf(e.date)===dayKey(0)?"Σήμερα ":esc(fmtD(e.date))+" ")+esc(fmtT(e.date))} · με ${esc(hm?e.a.nm:e.h.nm)} (${hm?"εντός":"εκτός"})</small></span><span class="fvp">${sh?`<b>${e.h.sc??0}‑${e.a.sc??0}</b>`:m?`νίκη <b>${p3([m.p1,m.px,m.p2])[hm?0:2]}</b>`:""}</span></div>`}).join("")}</div>`:""}
+    return `<div class="fvr" tabindex="0" role="button" data-e="${esc(e.id)}" data-k="${k}">${logo(f.logo)}<span><b>${esc(f.nm)}</b><small>${stTx(e)||(dkOf(e.date)===dayKey(0)?"Σήμερα ":esc(fmtD(e.date))+" ")+esc(fmtT(e.date))} · με ${esc(hm?e.a.nm:e.h.nm)} (${hm?"εντός":"εκτός"})</small></span><span class="fvp">${sh?`<b>${e.h.sc??0}‑${e.a.sc??0}</b>`:m?`νίκη <b>${p3([m.p1,m.px,m.p2])[hm?0:2]}</b>`:""}</span></div>`}).join("")}</div>`}
 // ---------- line-ups: asked for only when opened ----------
 const LIN={};
 const linOn=e=>e.st!=="pre"||new Date(e.date).getTime()-Date.now()<2*3600e3;
 async function loadLin(k,e){const b=$("linB");if(!b)return;
   if(!linOn(e)){b.innerHTML='<p class="sub">Βγαίνουν περίπου 1 ώρα πριν τη σέντρα. Άνοιξέ το ξανά τότε.</p>';return}
-  const put=h=>{const x=$("linB");if(x&&$("card").dataset.e===e.id)x.innerHTML=h};
+  const put=h=>{const x=$("linB");if(x&&MCD().dataset.e===e.id)x.innerHTML=h};
   let R=LIN[e.id];
   if(!R){put('<p class="sub">Φορτώνω…</p>');try{R=(await getJ(`${API}/site/v2/sports/soccer/${k}/summary?event=${e.id}`)).rosters||[]}catch(x){put('<p class="sub">⚠ Δεν φορτώθηκαν. Έλεγξε το internet, κλείσε και άνοιξε ξανά.</p>');return}
     if(R.length===2&&R.every(t=>(t.roster||[]).filter(p=>p.starter).length>=11))LIN[e.id]=R}
@@ -1599,7 +1303,7 @@ async function loadLin(k,e){const b=$("linB");if(!b)return;
     const sb=P.filter(p=>!p.starter);return `<div><h4>${esc(nmT)}${t.formation?` · ${esc(t.formation)}`:""}</h4><ol>${S.map(p=>`<li>${nm(p)}</li>`).join("")}</ol>${sb.length?`<p class="sub">Πάγκος: ${sb.map(p=>esc((p.athlete&&p.athlete.displayName)||"")).join(", ")}</p>`:""}</div>`};
   const h=one("home")+one("away");
   put(h?`<div class="lin2">${h}</div><p class="sub">Οι προβλέψεις δεν αλλάζουν με την ενδεκάδα.</p>`:`<p class="sub">${e.st==="pre"?"Δεν βγήκαν ακόμα. Συνήθως βγαίνουν περίπου 1 ώρα πριν τη σέντρα.":"Δεν τις έχει η πηγή για αυτόν τον αγώνα."}</p>`)}
-$("card").addEventListener("toggle",ev=>{if(!ev.target.matches(".lin")||!ev.target.open)return;const k=$("card").dataset.k,L=lg(k),e=L&&L.ev.find(x=>x.id===$("card").dataset.e);if(e)loadLin(k,e)},true);
+CP("toggle",ev=>{if(!ev.target.matches(".lin")||!ev.target.open)return;const C=MCD(),k=C.dataset.k,L=lg(k),e=L&&L.ev.find(x=>x.id===C.dataset.e);if(e)loadLin(k,e)},true);
 // ---------- scores by themselves: once a minute, only while matches are on and the page is visible ----------
 const liveOn=o=>{const n=Date.now();return dayItems(o).some(({e})=>{const t=new Date(e.date).getTime();return e.st==="in"||(e.st==="pre"&&t<=n&&n-t<3*3600e3)})};
 let tkB=false,tkT=0,tkD=dayKey(0);
@@ -1609,12 +1313,12 @@ async function tick(){
   const O=[0,-1].filter(liveOn);if(!O.length)return;
   tkB=true;tkT=Date.now();const sg=()=>JSON.stringify(O.map(o=>dayItems(o).map(({e})=>[e.id,e.st,e.done,e.det,e.h.sc,e.a.sc]))),a=sg();
   try{for(const o of O)await getFeed(o,true);settle();liveCard();
-    const s=document.body.dataset.scr;if(sg()!==a){if(s==="td"||s==="top")drawDay();else if(s==="fx"&&DATA)renderRound()}else if(s==="td")drawUpd()}catch(e){}
+    const s=document.body.dataset.scr;if(sg()!==a){if(s==="td"||s==="top"||s==="my")drawDay();else if(s==="fx"&&DATA)renderRound()}else if(s==="td")drawUpd()}catch(e){}
   tkB=false}
 setInterval(tick,60e3);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-tkT>30e3)tick()});
 
-renderToday();loadDay(0).then(loadFav);go(false);
+renderToday();if(TP.all)renderTop();loadDay(0).then(loadFav);go(false);
 addEventListener("online",()=>{loadDay(TD.o,true);go(false)});
 if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
