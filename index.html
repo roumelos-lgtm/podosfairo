@@ -552,8 +552,9 @@ main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,25
 
 <script>
 {
-const VERSION=30;
+const VERSION=31;
 const NEWS=[
+ [31,"Σωστός αριθμός αγωνιστικής και στα πρωταθλήματα με πολλές αναβολές, όπως η Ισπανία."],
  [30,"Μια αγωνιστική μένει «τρέχουσα» μέχρι να παιχτεί και ο τελευταίος της αγώνας. Πριν, περνούσε στην επόμενη μόλις παιζόταν η μισή."],
  [29,"Πρωταθλήματα: πράσινο μόνο όπου οι προβλέψεις πήγαν καλά, κόκκινο όπου πήγαν άσχημα. Η «Λίστα» χωράει και το 2 στο κινητό. Οι ημερομηνίες της αγωνιστικής δεν κόβονται. Αν γράψεις λάθος απόδοση (π.χ. 185 αντί 1,85), σε ρωτάει."],
  [28,"Τα ποσοστά 1‑Χ‑2 βγάζουν πάντα 100%. Μεγαλύτερο κουμπί «Κράτα». Η αναζήτηση ξέρει και παρατσούκλια: ΠΑΟ, Γαύρος, Μπάρτσα, PSG, Man Utd."],
@@ -808,17 +809,42 @@ function predict(F,h,a,odds){
   out.k=tl(F.k,[2.5,3.5,4.5,5.5,6.5],B.k,o.cal.ca);
   return out;
 }
-// rounds: each match goes to the oldest round that is not full and has neither team yet
-// (so a postponed match played later returns to its own round)
-function makeRounds(ev,per){
-  const R=[];
-  ev.filter(e=>e.done||e.st==="pre"||e.st==="in").forEach(e=>{
-    let r=R.find(r=>r.ph===(e.ph||"")&&(!per||r.length<per)&&!r.ts.has(e.h.id)&&!r.ts.has(e.a.id)&&(per||r===R[R.length-1]));
-    if(!r){r=[];r.ts=new Set();r.ph=e.ph||"";r.no=R.filter(x=>x.ph===r.ph).length+1;r.p1=R.length?R[0].ph:r.ph;R.push(r)}r.push(e);r.ts.add(e.h.id);r.ts.add(e.a.id)});
-  R.forEach(r=>{const d=r.map(e=>new Date(e.date).getTime()).sort((a,b)=>a-b),md=d[Math.floor(d.length/2)];r.core=d.filter(x=>Math.abs(x-md)<5*864e5);r.start=new Date(r.core[0]).toISOString()});
+// rounds. The source gives no matchday number, so it is worked out: as many rounds as a team has matches, every team
+// at most once in each. The date of round i is the middle one of all teams' i-th match, and matches trade places
+// between rounds until each sits as near its date as possible (a postponed one falls into the gap both teams have)
+function makeRounds(ev){
+  const DAY=864e5,P=new Map(),R=[];
+  ev.filter(e=>e.done||e.st==="pre"||e.st==="in").forEach(e=>{const k=e.ph||"";if(!P.has(k))P.set(k,[]);P.get(k).push(e)});
+  P.forEach((L,ph)=>{
+    const T={},M=L.map(e=>({e,t:new Date(e.date).getTime(),h:e.h.id,a:e.a.id}));M.forEach(m=>[m.h,m.a].forEach(x=>(T[x]=T[x]||[]).push(m.t)));
+    const all=Object.values(T),K=Math.max(...all.map(x=>x.length)),mid=[],C=[],rest=[],over=[];
+    for(let i=0;i<K;i++){const d=all.filter(x=>x.length>i).map(x=>x[i]).sort((a,b)=>a-b);mid.push(d[d.length>>1]);C.push(new Map())}
+    const cost=(m,i)=>{const d=Math.abs(m.t-mid[i])/DAY;return Math.min(d,9)+d/50},put=(m,i)=>{C[i].set(m.h,m);C[i].set(m.a,m)},cut=(m,i)=>{C[i].delete(m.h);C[i].delete(m.a)};
+    // matches of rounds i and j tied together through common teams, starting from team x: they can trade rounds as a whole
+    const chain=(x,i,j)=>{const A=new Set(),B=new Set(),q=[x];while(q.length){const y=q.pop();[[i,A],[j,B]].forEach(([c,S])=>{const m=C[c].get(y);if(m&&!S.has(m)){S.add(m);q.push(m.h,m.a)}})}return[A,B]};
+    const swap=([A,B],i,j)=>{A.forEach(m=>cut(m,i));B.forEach(m=>cut(m,j));A.forEach(m=>put(m,j));B.forEach(m=>put(m,i))};
+    const gain=([A,B],i,j)=>{let g=0;A.forEach(m=>{g+=cost(m,j)-cost(m,i)});B.forEach(m=>{g+=cost(m,i)-cost(m,j)});return g};
+    // cheapest way to fit a match in, trading one chain if the two teams have no gap in common
+    const fit=m=>{let B=null;const fr=x=>C.map((c,i)=>i).filter(i=>!C[i].has(x)),F=fr(m.h),G=fr(m.a);
+      F.forEach(i=>G.forEach(j=>{let c=null,g=cost(m,i);if(i!==j){c=chain(m.a,i,j);if([...c[0],...c[1]].some(y=>y.h===m.h||y.a===m.h))return;g+=gain(c,i,j)}if(!B||g<B.g)B={g,c,i,j}}));
+      if(!B)return false;if(B.c)swap(B.c,B.i,B.j);put(m,B.i);return true};
+    // first the matches played on their round's date, then the rest into the gaps
+    M.map(m=>{let b=0;mid.forEach((t,i)=>{if(Math.abs(m.t-t)<Math.abs(m.t-mid[b]))b=i});return[Math.abs(m.t-mid[b]),b,m]}).sort((a,b)=>a[0]-b[0]).forEach(([d,i,m])=>{if(d<4*DAY&&!C[i].has(m.h)&&!C[i].has(m.a))put(m,i);else rest.push(m)});
+    rest.sort((a,b)=>a.t-b.t).forEach(m=>{if(!fit(m))over.push(m)});
+    // no room: shuffle some chains (always the same way) and try again; a round of its own only as a last resort
+    let s=7;const rnd=n=>(s=(s*16807)%2147483647)%n;
+    over.forEach(m=>{let ok=false;for(let n=0;n<400&&!ok;n++){const i=rnd(K),j=rnd(K),x=n%2?m.h:m.a;if(i!==j)swap(chain(x,i,j),i,j);ok=fit(m)}if(!ok){C.push(new Map());mid.push(m.t);put(m,C.length-1)}});
+    for(let n=0,ch=true;ch&&n<8;n++){ch=false;
+      for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){const seen=new Set();
+        [...C[i].keys(),...C[j].keys()].forEach(x=>{if(seen.has(x))return;const c=chain(x,i,j);c.forEach(S=>S.forEach(m=>seen.add(m.h).add(m.a)));if(gain(c,i,j)<-1e-6){swap(c,i,j);ch=true}})}}
+    C.map((c,i)=>[mid[i],[...new Set(c.values())].map(m=>m.e)]).filter(c=>c[1].length).sort((a,b)=>a[0]-b[0]).forEach(([t,r],i)=>{r.sort((a,b)=>a.date<b.date?-1:1);r.ph=ph;r.no=i+1;r.mid=t;R.push(r)})});
+  R.sort((a,b)=>a.mid-b.mid);
+  R.forEach(r=>{r.p1=R[0].ph;const d=r.map(e=>new Date(e.date).getTime()),md=d[d.length>>1];r.core=d.filter(x=>Math.abs(x-md)<5*DAY);r.start=new Date(r.core[0]).toISOString()});
   return R;
 }
-const roundsOf=L=>makeRounds(L.ev,Math.floor(L.st.length/2)||0);
+// kept until a match changes date or state: it is asked for once per match shown
+const RMEM=new WeakMap();
+const roundsOf=L=>{const sig=L.ev.map(e=>e.id+e.date+e.st+(e.done?1:0)).join(),m=RMEM.get(L.ev);if(m&&m.sig===sig)return m.R;const R=makeRounds(L.ev);RMEM.set(L.ev,{sig,R});return R};
 
 // ---------- team stats (goals / cards / corners) ----------
 const cards=s=>s.yc+s.rc;
