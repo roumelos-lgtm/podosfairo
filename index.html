@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Στατιστικά Ποδοσφαίρου</title>
+<meta name="description" content="Πόσο πιθανό είναι να συμβεί κάτι σε έναν αγώνα, με βάση τα στατιστικά της σεζόν. Δωρεάν, χωρίς εγγραφή.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="el_GR">
+<meta property="og:url" content="https://roumelos-lgtm.github.io/podosfairo/">
+<meta property="og:title" content="Στατιστικά Ποδοσφαίρου">
+<meta property="og:description" content="Πόσο πιθανό είναι να συμβεί κάτι σε έναν αγώνα, με βάση τα στατιστικά της σεζόν. Δωρεάν, χωρίς εγγραφή.">
+<meta property="og:image" content="https://roumelos-lgtm.github.io/podosfairo/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ποδόσφαιρο">
@@ -413,7 +423,7 @@ main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,25
 @media(max-width:600px){.two .filt{padding:6px 10px}.two summary{font-size:15px}.two summary span{display:block;font-size:13px;line-height:1.3}.dks{display:block;color:var(--mut);font-size:12px;white-space:nowrap}.scr button{letter-spacing:-.3px;font-size:10.5px;flex:1 1 auto;min-width:0}}
 .bst{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:10px 12px;margin:14px 0 4px}.bst small{display:block;color:var(--mut);font-size:13px}.bst>span>b{font-size:17px}
 .how summary{color:var(--mut);padding:6px 0}.how div{padding:2px 0}.how b{color:var(--ink)}
-.msg [data-near]{margin-top:10px}.nodk{color:var(--mut);font-size:13px}#tpHint{margin:0 0 10px}
+.msg [data-near],.msg [data-seep]{margin-top:10px}.nodk{color:var(--mut);font-size:13px}#tpHint{margin:0 0 10px}
 .kpc{display:grid;justify-items:center;gap:5px;flex:none;min-width:62px}.kpc .tpp{min-width:0}
 .kp{font:600 12px/1 Barlow,system-ui,sans-serif;letter-spacing:0;color:var(--ink);background:none;border:1px solid #55555c;border-radius:99px;padding:6px 9px;cursor:pointer;position:relative;white-space:nowrap}.kp::after{content:"";position:absolute;inset:-9px -4px}.kp[aria-pressed=true],.kp.on{background:var(--pitch);border-color:var(--pitch);color:#fff}.kp:focus-visible,.fvb:focus-visible,.mydel:focus-visible{outline:2px solid var(--acc)}
 #tpTbl .kp{display:block;margin:7px 0 0 auto}.mkt .kp{padding:4px 7px;margin-left:4px}.mkt .kp::after{inset:-7px -3px}
@@ -536,8 +546,9 @@ main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,25
 
 <script>
 {
-const VERSION=26;
+const VERSION=27;
 const NEWS=[
+ [27,"Το «πίσω» του κινητού κλείνει το παράθυρο ή γυρίζει στην προηγούμενη οθόνη, δεν σε βγάζει από την εφαρμογή. Ανοίγει και χωρίς internet, με τα τελευταία στοιχεία που είχες δει. Ο σύνδεσμος που στέλνεις δείχνει εικόνα και περιγραφή. Κουμπί «Δες τις επιλογές» στις «Δικές μου»."],
  [26,"Σε μικρά κινητά τα ονόματα των ομάδων δεν κόβονται. Σε κάθε παράθυρο ο τίτλος και το × μένουν πάνω χωρίς να σκεπάζουν κείμενο. Όταν έχουν ξεκινήσει όλοι οι σημερινοί αγώνες, κουμπί για τις επόμενες επιλογές. Κουμπί «Στείλε την σε φίλο»."],
  [25,"Καλωσόρισμα την πρώτη φορά. Στους αγώνες της ημέρας πρώτα όσοι παίζονται και όσοι έρχονται, οι τελειωμένοι μαζεμένοι στο τέλος με ✓/✗ και εξήγηση για τα χρώματα. Το «Έπεσαν μέσα» ανοίγει τα αποτελέσματα. Στο μενού οι «Επιλογές» λέγονται «Κορυφαίες». Το ☆ μπήκε στην αναζήτηση, που καταλαβαίνει και greeklish."],
  [24,"Όσο παίζονται αγώνες: ομάδα «Παίζουν τώρα» πάνω πάνω στους αγώνες, οι επιλογές μένουν στη λίστα με το ζωντανό σκορ, και η ανοιχτή ανάλυση ανανεώνεται μόνη της. Οι προβλέψεις γράφουν καθαρά ότι έγιναν πριν τον αγώνα. Το ☆ γράφει «Αγαπημένη»."],
@@ -1025,9 +1036,16 @@ $("fxView").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if
 $("fxSort").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;FX.sort=b.dataset.s;fxSave();renderRound()});
 
 // ---------- screens ----------
-function showScr(sc){document.body.dataset.scr=sc;hideTip();document.querySelectorAll("main .sec[data-scr]").forEach(x=>x.classList.toggle("on",x.dataset.scr===sc));
+// each screen, and an open window, is one step of the browser's history, so the phone's "back" stays inside the app
+const SCY={},hs=()=>history.state||{},hSet=(f,x)=>{try{history[f+"State"](x,"")}catch(e){}};
+function showScr(sc,back){const was=document.body.dataset.scr;if(sc!==was){SCY[was]=scrollY;if(!back)hSet(hs().d?"replace":"push",{s:sc})}
+  document.body.dataset.scr=sc;hideTip();document.querySelectorAll("main .sec[data-scr]").forEach(x=>x.classList.toggle("on",x.dataset.scr===sc));
   document.querySelectorAll("#scr button").forEach(b=>b.setAttribute("aria-current",b.dataset.s===sc?"page":"false"));scrollTo(0,0)}
-$("scr").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;const s=b.dataset.s;showScr(s);if(s==="td"){renderToday();renderPast();loadDay(TD.o)}else if(s==="top"){renderTop();if(TP.all&&TP.day!=="all")loadDay(TP.day)}else showTab()});
+$("scr").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;openScr(b.dataset.s)});
+function openScr(s,back){showScr(s,back);if(s==="td"){renderToday();renderPast();loadDay(TD.o)}else if(s==="top"){renderTop();if(TP.all&&TP.day!=="all")loadDay(TP.day)}else showTab();if(back)scrollTo(0,SCY[s]||0)}
+hSet("replace",{s:document.body.dataset.scr});
+new MutationObserver(()=>{const on=$("dlg").classList.contains("on");if(on&&!hs().d)hSet("push",{s:document.body.dataset.scr,d:1});else if(!on&&hs().d)history.back()}).observe($("dlg"),{attributes:true,attributeFilter:["class"]});
+addEventListener("popstate",e=>{const x=e.state||{};if(!x.d&&$("dlg").classList.contains("on"))closeDlg();if(x.s&&x.s!==document.body.dataset.scr)openScr(x.s,true)});
 document.addEventListener("click",e=>{const b=e.target.closest(".ib");if(!b)return;const p=b.closest(".wrap").querySelector(".info");if(!p)return;p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden))});
 
 // ---------- render ----------
@@ -1277,7 +1295,7 @@ async function loadDay(o,force){
   const er=D.err;delete DLD[key];DERR[key]=er;drawDay()}
 const DERR={};
 let dayT=0;function drawDay(){if(dayT)return;dayT=setTimeout(()=>{dayT=0;const s=document.body.dataset.scr;if(s==="td")renderToday();else if(s==="top"&&TP.all)renderTop()},60)}
-const dayLoad=o=>{const D=DLD[dayKey(o)];return D?(D.tot?`Υπολογίζω προβλέψεις: ${D.n} από ${D.tot} πρωταθλήματα…`:"Φορτώνω τους αγώνες…"):DERR[dayKey(o)]?"⚠ Κάποια στοιχεία δεν φορτώθηκαν. Έλεγξε το internet και πάτα «Ανανέωση».":""};
+const dayLoad=o=>{const D=DLD[dayKey(o)];return D?(D.tot?`Υπολογίζω προβλέψεις: ${D.n} από ${D.tot} πρωταθλήματα…`:"Φορτώνω τους αγώνες…"):DERR[dayKey(o)]?navigator.onLine===false?"⚠ Χωρίς internet. Βλέπεις τα τελευταία στοιχεία που είχαν φορτωθεί· τα σκορ μπορεί να έχουν αλλάξει.":"⚠ Κάποια στοιχεία δεν φορτώθηκαν. Έλεγξε το internet και πάτα «Ανανέωση».":""};
 
 const TD={o:0};
 const lgT=k=>{const c=ctrOf(k),l=c[2].find(x=>x[0]===k);return `${flag(c[0])}<b>${esc(c[1])}</b> <span>${esc(l[1])}</span>`};
@@ -1304,7 +1322,7 @@ function renderPast(){
   for(let d=1;d<=PST.n;d++){const a=dayScore(-d,"top"),b=dayScore(-d,"odds");if(!a.n&&!b.n)continue;T.top.n+=a.n;T.top.w+=a.w;T.odds.n+=b.n;T.odds.w+=b.w;R.push([-d,a,b])}
   const sc=r=>r.n?`<b>${r.w}</b>/${r.n}`:"—",tot=r=>r.n?`<b>${r.w} από ${r.n}</b> (${pc(r.w/r.n)})`:"—";
   const ld=PST.ld?`<div class="msg">Φορτώνω τα πρωταθλήματα: ${PST.ld[0]} από ${PST.ld[1]}…</div>`:PST.err?`<div class="msg">⚠ Κάποια πρωταθλήματα δεν φορτώθηκαν. Έλεγξε το internet, κλείσε και άνοιξε ξανά.</div>`:"";
-  $("pstB").innerHTML=ld+(R.length?`<p class="sub">Τελευταίες ${PST.n} ημέρες: ⭐ ${tot(T.top)} · 🎯 ${tot(T.odds)}</p>
+  $("pstB").innerHTML=ld+(R.length?`<p class="sub">${PST.ld?"Μέχρι στιγμής, τελευταίες":"Τελευταίες"} ${PST.n} ημέρες: ⭐ ${tot(T.top)} · 🎯 ${tot(T.odds)}</p>
     ${R.map(([o,a,b])=>`<div class="pd"><button type="button" class="pdb" data-pd="${o}" aria-expanded="${PST.day===o}"><span>${esc(dayName(o))}</span><span class="pds">⭐ ${sc(a)}</span><span class="pds">🎯 ${sc(b)}</span><i>${PST.day===o?"▴":"▾"}</i></button>${PST.day===o?`<div class="pdo">${dayGrp(o,"top",true)}${dayGrp(o,"odds",true)}</div>`:""}</div>`).join("")}`:ld?"":`<p class="sub">Δεν υπάρχουν επιλογές στις τελευταίες ${PST.n} ημέρες.</p>`)
     +`${PST.n<90?`<button type="button" class="mbtn" data-pmore>Πιο παλιές ημέρες</button>`:""}<p class="sub">⭐ = οι πιο πιθανές, 🎯 = απόδοση ${n2(TP.omin)}–${n2(TP.omax)}. Υπολογίζονται ξανά, μόνο με όσα ήταν γνωστά πριν από κάθε αγώνα και συνήθως χωρίς αποδόσεις πρακτορείου. Μπορεί να διαφέρουν λίγο από όσες έδειχνε εκείνη την ημέρα.</p>`}
 async function loadPast(){
@@ -1374,6 +1392,7 @@ const tdOpen=e=>{const wl=e.target.closest("[data-wel]");if(wl){delete UI.wel;ls
   if(e.target.closest("[data-fvs]")){$("srch").click();return true}if(e.target.closest("[data-fvx]")){UI.favh=1;ls.set("pf_ui",UI);drawFav();return true}
   const md=e.target.closest("[data-mydel]");if(md){const i=MY.findIndex(p=>myKey(p)===md.dataset.mydel);if(i>=0){myUn={i,p:MY[i]};MY.splice(i,1);keep("pf_my",MY);renderToday()}return true}
   if(e.target.closest("[data-myun]")){if(myUn){MY.splice(myUn.i,0,myUn.p);myUn=null;keep("pf_my",MY);renderToday()}return true}
+  if(e.target.closest("[data-seep]")){$("tdV").querySelector('[data-v="p"]').click();return true}
   const nb=e.target.closest("[data-near]");if(nb){nearDay(nb);return true}
   const al=e.target.closest("[data-grp]");if(al){TP.all=true;TP.mode=al.dataset.grp;TP.day=+al.dataset.d;showScr("top");renderTop();scrollTo(0,0);if(al.dataset.res&&$("tpRes"))$("tpRes").scrollIntoView();loadDay(TP.day);return true}
   const g=e.target.closest("[data-go]");if(g){showScr("fx");setL(g.dataset.go);return true}
@@ -1461,7 +1480,7 @@ function drawMy(){
       (A.length?`<div class="tpc"><h3>Περιμένουν (${A.length})</h3><div class="tpl">${A.map(row).join("")}</div></div>`:"")+
       (Z.length?`<div class="tpc"><h3>Τελείωσαν (${Z.length})</h3><div class="tpl">${Z.map(row).join("")}</div></div>`:"")+
       '<p class="sub">Πιθανότητα και απόδοση όπως ήταν όταν τις κράτησες. Μένουν μόνο σε αυτή τη συσκευή και σε αυτόν τον browser.</p>'
-    :'<div class="msg">Δεν έχεις κρατήσει καμία ακόμα. Πάτα «Κράτα» δίπλα σε μια επιλογή, πριν ξεκινήσει ο αγώνας. Εδώ θα δεις αν έπεσε μέσα.</div>')}
+    :'<div class="msg">Δεν έχεις κρατήσει καμία ακόμα. Πάτα «Κράτα» δίπλα σε μια επιλογή, πριν ξεκινήσει ο αγώνας. Εδώ θα δεις αν έπεσε μέσα.<br><button type="button" class="mbtn" data-seep>Δες τις επιλογές ›</button></div>')}
 // ---------- favourite teams ----------
 const UEFA=LEAGUES.map(l=>l[0]).filter(k=>k.startsWith("uefa"));
 const isFav=id=>FAV.some(f=>f.id===id);
@@ -1521,6 +1540,8 @@ setInterval(tick,60e3);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-tkT>30e3)tick()});
 
 renderToday();loadDay(0).then(loadFav);go(false);
+addEventListener("online",()=>{loadDay(TD.o,true);go(false)});
+if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script>
 </body>
