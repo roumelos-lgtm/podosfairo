@@ -203,7 +203,6 @@ table.fxl .tm{display:flex;gap:6px;align-items:center}table.fxl .tm img{width:18
  #tpTbl .pbar{display:none}
  .dlg{padding:0;align-items:stretch}
  .card,.card.wide{border-radius:0;max-height:none;height:100%;max-width:none;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
- .close{position:sticky;top:0;z-index:3}
  .card h3{font-size:20px!important}
  .mh{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
  .mh .tn{font-size:16px;overflow-wrap:anywhere}
@@ -421,7 +420,7 @@ main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,25
 .fvb{border:0;background:none;color:var(--acc);font:600 14px/1 Barlow,system-ui,sans-serif;letter-spacing:0;min-height:40px;padding:0 6px;cursor:pointer;vertical-align:middle;white-space:nowrap}.fvb i{font-style:normal;font-size:20px;vertical-align:-2px}
 .fav{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px 4px;margin:0 0 14px}.fav h3{margin:0 0 2px;font-size:18px}
 .fvr{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);min-height:44px}.fav h3+.fvr{border-top:0}.fvr[data-e]{cursor:pointer}.fvr img{width:28px;height:28px;object-fit:contain;flex:none}.fvr b{display:block}.fvr small{color:var(--mut);font-size:14px}.fvr .live{display:inline;color:var(--loss)}.fvp{margin-left:auto;white-space:nowrap;color:var(--mut);font-size:14px;text-align:right}.fvp b{display:inline;color:var(--ink);font-size:16px}
-#s-td:not([data-v=my]) #tdMy,#s-td[data-v=my] :is(#tdDays,#tdFav,#tdMsg,#tdTop,#pst,#tdL,#tdPick){display:none}
+#s-td:not([data-v=my]) #tdMy,#s-td[data-v=my] :is(#tdNx,#tdDays,#tdFav,#tdMsg,#tdTop,#pst,#tdL,#tdPick){display:none}
 .myk{margin:0 0 12px;color:var(--mut)}.myk b{font:800 26px/1 "Barlow Condensed",Barlow,system-ui,sans-serif;color:var(--ink)}
 #tdMy .tpi .live{color:var(--loss);display:inline;font-weight:700}.mydel{flex:none;border:0;background:none;color:var(--mut);font-size:22px;min-width:36px;min-height:44px;margin-right:-8px;cursor:pointer}#tdMy .msg{margin-bottom:12px}#tdMy .tpi{border-bottom:1px solid var(--line)}
 .mid .lv{color:var(--loss)}.lin2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lin2 h4{margin:4px 0 6px;font-size:17px}.lin2 ol{list-style:none;margin:0;padding:0}.lin2 li{padding:3px 0;font-size:15px}.lin2 li i{font-style:normal;color:var(--mut);display:inline-block;min-width:22px}
@@ -439,6 +438,14 @@ main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,25
 .rsh td{font-weight:700;text-align:left!important;background:#222226;padding:10px 12px!important;white-space:normal!important}.rsh{scroll-margin-top:64px}
 .tph{margin-left:0!important}
 .frw{display:flex;align-items:center;border-bottom:1px solid var(--line)}.frw .fr{border-bottom:0;flex:1;min-width:0;width:auto}.fvs{font-size:0;min-width:48px;min-height:48px;flex:none}.fvs i{font-size:26px}.fnh{margin:8px 2px 4px;font-size:14px}
+.cbar{position:sticky;top:-22px;z-index:4;display:flex;align-items:center;gap:10px;margin:-22px -22px 8px;padding:12px 22px 10px;background:var(--card);border-bottom:1px solid var(--line)}.cbar h3{flex:1;min-width:0;margin:0;flex-wrap:wrap}.cbar .close{float:none;flex:none}
+.cbar .mtt{font-size:20px}.cbar .mtt span{min-width:0;overflow-wrap:break-word}.cbar .mtt small{display:block;font:500 13px/1.3 Barlow,system-ui,sans-serif;color:var(--mut);letter-spacing:0;margin-top:3px}
+@media(max-width:600px){.cbar{margin:-14px -14px 8px;padding:max(8px,env(safe-area-inset-top)) 14px 8px;top:-14px}.cbar .mtt{font-size:18px!important}}
+.nxt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px}.nxt span{flex:1;min-width:150px}.nxt .mbtn{margin:0;flex:none;background:var(--pitch);border-color:var(--pitch);color:#fff}
+.ft{padding:18px max(5vw,16px) 28px;text-align:center;color:var(--mut);font-size:14px}.ft p{margin:10px auto 0;max-width:560px;line-height:1.4}.ft .mbtn{margin:0}
+.tdn b{flex:none}
+@media(max-width:380px){.tdr{grid-template-columns:40px minmax(0,1fr) auto;gap:5px;padding:9px 8px}.tdw{font-size:12px}.tdp{gap:3px}.tdp i{min-width:31px;font-size:12px}.tdp i small{font-size:10px}.tdn em{font-size:14px}.tdn>span{gap:4px}.tdn img{width:16px;height:16px}.tdn b{font-size:16px}.tdlv h3 span{font-size:12px}}
+@media(max-width:345px){.tdn em{font-size:13px;letter-spacing:-.1px}.tdn>span{gap:3px}.tdr{gap:4px}.tdr{grid-template-columns:38px minmax(0,1fr) auto}}
 </style>
 </head>
 <body data-scr="td">
@@ -459,6 +466,7 @@ main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,25
   <div id="tdFav"></div>
   <div id="tdMy"></div>
   <div id="tdMsg" role="status"></div>
+  <div id="tdNx"></div>
   <div id="tdTop"></div>
   <details class="pst" id="pst"><summary>🗂 Προηγούμενες ημέρες <span>πόσες έπεσαν μέσα</span></summary><div id="pstB"></div></details>
   <div class="tdl" id="tdL"></div>
@@ -520,6 +528,7 @@ main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,25
   </div>
 </div></section>
 </main>
+<footer class="ft"><button type="button" class="mbtn" id="shr">📤 Στείλε την σε φίλο</button><p>Μόνο για ενημέρωση, 21+. Οι προβλέψεις είναι εκτιμήσεις και χάνουν συχνά. Παίξε υπεύθυνα.</p></footer>
 <div id="tst" role="status" aria-live="polite"></div>
 
 <div class="tip" id="tip" role="status" hidden></div>
@@ -527,8 +536,9 @@ main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,25
 
 <script>
 {
-const VERSION=25;
+const VERSION=26;
 const NEWS=[
+ [26,"Σε μικρά κινητά τα ονόματα των ομάδων δεν κόβονται. Σε κάθε παράθυρο ο τίτλος και το × μένουν πάνω χωρίς να σκεπάζουν κείμενο. Όταν έχουν ξεκινήσει όλοι οι σημερινοί αγώνες, κουμπί για τις επόμενες επιλογές. Κουμπί «Στείλε την σε φίλο»."],
  [25,"Καλωσόρισμα την πρώτη φορά. Στους αγώνες της ημέρας πρώτα όσοι παίζονται και όσοι έρχονται, οι τελειωμένοι μαζεμένοι στο τέλος με ✓/✗ και εξήγηση για τα χρώματα. Το «Έπεσαν μέσα» ανοίγει τα αποτελέσματα. Στο μενού οι «Επιλογές» λέγονται «Κορυφαίες». Το ☆ μπήκε στην αναζήτηση, που καταλαβαίνει και greeklish."],
  [24,"Όσο παίζονται αγώνες: ομάδα «Παίζουν τώρα» πάνω πάνω στους αγώνες, οι επιλογές μένουν στη λίστα με το ζωντανό σκορ, και η ανοιχτή ανάλυση ανανεώνεται μόνη της. Οι προβλέψεις γράφουν καθαρά ότι έγιναν πριν τον αγώνα. Το ☆ γράφει «Αγαπημένη»."],
  [23,"Πάτα «Κράτα» σε μια επιλογή και θα τη βρεις στο Σήμερα → Δικές μου, με ✓ ή ✗ μετά τον αγώνα. Με το ☆ δίπλα σε μια ομάδα τη βλέπεις πρώτη στο «Σήμερα». Τα σκορ ανανεώνονται μόνα τους κάθε λεπτό όσο παίζονται αγώνες. Η ανάλυση αγώνα έχει και τις ενδεκάδες, περίπου 1 ώρα πριν τη σέντρα."],
@@ -595,7 +605,7 @@ function setL(k){cur=k;ls.set("pf_league",cur);drawTabs();go(false)}
 function setC(id){const L=CTR.find(c=>c[0]===id)[2].map(l=>l[0]).filter(k=>!HID.includes(k));setL(L.includes(LASTL[id])?LASTL[id]:L[0])}
 function openCountries(){const c=ctrOf(cur);
   $("card").className="card";
-  $("card").innerHTML=`<button class="close" id="cls" aria-label="Κλείσιμο">×</button><h3 id="dlgT">Διάλεξε χώρα</h3>
+  $("card").innerHTML=`<div class="cbar"><h3 id="dlgT">Διάλεξε χώρα</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div>
   <div class="cgrid">${visC().map(x=>{const n=x[2].filter(l=>!HID.includes(l[0]));return `<button data-c="${x[0]}" aria-pressed="${x===c}">${flag(x[0])}<b>${esc(x[1])}</b><small>${n.length>1?n.length+(x[0]==="uefa"?" διοργανώσεις":" κατηγορίες"):esc(n[0][1])}</small></button>`}).join("")}</div>
   <button class="mbtn" id="ctEdit">Ποια θέλω να βλέπω</button>`;
   $("dlg").classList.add("on");$("cls").focus()}
@@ -605,7 +615,7 @@ $("card").addEventListener("click",e=>{if(e.target.closest("#ctEdit"))return ope
 function showTab(){const t=$("tabs"),b=t.querySelector('[aria-selected="true"]');if(b&&t.scrollWidth>t.clientWidth)t.scrollLeft=b.offsetLeft-(t.clientWidth-b.offsetWidth)/2}
 function openLeagues(){
   $("card").className="card";
-  $("card").innerHTML=`<button class="close" id="cls" aria-label="Κλείσιμο">×</button><h3 id="dlgT">Ποια πρωταθλήματα θέλεις;</h3><p class="sub">Τσέκαρε όσα θέλεις να βλέπεις πάνω και στις «Κορυφαίες». Το θυμάται σε αυτή τη συσκευή.</p>
+  $("card").innerHTML=`<div class="cbar"><h3 id="dlgT">Ποια πρωταθλήματα θέλεις;</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div><p class="sub">Τσέκαρε όσα θέλεις να βλέπεις πάνω και στις «Κορυφαίες». Το θυμάται σε αυτή τη συσκευή.</p>
   <div class="lgq"><button class="mbtn" data-lgq="all">Όλα</button><button class="mbtn" data-lgq="main">Μόνο τα βασικά</button></div>
   <div class="cl">${CTR.map(([c,n,L])=>{const box=([k,t],h)=>`<label><input type="checkbox" data-lg="${k}" ${HID.includes(k)?"":"checked"}><span>${h||esc(t)}</span></label>`;
     return L.length>1?`<fieldset><legend>${flag(c)}<b>${esc(n)}</b></legend>${L.map(l=>box(l)).join("")}</fieldset>`:`<fieldset class="one">${box(L[0],`${flag(c)}<b>${esc(n)}</b><small>${esc(L[0][1])}</small>`)}</fieldset>`}).join("")}</div><p class="sub" id="lgMsg" role="status"></p>`;
@@ -1080,7 +1090,7 @@ function openTeam(id){
   const form=(last&&(last.h.id===id?last.h.form:last.a.form))||(nx&&(nx.h.id===id?nx.h.form:nx.a.form))||"";
   const p=t.p||1;
   $("card").className="card";
-  $("card").innerHTML=`<button class="close" id="cls" aria-label="Κλείσιμο">×</button><h3 id="dlgT">${logo(t.logo)}${esc(t.nm)} ${favB(t.id,L.k,t.nm)}</h3><p class="sub">${t.pos||i+1}η θέση${t.g?` (${esc(t.g)})`:""} · ${esc(LEAGUES.find(l=>l[0]===L.k)[1])}${t.note?" · "+esc(zn(t.note.t,L.k)):""}</p>
+  $("card").innerHTML=`<div class="cbar"><h3 id="dlgT">${logo(t.logo)}${esc(t.nm)} ${favB(t.id,L.k,t.nm)}</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div><p class="sub">${t.pos||i+1}η θέση${t.g?` (${esc(t.g)})`:""} · ${esc(LEAGUES.find(l=>l[0]===L.k)[1])}${t.note?" · "+esc(zn(t.note.t,L.k)):""}</p>
   <div class="grid3"><div><b>${t.pts}</b><span>βαθμοί</span></div><div><b>${n2(t.pts/p)}</b><span>β. ανά αγώνα</span></div><div><b>${n1(t.gf/p)}–${n1(t.ga/p)}</b><span>γκολ υπέρ–κατά /αγ.</span></div></div>
   <p><strong>Ρεκόρ:</strong> ${t.w} ${t.w===1?"νίκη":"νίκες"}, ${t.d} ${t.d===1?"ισοπαλία":"ισοπαλίες"}, ${t.l} ${t.l===1?"ήττα":"ήττες"} σε ${t.p} ${t.p===1?"αγώνα":"αγώνες"}</p>
   ${form?`<p><strong>${gl("form","Φόρμα")}:</strong> ${formHtml(form)}</p>`:""}
@@ -1144,7 +1154,7 @@ function openMatch(eid,k){
   const l3=q=>`1 <b>${pc(q[0])}</b> · Χ <b>${pc(q[1])}</b> · 2 <b>${pc(q[2])}</b>`;
   const mk=m.mk?`<details class="cap how"><summary>Μέσος όρος του μοντέλου και του πρακτορείου</summary><div>Το μοντέλο: ${l3([m.m.p1,m.m.px,m.m.p2])}</div><div>Το πρακτορείο: ${l3([m.mk.p1,m.mk.px,m.mk.p2])}</div><div>Αποδόσεις ${gl("dk",esc(e.o.by||"DK"))}: ${[e.o.h,e.o.d,e.o.a].map(n2).join(" · ")}</div></details>`:`<div class="cap">Μόνο από το μοντέλο: δεν υπάρχουν αποδόσεις πρακτορείου.</div>`;
   $("card").className="card wide";
-  $("card").innerHTML=`<button class="close" id="cls" aria-label="Κλείσιμο">×</button><h3 id="dlgT" style="font-size:22px">Ανάλυση αγώνα · ${esc(LEAGUES.find(l=>l[0]===L.k)[1])}</h3>
+  $("card").innerHTML=`<div class="cbar"><h3 id="dlgT" class="mtt"><span>${esc(e.h.nm)} – ${esc(e.a.nm)}<small>Ανάλυση αγώνα · ${esc(LEAGUES.find(l=>l[0]===L.k)[1])}</small></span></h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div>
   <div class="mh">${tn(e.h,th)}<div class="mid">${mid}</div>${tn(e.a,ta)}</div>
   ${actual}
   ${best}
@@ -1219,7 +1229,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape"&&e.target.closest&&e
 document.addEventListener("scroll",hideTip,true);
 $("help").addEventListener("click",()=>{
   $("card").className="card";
-  $("card").innerHTML=`<button class="close" id="cls" aria-label="Κλείσιμο">×</button><h3 id="dlgT">Τι σημαίνουν</h3>
+  $("card").innerHTML=`<div class="cbar"><h3 id="dlgT">Τι σημαίνουν</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div>
   <p class="sub">Όπου βλέπεις διακεκομμένη γραμμή κάτω από μια λέξη, πάτα τη για την εξήγηση.</p>
   <dl class="gls">${Object.values(TERM).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
   <p class="sub">Όλα είναι εκτιμήσεις από στατιστικά, όχι εγγύηση. Ακόμα και το 90% χάνει μία στις δέκα.</p>`;
@@ -1326,6 +1336,7 @@ function renderToday(){
   $("tdTop").innerHTML=tp&&tp+`<p class="sub tpx">Αποδόσεις: ${gl("dk","DK")} = πρακτορείο, ≈ υπολογισμένη από το 1‑Χ‑2, «χωρίς DK» = δεν τη βρίσκουμε, δες το δικό σου πρακτορείο. ${gl("fair","Δίκαιη")} = όσο αξίζει κατά το μοντέλο. «Πληρώνει λίγο» = κάτω από τη δίκαιη: βγαίνει συχνά, αλλά δεν συμφέρει.</p>`;
   TD.n=it.length;drawWel();drawV();drawFav();drawMy();
   if(!tp&&!msg)$("tdTop").innerHTML=it.length?'<div class="msg">Δεν υπάρχουν επιλογές για αυτή τη μέρα.</div>':noDay(o);
+  $("tdNx").innerHTML=o===0&&it.length&&!msg&&!it.some(x=>x.e.st==="pre")?`<div class="nxt"><span>Οι σημερινοί αγώνες έχουν ξεκινήσει.</span><button type="button" class="mbtn" data-near="1">Δες τις ${dayItems(1).length?"αυριανές":"επόμενες"} ›</button></div>`:"";
   const G={};it.forEach(x=>(G[x.k]=G[x.k]||[]).push(x));
   $("tdMsg").innerHTML=msg?`<div class="msg">${msg}</div>`:"";
   $("tdN").textContent=UI.tdv!=="my"&&it.length?`${it.length===1?"1 αγώνας":it.length+" αγώνες"} σε ${Object.keys(G).length===1?"1 πρωτάθλημα":Object.keys(G).length+" πρωταθλήματα"} · ώρες Ελλάδας`:"";
@@ -1352,6 +1363,11 @@ async function nearDay(b){
   document.querySelectorAll("#s-td [data-near]").forEach(x=>x.outerHTML=er?"Δεν μπόρεσα να ψάξω. Έλεγξε το internet και πάτα ξανά τη μέρα.":"Δεν βρήκα αγώνες στις 3 κοντινές εβδομάδες.")}
 $("tdDays").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b)setDay(+b.dataset.o)});
 $("tdPick").addEventListener("click",openLeagues);
+$("shr").addEventListener("click",async()=>{
+  // the copy on the Mac sends the public address, not the file
+  const url=location.protocol==="https:"?location.origin+location.pathname:"https://roumelos-lgtm.github.io/podosfairo/";
+  if(navigator.share){try{await navigator.share({title:"Στατιστικά Ποδοσφαίρου",url});return}catch(e){if(e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(url);tst("Ο σύνδεσμος αντιγράφηκε. Κάνε επικόλληση όπου θέλεις.")}catch(e){tst(url)}});
 // stays open while the scores refresh
 $("tdL").addEventListener("toggle",e=>{if(e.target.matches("details.tdfin"))UI.fin=e.target.open?1:0},true);
 const tdOpen=e=>{const wl=e.target.closest("[data-wel]");if(wl){delete UI.wel;ls.set("pf_ui",UI);drawWel();drawFav();if(wl.dataset.wel==="2")$("help").click();else $("tdV").querySelector("button").focus({preventScroll:true});return true}
@@ -1382,7 +1398,7 @@ function drawFind(){const q=nrm($("fnd").value.trim()),out=$("fndR");if(q.length
   out.innerHTML=R.slice(0,30).map(({k,t,c,n})=>`<div class="frw"><button class="fr" data-ft="${esc(t[0])}" data-fk="${k}">${logo(t[3])}<span><b>${esc(t[1])}</b><small>${flag(c[0])}${esc(c[1])} · ${esc(n)}</small></span></button>${favB(t[0],k,t[1],true)}</div>`).join("")||`<p class="sub">Δεν βρέθηκε ομάδα. ${HID.length?"Ψάχνει μόνο στα πρωταθλήματα που έχεις επιλέξει.":"Δοκίμασε λιγότερα γράμματα."}</p>`}
 $("srch").addEventListener("click",()=>{
   $("card").className="card";
-  $("card").innerHTML=`<button class="close" id="cls" aria-label="Κλείσιμο">×</button><h3 id="dlgT">Βρες ομάδα</h3><input id="fnd" type="search" placeholder="π.χ. Άρσεναλ" autocomplete="off" autocorrect="off" aria-label="Όνομα ομάδας"><p class="sub fnh">Πάτα το ☆ για να βλέπεις την ομάδα πρώτη στο «Σήμερα».</p><div id="fndR"></div>`;
+  $("card").innerHTML=`<div class="cbar"><h3 id="dlgT">Βρες ομάδα</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div><input id="fnd" type="search" placeholder="π.χ. Άρσεναλ" autocomplete="off" autocorrect="off" aria-label="Όνομα ομάδας"><p class="sub fnh">Πάτα το ☆ για να βλέπεις την ομάδα πρώτη στο «Σήμερα».</p><div id="fndR"></div>`;
   $("dlg").classList.add("on");$("fnd").focus();$("fnd").addEventListener("input",drawFind);drawFind();
   loadTeams().then(bad=>{if(!$("fnd"))return;drawFind();if(bad)$("fndR").insertAdjacentHTML("beforeend",`<p class="sub">⚠ Κάποια πρωταθλήματα δεν φορτώθηκαν (internet;).</p>`)})});
 $("card").addEventListener("click",async e=>{
