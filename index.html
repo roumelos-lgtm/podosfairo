@@ -415,6 +415,19 @@ main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,25
 .bst{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:10px 12px;margin:14px 0 4px}.bst small{display:block;color:var(--mut);font-size:13px}.bst>span>b{font-size:17px}
 .how summary{color:var(--mut);padding:6px 0}.how div{padding:2px 0}.how b{color:var(--ink)}
 .msg [data-near]{margin-top:10px}.nodk{color:var(--mut);font-size:13px}#tpHint{margin:0 0 10px}
+.kpc{display:grid;justify-items:center;gap:5px;flex:none;min-width:62px}.kpc .tpp{min-width:0}
+.kp{font:600 12px/1 Barlow,system-ui,sans-serif;letter-spacing:0;color:var(--ink);background:none;border:1px solid #55555c;border-radius:99px;padding:6px 9px;cursor:pointer;position:relative;white-space:nowrap}.kp::after{content:"";position:absolute;inset:-9px -4px}.kp[aria-pressed=true],.kp.on{background:var(--pitch);border-color:var(--pitch);color:#fff}.kp:focus-visible,.fvb:focus-visible,.mydel:focus-visible{outline:2px solid var(--acc)}
+#tpTbl .kp{display:block;margin:7px 0 0 auto}.mkt .kp{padding:4px 7px;margin-left:4px}.mkt .kp::after{inset:-7px -3px}
+.fvb{border:0;background:none;color:var(--acc);font-size:24px;line-height:1;min-width:44px;min-height:40px;cursor:pointer;vertical-align:middle}
+.fav{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px 4px;margin:0 0 14px}.fav h3{margin:0 0 2px;font-size:18px}
+.fvr{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);min-height:44px}.fav h3+.fvr{border-top:0}.fvr[data-e]{cursor:pointer}.fvr img{width:28px;height:28px;object-fit:contain;flex:none}.fvr b{display:block}.fvr small{color:var(--mut);font-size:14px}.fvr .live{display:inline;color:var(--loss)}.fvp{margin-left:auto;white-space:nowrap;color:var(--mut);font-size:14px;text-align:right}.fvp b{display:inline;color:var(--ink);font-size:16px}
+#s-td:not([data-v=my]) #tdMy,#s-td[data-v=my] :is(#tdDays,#tdFav,#tdMsg,#tdTop,#pst,#tdL,#tdPick){display:none}
+.myk{margin:0 0 12px;color:var(--mut)}.myk b{font:800 26px/1 "Barlow Condensed",Barlow,system-ui,sans-serif;color:var(--ink)}
+#tdMy .tpi .live{color:var(--loss);display:inline;font-weight:700}.mydel{flex:none;border:0;background:none;color:var(--mut);font-size:22px;min-width:36px;min-height:44px;margin-right:-8px;cursor:pointer}#tdMy .msg{margin-bottom:12px}#tdMy .tpi{border-bottom:1px solid var(--line)}
+.mid .lv{color:var(--loss)}.lin2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lin2 h4{margin:4px 0 6px;font-size:17px}.lin2 ol{list-style:none;margin:0;padding:0}.lin2 li{padding:3px 0;font-size:15px}.lin2 li i{font-style:normal;color:var(--mut);display:inline-block;min-width:22px}
+#tst{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#f4f4f5;color:#111;font-weight:600;border-radius:99px;padding:10px 18px;z-index:200;opacity:0;visibility:hidden;transition:opacity .2s;max-width:92vw;text-align:center;pointer-events:none}#tst.on{opacity:1;visibility:visible}
+@media(max-width:600px){.tdv button{font-size:14px;padding:0 4px;white-space:nowrap}.tdv button i{display:none}.tpi{gap:9px}}
+.tdv button i{font-style:normal}.tdv{max-width:560px;margin-top:8px}
 </style>
 </head>
 <body data-scr="td">
@@ -429,8 +442,10 @@ main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,25
 <main>
 <section class="band sec on" id="s-td" data-scr="td"><div class="wrap">
   <div class="tdh"><h2 id="tdT">Σήμερα</h2><span class="sub" id="tdN" style="margin:0"></span></div>
-  <div class="days" id="tdDays" role="group" aria-label="Ημέρα"></div>
   <div class="tdv" id="tdV" role="group" aria-label="Τι να δείχνει"></div>
+  <div class="days" id="tdDays" role="group" aria-label="Ημέρα"></div>
+  <div id="tdFav"></div>
+  <div id="tdMy"></div>
   <div id="tdMsg" role="status"></div>
   <div id="tdTop"></div>
   <details class="pst" id="pst"><summary>🗂 Προηγούμενες ημέρες <span>πόσες έπεσαν μέσα</span></summary><div id="pstB"></div></details>
@@ -493,14 +508,16 @@ main img:not(.fl),#card img:not(.fl){filter:drop-shadow(0 0 .7px rgba(255,255,25
   </div>
 </div></section>
 </main>
+<div id="tst" role="status" aria-live="polite"></div>
 
 <div class="tip" id="tip" role="status" hidden></div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="card" id="card"></div></div>
 
 <script>
 {
-const VERSION=22;
+const VERSION=23;
 const NEWS=[
+ [23,"Πάτα «Κράτα» σε μια επιλογή και θα τη βρεις στο Σήμερα → Δικές μου, με ✓ ή ✗ μετά τον αγώνα. Με το ☆ δίπλα σε μια ομάδα τη βλέπεις πρώτη στο «Σήμερα». Τα σκορ ανανεώνονται μόνα τους κάθε λεπτό όσο παίζονται αγώνες. Η ανάλυση αγώνα έχει και τις ενδεκάδες, περίπου 1 ώρα πριν τη σέντρα."],
  [22,"Κάθε επιλογή γράφει καθαρά αν η απόδοση είναι του πρακτορείου (DK) ή μόνο υπολογισμένη. Η ανάλυση αγώνα έχει πάνω πάνω την πιο πιθανή επιλογή, και οι συγκρίσεις ανοίγουν με πάτημα. Αν μια μέρα δεν έχει αγώνες, ένα κουμπί σε πάει στην πιο κοντινή που έχει."],
  [21,"Στο «Σήμερα» δύο κουμπιά, «Επιλογές» και «Αγώνες», για να μην κατεβαίνεις χαμηλά. Κάθε απόδοση γράφει αν πληρώνει λίγο ή καλά. Το «Αγώνες» στο μενού έγινε «Πρωταθλήματα». Στις «Επιλογές» η λίστα ξεκινά πιο ψηλά και δείχνει την απόδοση DK και στο κινητό. Ολόκληρα ονόματα ομάδων."],
  [20,"Στο «Σήμερα» μπήκαν οι «Προηγούμενες ημέρες», μαζεμένες σε μία γραμμή. Πάτα τη για να δεις ανά ημέρα πόσες επιλογές έπεσαν μέσα, και πάτα μια ημέρα για να δεις ποιες ήταν."],
@@ -589,7 +606,7 @@ function hidDone(){ls.set("pf_hid",HID);
   if(HID.includes(cur)){cur=visL()[0][0];ls.set("pf_league",cur);drawTabs();go(false)}else{drawTabs();renderTop()}if(document.body.dataset.scr==="td"){renderToday();loadDay(TD.o);if($("pst").open)loadPast()}}
 drawTabs();
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)setL(b.dataset.k)});
-$("refresh").addEventListener("click",()=>{const s=document.body.dataset.scr;if(s==="td")loadDay(TD.o,true);else if(s==="top"&&TP.all&&TP.day!=="all")loadDay(TP.day,true);else go(true)});
+$("refresh").addEventListener("click",()=>{const s=document.body.dataset.scr;if(s==="td"){loadDay(TD.o,true);if(UI.tdv==="my")loadMy(true)}else if(s==="top"&&TP.all&&TP.day!=="all")loadDay(TP.day,true);else go(true)});
 
 // ---------- data ----------
 async function getJ(u){const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
@@ -895,7 +912,7 @@ function renderTop(){
   const LL={};
   $("tpTbl").innerHTML=shown.length?`<thead><tr><th>${gl("p","Πιθ.")}</th><th class="t">Επιλογή</th><th class="t hide-s">Αγώνας</th><th class="hide-s">Ημέρα</th><th>${gl("fair","Δίκαιη")}</th><th class="hide-s">${gl("dk","DK")}</th>${past?"<th>Έβγε;</th>":""}</tr></thead><tbody>`+
     shown.map(({k,e,x})=>{const w=isDone(e)?x.win(e):null;const bk=bkOf(e,x),val=bk?x.p*bk[0]-1:null,wy=whyTxt(LL[k]=LL[k]||lg(k),e,x);
-      return `<tr class="row" tabindex="0" data-e="${esc(e.id)}" data-k="${esc(k)}"><td><span class="pbar"><i style="width:${x.p*100}%"></i></span><b>${pc(x.p)}</b></td><td class="t"><b class="pl">${esc(x.lb)}</b><span class="pm">${TP.all?`${flag(ctrOf(k)[0])}${esc(lgN(k))} · `:""}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` ${e.h.sc}‑${e.a.sc}`:""}<br>${esc(fmtD(e.date))} ${esc(fmtT(e.date))}</span>${wy?`<small class="why"><span class="wt">Γιατί</span>${wy}</small>`:""}</td><td class="t hide-s">${TP.all?`<small class="lg">${flag(ctrOf(k)[0])}${esc(lgN(k))}</small> `:""}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` <b>${e.h.sc}‑${e.a.sc}</b>`:""}</td><td class="hide-s">${esc(fmtD(e.date))} ${esc(fmtT(e.date))}</td><td>${OM?`<b>${n2(1/x.p)}</b>`:n2(1/x.p)}<small class="dks">${bk?`DK ${bk[1]?"≈":""}${n2(bk[0])}`:isDone(e)?"":"χωρίς DK"}</small></td><td class="hide-s">${bk?`${bk[1]?"≈":""}${n2(bk[0])} <span class="val ${val>0?"pos":"neg"}">${val>0?"+":""}${n1(val*100)}%</span>`:isDone(e)?"—":'<span class="nodk">χωρίς DK</span>'}</td>${past?`<td>${w==null?"—":w?'<span class="ok">✓</span>':'<span class="ko">✗</span>'}</td>`:""}</tr>`}).join("")+"</tbody>"
+      return `<tr class="row" tabindex="0" data-e="${esc(e.id)}" data-k="${esc(k)}"><td><span class="pbar"><i style="width:${x.p*100}%"></i></span><b>${pc(x.p)}</b>${kpB(k,e,x)}</td><td class="t"><b class="pl">${esc(x.lb)}</b><span class="pm">${TP.all?`${flag(ctrOf(k)[0])}${esc(lgN(k))} · `:""}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` ${e.h.sc}‑${e.a.sc}`:""}<br>${esc(fmtD(e.date))} ${esc(fmtT(e.date))}</span>${wy?`<small class="why"><span class="wt">Γιατί</span>${wy}</small>`:""}</td><td class="t hide-s">${TP.all?`<small class="lg">${flag(ctrOf(k)[0])}${esc(lgN(k))}</small> `:""}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` <b>${e.h.sc}‑${e.a.sc}</b>`:""}</td><td class="hide-s">${esc(fmtD(e.date))} ${esc(fmtT(e.date))}</td><td>${OM?`<b>${n2(1/x.p)}</b>`:n2(1/x.p)}<small class="dks">${bk?`DK ${bk[1]?"≈":""}${n2(bk[0])}`:isDone(e)?"":"χωρίς DK"}</small></td><td class="hide-s">${bk?`${bk[1]?"≈":""}${n2(bk[0])} <span class="val ${val>0?"pos":"neg"}">${val>0?"+":""}${n1(val*100)}%</span>`:isDone(e)?"—":'<span class="nodk">χωρίς DK</span>'}</td>${past?`<td>${w==null?"—":w?'<span class="ok">✓</span>':'<span class="ko">✗</span>'}</td>`:""}</tr>`}).join("")+"</tbody>"
     :`<tbody><tr><td class="t">${!TP.all&&DATA&&(r=>r&&fewData(DATA,r))(roundsOf(DATA)[TP.round])?"Αρχή της σεζόν: θα βγάλει επιλογές όταν κάθε ομάδα έχει περίπου 3 αγώνες.</td></tr><tr hidden><td>":""}${TP.all&&TP.day!=="all"?(dayLoad(TP.day)?"Περίμενε λίγο…":"Καμία επιλογή για αυτή τη μέρα. Δες άλλη μέρα από πάνω ή κατέβασε"):"Καμία επιλογή με αυτά τα φίλτρα. Κατέβασε"}${TP.all&&TP.day!=="all"&&dayLoad(TP.day)?"</td></tr><tr hidden><td>":""} την ελάχιστη πιθανότητα ή άνοιξε κι άλλες κατηγορίες.</td></tr></tbody>`;
   $("tpHint").innerHTML=OM?"Η <b>δίκαιη</b> είναι υπολογισμένη, δεν είναι του πρακτορείου. Όπου γράφει «χωρίς DK», δες τι δίνει το δικό σου.":"Βγαίνουν πιο συχνά, αλλά με μικρή απόδοση.";
   $("tpSub").textContent=(OM?`Επιλογές με δίκαιη απόδοση ${on2(TP.omin)}–${on2(TP.omax)} (πιθανότητα ${pc(1/TP.omax)}–${pc(1/TP.omin)}). Όσες πληρώνουν εκτός ορίων στο πρακτορείο (DK) βγαίνουν. `:"")+(TP.all?(TP.day==="all"?"Επόμενη αγωνιστική κάθε πρωταθλήματος.":""):past?"Παιγμένη αγωνιστική: δες τι προέβλεπε το μοντέλο και τι βγήκε.":"");
@@ -1046,7 +1063,7 @@ function openTeam(id){
   const form=(last&&(last.h.id===id?last.h.form:last.a.form))||(nx&&(nx.h.id===id?nx.h.form:nx.a.form))||"";
   const p=t.p||1;
   $("card").className="card";
-  $("card").innerHTML=`<button class="close" id="cls" aria-label="Κλείσιμο">×</button><h3 id="dlgT">${logo(t.logo)}${esc(t.nm)}</h3><p class="sub">${t.pos||i+1}η θέση${t.g?` (${esc(t.g)})`:""} · ${esc(LEAGUES.find(l=>l[0]===L.k)[1])}${t.note?" · "+esc(zn(t.note.t,L.k)):""}</p>
+  $("card").innerHTML=`<button class="close" id="cls" aria-label="Κλείσιμο">×</button><h3 id="dlgT">${logo(t.logo)}${esc(t.nm)} ${favB(t.id,L.k,t.nm)}</h3><p class="sub">${t.pos||i+1}η θέση${t.g?` (${esc(t.g)})`:""} · ${esc(LEAGUES.find(l=>l[0]===L.k)[1])}${t.note?" · "+esc(zn(t.note.t,L.k)):""}</p>
   <div class="grid3"><div><b>${t.pts}</b><span>βαθμοί</span></div><div><b>${n2(t.pts/p)}</b><span>β. ανά αγώνα</span></div><div><b>${n1(t.gf/p)}–${n1(t.ga/p)}</b><span>γκολ υπέρ–κατά /αγ.</span></div></div>
   <p><strong>Ρεκόρ:</strong> ${t.w} ${t.w===1?"νίκη":"νίκες"}, ${t.d} ${t.d===1?"ισοπαλία":"ισοπαλίες"}, ${t.l} ${t.l===1?"ήττα":"ήττες"} σε ${t.p} ${t.p===1?"αγώνα":"αγώνες"}</p>
   ${form?`<p><strong>${gl("form","Φόρμα")}:</strong> ${formHtml(form)}</p>`:""}
@@ -1083,8 +1100,8 @@ function openMatch(eid,k){
   // the model only sees matches played before this one
   const m=predict(fitOf(L,e),e.h.id,e.a.id,e.o);
   const th=T[e.h.id],ta=T[e.a.id];
-  const tn=(s,t)=>`<div class="tn">${s.logo?`<img src="${esc(s.logo)}" alt="">`:""}${esc(s.nm)}<small>${t?`${t.pos}η · ${t.pts} β.`:""}</small>${formHtml(s.form)}</div>`;
-  const mid=isDone(e)?`${e.h.sc}‑${e.a.sc}<small>Τελικό · ${esc(fmtD(e.date))}</small>`:`${esc(fmtT(e.date))}<small>${esc(fmtD(e.date))}</small>`;
+  const tn=(s,t)=>`<div class="tn">${s.logo?`<img src="${esc(s.logo)}" alt="">`:""}${esc(s.nm)}${favB(s.id,L.k,s.nm)}<small>${t?`${t.pos}η · ${t.pts} β.`:""}</small>${formHtml(s.form)}</div>`;
+  const mid=isDone(e)?`${e.h.sc}‑${e.a.sc}<small>Τελικό · ${esc(fmtD(e.date))}</small>`:e.st==="in"?`${e.h.sc??0}‑${e.a.sc??0}<small><b class="lv">● ${esc(e.det||"LIVE")}</b></small>`:`${esc(fmtT(e.date))}<small>${esc(fmtD(e.date))}</small>`;
   let actual="";
   if(isDone(e)){
     const R=(lb,h,a)=>({lb,h,a,fmt:0});
@@ -1096,11 +1113,11 @@ function openMatch(eid,k){
   const pk=picksFor(e,m);
   const mkTable=MK_G.map(([g,gn])=>{const rows=pk.filter(x=>x.g===g);if(!rows.length)return"";
     return `<tr class="grp"><td class="t" colspan="${isDone(e)?6:5}">${gl(g,gn)}</td></tr>`+rows.map(x=>{const key=`${L.k}|${e.id}|${x.lb}`,u=odds[key]??odds[key.replace(e.h.nm,e.h.en||e.h.nm).replace(e.a.nm,e.a.en||e.a.nm)]??(g==="res"&&odds[`${L.k}|${e.id}`]||[])["1Χ2".indexOf(x.lb[0])]??"",w=isDone(e)?x.win(e):null;
-      return `<tr><td class="t">${esc(x.lb)}</td><td><span class="pbar"><i style="width:${x.p*100}%"></i></span>${pc(x.p)}</td><td>${n2(1/x.p)}</td><td><input class="oin" inputmode="decimal" placeholder="${x.od?esc(n2(x.od)):innerWidth>600?"γράψε":"—"}" data-key="${esc(key)}" data-p="${x.p}" data-b="${x.od||""}" value="${esc(u)}" aria-label="Απόδοση για ${esc(x.lb)}"></td><td class="val" data-v></td>${isDone(e)?`<td>${w==null?"—":w?'<span class="ok">✓</span>':'<span class="ko">✗</span>'}</td>`:""}</tr>`}).join("")}).join("");
+      return `<tr><td class="t">${esc(x.lb)} ${kpB(L.k,e,x)}</td><td><span class="pbar"><i style="width:${x.p*100}%"></i></span>${pc(x.p)}</td><td>${n2(1/x.p)}</td><td><input class="oin" inputmode="decimal" placeholder="${x.od?esc(n2(x.od)):innerWidth>600?"γράψε":"—"}" data-key="${esc(key)}" data-p="${x.p}" data-b="${x.od||""}" value="${esc(u)}" aria-label="Απόδοση για ${esc(x.lb)}"></td><td class="val" data-v></td>${isDone(e)?`<td>${w==null?"—":w?'<span class="ok">✓</span>':'<span class="ko">✗</span>'}</td>`:""}</tr>`}).join("")}).join("");
   const OPN=UI.mkd==null?innerWidth>600:UI.mkd,fold=k=>(UI[k]==null?innerWidth>600:UI[k])?" open":"";
   // the same pick that the lists show for this match
   const rd0=roundsOf(L).find(r=>r.some(x=>x.id===e.id)),bp=rd0&&!fewData(L,rd0)?selPicks(e,m,{mk:TP.mk,min:0,one:true})[0]:null,bb=bp&&bkOf(e,bp),bw=bp&&isDone(e)?bp.win(e):null;
-  const best=bp?`<div class="bst"><span class="tpp">${pc(bp.p)}</span><span><small>Πιο πιθανή επιλογή</small><b>${bw==null?"":bw?'<i class="ok">✓</i> ':'<i class="ko">✗</i> '}${esc(bp.lb)}</b></span><span class="tpo"><span>${bb?`DK <b>${bb[1]?"≈":""}${n2(bb[0])}</b>`:isDone(e)?"":"χωρίς DK"}</span><span>δίκαιη <b>${n2(1/bp.p)}</b></span>${bb?`<span>${payTx(bp.p,bb[0])}</span>`:""}</span></div>`:"";
+  const best=bp?`<div class="bst"><span class="kpc"><span class="tpp">${pc(bp.p)}</span>${kpB(L.k,e,bp)}</span><span><small>Πιο πιθανή επιλογή</small><b>${bw==null?"":bw?'<i class="ok">✓</i> ':'<i class="ko">✗</i> '}${esc(bp.lb)}</b></span><span class="tpo"><span>${bb?`DK <b>${bb[1]?"≈":""}${n2(bb[0])}</b>`:isDone(e)?"":"χωρίς DK"}</span><span>δίκαιη <b>${n2(1/bp.p)}</b></span>${bb?`<span>${payTx(bp.p,bb[0])}</span>`:""}</span></div>`:"";
   const l3=q=>`1 <b>${pc(q[0])}</b> · Χ <b>${pc(q[1])}</b> · 2 <b>${pc(q[2])}</b>`;
   const mk=m.mk?`<details class="cap how"><summary>Μέσος όρος του μοντέλου και του πρακτορείου</summary><div>Το μοντέλο: ${l3([m.m.p1,m.m.px,m.m.p2])}</div><div>Το πρακτορείο: ${l3([m.mk.p1,m.mk.px,m.mk.p2])}</div><div>Αποδόσεις ${gl("dk",esc(e.o.by||"DK"))}: ${[e.o.h,e.o.d,e.o.a].map(n2).join(" · ")}</div></details>`:`<div class="cap">Μόνο από το μοντέλο: δεν υπάρχουν αποδόσεις πρακτορείου.</div>`;
   $("card").className="card wide";
@@ -1115,6 +1132,7 @@ function openMatch(eid,k){
    ${m.c?pb(gl("xp","Αναμενόμενα κόρνερ"),`${n1(m.c.lam)} <small>(${n1(m.c.lh)}–${n1(m.c.la)})</small>`,[["Over 8.5",m.c.over[8.5]],["Over 9.5",m.c.over[9.5]],["Over 10.5",m.c.over[10.5]]]):""}
    ${m.k?pb(gl("xp","Αναμενόμενες κάρτες"),`${n1(m.k.lam)} <small>(${n1(m.k.lh)}–${n1(m.k.la)})</small>`,[["Over 3.5",m.k.over[3.5]],["Over 4.5",m.k.over[4.5]],["Over 5.5",m.k.over[5.5]]]):""}</div>
   ${(w=>w?`<h4>Γιατί</h4><p class="sub" style="margin:0 0 6px">Σε πόσους αγώνες της σεζόν βγήκε το ίδιο, μέχρι τότε.</p><div class="wys">${w}</div>`:"")(mainPicks(e,m).map(x=>{const y=whyTxt(L,e,x);return y?`<div class="why"><b class="wh">${esc(x.k==="res"?{"1":"1 · νίκη "+e.h.nm,"Χ":"Χ · ισοπαλία","2":"2 · νίκη "+e.a.nm}[x.lb]:x.lb)} · ${pc(x.p)}</b>${y}</div>`:""}).join(""))}
+  <details class="mkd lin"><summary>Ενδεκάδες</summary><div id="linB"></div></details>
   <details class="mkd"${OPN?" open":""}><summary>Όλες οι επιλογές και έλεγχος απόδοσης</summary>
   <p class="sub" style="margin:0 0 6px">Γράψε την απόδοση του πρακτορείου σου: θετική «Αξία» = πληρώνει πάνω από τη δίκαιη.</p>
   <div class="scroll"><table class="mkt"><thead><tr><th class="t">Επιλογή</th><th>${gl("p","Πιθ.")}</th><th>${gl("fair","Δίκαιη")}</th><th>Απόδοσή σου</th><th>${gl("val","Αξία")}</th>${isDone(e)?"<th>Έβγε;</th>":""}</tr></thead><tbody>${mkTable}</tbody></table></div></details>
@@ -1136,7 +1154,7 @@ function oinVal(inp){
   const edge=(+inp.dataset.p)*v-1;
   out.textContent=(edge>0?"+":"")+n1(edge*100)+"%"+(typed>1?"":" (DK)");out.className="val "+(edge>0?"pos":"neg");
 }
-$("card").addEventListener("toggle",e=>{if(e.target.matches(".mkd")&&e.target.isConnected){UI[e.target.dataset.f||"mkd"]=e.target.open;ls.set("pf_ui",UI)}},true);
+$("card").addEventListener("toggle",e=>{if(e.target.matches(".mkd:not(.lin)")&&e.target.isConnected){UI[e.target.dataset.f||"mkd"]=e.target.open;ls.set("pf_ui",UI)}},true);
 $("card").addEventListener("input",e=>{const i=e.target.closest("input.oin");if(!i)return;oinVal(i);odds[i.dataset.key]=i.value;ls.set("pf_odds",odds)});
 $("card").addEventListener("click",e=>{const b=e.target.closest("[data-ms]");if(!b)return;UI.ms=b.dataset.ms;ls.set("pf_ui",UI);const sc=$("card").scrollTop;openMatch($("card").dataset.e,$("card").dataset.k);$("card").scrollTop=sc});
 $("fx").addEventListener("click",e=>{if(e.target.closest("input"))return;const b=e.target.closest(".m[data-e],tr.row[data-e]");if(b){openMatch(b.dataset.e);$("cls").focus()}});
@@ -1238,7 +1256,7 @@ const payTx=(p,b)=>{const v=p*b-1;return v>=.02?'<em class="py pyg">πληρών
   function dayGrp(o,mode,past){const [h,note,f]=GRP(mode);let pk=dayPicks(o,Object.assign({},TP,f,{one:true}));const all=pk.length,dn=pk.filter(y=>isDone(y.e)&&y.x.win(y.e)!=null),ok=dn.filter(y=>y.x.win(y.e)).length;
     const pre=pk.filter(y=>!isDone(y.e));if(pre.length)pk=pre;pk.sort((a,b)=>(f.bk?!!bkOf(b.e,b.x)-!!bkOf(a.e,a.x):0)||b.x.p-a.x.p);
     return pk.length?`<div class="tpc g-${mode}"><h3>${h}</h3>${note&&!past?`<p class="sub">${note}</p>`:""}<div class="tpl">${pk.slice(0,innerWidth>600?6:4).map(({k,e,x})=>{const w=isDone(e)?x.win(e):null,bk=bkOf(e,x);
-      return `<div class="tpi" tabindex="0" role="button" data-e="${esc(e.id)}" data-k="${k}"><span class="tpp">${pc(x.p)}</span><span><b>${w==null?"":w?'<i class="ok">✓</i> ':'<i class="ko">✗</i> '}${esc(x.lb)}</b><small>${flag(ctrOf(k)[0])}${isDone(e)?"":esc(fmtT(e.date))+" · "}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` · ${e.h.sc}‑${e.a.sc}`:""}</small></span><span class="tpo"><span>${bk?`DK <b>${bk[1]?"≈":""}${n2(bk[0])}</b>`:isDone(e)?"":"χωρίς DK"}</span><span>δίκαιη <b>${n2(1/x.p)}</b></span>${bk?`<span>${payTx(x.p,bk[0])}</span>`:""}</span></div>`}).join("")}</div>
+      return `<div class="tpi" tabindex="0" role="button" data-e="${esc(e.id)}" data-k="${k}"><span class="kpc"><span class="tpp">${pc(x.p)}</span>${kpB(k,e,x)}</span><span><b>${w==null?"":w?'<i class="ok">✓</i> ':'<i class="ko">✗</i> '}${esc(x.lb)}</b><small>${flag(ctrOf(k)[0])}${isDone(e)?"":esc(fmtT(e.date))+" · "}${esc(e.h.nm)} – ${esc(e.a.nm)}${isDone(e)?` · ${e.h.sc}‑${e.a.sc}`:""}</small></span><span class="tpo"><span>${bk?`DK <b>${bk[1]?"≈":""}${n2(bk[0])}</b>`:isDone(e)?"":"χωρίς DK"}</span><span>δίκαιη <b>${n2(1/x.p)}</b></span>${bk?`<span>${payTx(x.p,bk[0])}</span>`:""}</span></div>`}).join("")}</div>
     <div class="tpm">${dn.length?`<span>${gl("hit","Έπεσαν μέσα")} <b>${ok} από ${dn.length}</b></span>`:""}<button class="mbtn" data-grp="${mode}" data-d="${o}">Όλες (${all}) ›</button></div></div>`:""}
 // ---------- previous days: one line per day, opened on tap ----------
 const PST={n:14,day:null,ld:null,err:false};
@@ -1267,27 +1285,29 @@ $("pstB").addEventListener("click",e=>{const b=e.target.closest("[data-pd]"),m=e
   if(m)PST.n+=14;else PST.day=PST.day===+b.dataset.pd?null:+b.dataset.pd;
   const y=b&&b.getBoundingClientRect().top;renderPast();
   if(b){const n=$("pstB").querySelector(`[data-pd="${b.dataset.pd}"]`);scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})}});
+const drawUpd=()=>{const F=FEED[dayKey(TD.o)];$("updT").textContent=F?`ενημέρωση ${new Date(F.t).toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"})}${liveOn(0)||liveOn(-1)?" · αυτόματα":""}`:""};
+function drawV(){const v=["m","my"].includes(UI.tdv)?UI.tdv:"p",w=MY.filter(p=>!p.sc).length;$("s-td").dataset.v=v;
+  $("tdV").innerHTML=[["p","⭐","Επιλογές"],["m","⚽",`Αγώνες (${TD.n||0})`],["my","🔖",`Δικές μου${w?` (${w})`:""}`]].map(([k,i,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===v}"><i>${i} </i>${n}</button>`).join("")}
 function renderToday(){
   const o=TD.o,key=dayKey(o);
   $("tdDays").innerHTML=[...new Set([-1,0,1,2,3,4,5,6,o])].sort((a,b)=>a-b).map(d=>`<button data-o="${d}" aria-pressed="${d===o}">${esc(dayName(d))}</button>`).join("");
-  $("tdT").textContent=o===0?"Σήμερα":o===1?"Αύριο":o===-1?"Χθες":dayName(o);
-  const F=FEED[key];$("updT").textContent=F?`ενημέρωση ${new Date(F.t).toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"})}`:"";
+  $("tdT").textContent=UI.tdv==="my"?"Δικές μου επιλογές":o===0?"Σήμερα":o===1?"Αύριο":o===-1?"Χθες":dayName(o);
+  settle();drawUpd();
   const it=dayItems(o).map(x=>Object.assign(x,{m:dayPred(x)})),msg=dayLoad(o);
   const tp=dayGrp(o,"top")+dayGrp(o,"odds");
   $("tdTop").innerHTML=tp&&tp+`<p class="sub tpx">Αποδόσεις: ${gl("dk","DK")} = πρακτορείο, ≈ υπολογισμένη από το 1‑Χ‑2, «χωρίς DK» = δεν τη βρίσκουμε, δες το δικό σου πρακτορείο. ${gl("fair","Δίκαιη")} = όσο αξίζει κατά το μοντέλο. «Πληρώνει λίγο» = κάτω από τη δίκαιη: βγαίνει συχνά, αλλά δεν συμφέρει.</p>`;
-  const v=UI.tdv==="m"?"m":"p";$("s-td").dataset.v=v;
-  $("tdV").innerHTML=[["p","⭐ Επιλογές"],["m",`⚽ Αγώνες (${it.length})`]].map(([k,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===v}">${n}</button>`).join("");
+  TD.n=it.length;drawV();drawFav();drawMy();
   if(!tp&&!msg)$("tdTop").innerHTML=it.length?'<div class="msg">Δεν υπάρχουν επιλογές για αυτή τη μέρα.</div>':noDay(o);
   const G={};it.forEach(x=>(G[x.k]=G[x.k]||[]).push(x));
   $("tdMsg").innerHTML=msg?`<div class="msg">${msg}</div>`:"";
-  $("tdN").textContent=it.length?`${it.length===1?"1 αγώνας":it.length+" αγώνες"} σε ${Object.keys(G).length===1?"1 πρωτάθλημα":Object.keys(G).length+" πρωταθλήματα"} · ώρες Ελλάδας`:"";
+  $("tdN").textContent=UI.tdv!=="my"&&it.length?`${it.length===1?"1 αγώνας":it.length+" αγώνες"} σε ${Object.keys(G).length===1?"1 πρωτάθλημα":Object.keys(G).length+" πρωταθλήματα"} · ώρες Ελλάδας`:"";
   $("tdL").innerHTML=Object.entries(G).map(([k,A])=>{A.sort((a,b)=>a.e.date<b.e.date?-1:1);
     return `<section class="tdg"><h3>${lgT(k)}<button class="mbtn" data-go="${k}">Όλα ›</button></h3>${A.map(({e,m})=>{const ps=m?[m.p1,m.px,m.p2]:null,mx=ps?ps.indexOf(Math.max(...ps)):-1,oc=isDone(e)?(e.h.sc>e.a.sc?0:e.h.sc===e.a.sc?1:2):-1,sh=isDone(e)||e.st==="in";
-      return `<div class="tdr"${m?` tabindex="0" role="button" data-e="${esc(e.id)}" data-k="${k}"`:""}><span class="tdw">${stTx(e)||esc(fmtT(e.date))}</span><span class="tdn"><span>${logo(e.h.logo)}<em>${esc(e.h.nm)}</em>${sh?`<b>${e.h.sc??""}</b>`:""}</span><span>${logo(e.a.logo)}<em>${esc(e.a.nm)}</em>${sh?`<b>${e.a.sc??""}</b>`:""}</span></span>
+      return `<div class="tdr"${m?` tabindex="0" role="button" data-e="${esc(e.id)}" data-k="${k}"`:""}><span class="tdw">${stTx(e)||esc(fmtT(e.date))}</span><span class="tdn"><span>${logo(e.h.logo)}<em>${isFav(e.h.id)?"★ ":""}${esc(e.h.nm)}</em>${sh?`<b>${e.h.sc??""}</b>`:""}</span><span>${logo(e.a.logo)}<em>${isFav(e.a.id)?"★ ":""}${esc(e.a.nm)}</em>${sh?`<b>${e.a.sc??""}</b>`:""}</span></span>
       <span class="tdp">${ps?ps.map((p,j)=>`<i class="${j===mx?"mx":""}${j===oc?" ac":""}"><small>${["1","Χ","2"][j]}</small>${pc(p)}</i>`).join(""):msg?'<i class="no">…</i>':'<i class="no">χωρίς πρόβλεψη</i>'}</span></div>`}).join("")}</section>`}).join("")
     ||(msg?"":noDay(o));
 }
-$("tdV").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;UI.tdv=b.dataset.v;ls.set("pf_ui",UI);renderToday();$("tdV").querySelector(`[data-v="${UI.tdv}"]`).focus({preventScroll:true})});
+$("tdV").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;UI.tdv=b.dataset.v;ls.set("pf_ui",UI);myUn=null;renderToday();if(UI.tdv==="my")loadMy();$("tdV").querySelector(`[data-v="${UI.tdv}"]`).focus({preventScroll:true})});
 function setDay(o){TD.o=o;renderToday();loadDay(o)}
 // nearest day with matches: back from a past day, forward otherwise
 const noDay=o=>`<div class="msg">${o<0?"Δεν είχε":"Δεν έχει"} αγώνες ${o===0?"σήμερα":o===-1?"χθες":o===1?"αύριο":"αυτή τη μέρα"} στα πρωταθλήματα που βλέπεις.<br><button type="button" class="mbtn" data-near="${o<0?-1:1}">${o<0?"‹ Τελευταία μέρα με αγώνες":"Επόμενη μέρα με αγώνες ›"}</button></div>`;
@@ -1299,10 +1319,12 @@ async function nearDay(b){
   document.querySelectorAll("#s-td [data-near]").forEach(x=>x.outerHTML=er?"Δεν μπόρεσα να ψάξω. Έλεγξε το internet και πάτα ξανά τη μέρα.":"Δεν βρήκα αγώνες στις 3 κοντινές εβδομάδες.")}
 $("tdDays").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b)setDay(+b.dataset.o)});
 $("tdPick").addEventListener("click",openLeagues);
-const tdOpen=e=>{const nb=e.target.closest("[data-near]");if(nb){nearDay(nb);return true}
+const tdOpen=e=>{const md=e.target.closest("[data-mydel]");if(md){const i=MY.findIndex(p=>myKey(p)===md.dataset.mydel);if(i>=0){myUn={i,p:MY[i]};MY.splice(i,1);keep("pf_my",MY);renderToday()}return true}
+  if(e.target.closest("[data-myun]")){if(myUn){MY.splice(myUn.i,0,myUn.p);myUn=null;keep("pf_my",MY);renderToday()}return true}
+  const nb=e.target.closest("[data-near]");if(nb){nearDay(nb);return true}
   const al=e.target.closest("[data-grp]");if(al){TP.all=true;TP.mode=al.dataset.grp;TP.day=+al.dataset.d;showScr("top");renderTop();scrollTo(0,0);loadDay(TP.day);return true}
   const g=e.target.closest("[data-go]");if(g){showScr("fx");setL(g.dataset.go);return true}
-  const r=e.target.closest("[data-e]");if(r){openMatch(r.dataset.e,r.dataset.k);$("cls").focus();return true}};
+  const r=e.target.closest("[data-e]");if(r){const go2=()=>{openMatch(r.dataset.e,r.dataset.k);if($("cls"))$("cls").focus()};if(lg(r.dataset.k))go2();else{tst("Φορτώνω το πρωτάθλημα…");load(r.dataset.k,false).then(go2).catch(()=>tst("⚠ Δεν φορτώθηκε. Έλεγξε το internet."))}return true}};
 $("s-td").addEventListener("click",tdOpen);
 $("s-td").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-e]")){e.preventDefault();tdOpen(e)}});
 
@@ -1330,7 +1352,117 @@ $("card").addEventListener("click",async e=>{
   if(!DATA||DATA.k!==k){$("fndR").innerHTML=`<p class="sub">Φορτώνω το πρωτάθλημα…</p>`;await p;if(!$("fnd")||!$("dlg").classList.contains("on"))return}
   if(DATA&&DATA.k===k)openTeam(id);else $("fndR").innerHTML=`<p class="sub">⚠ Δεν φορτώθηκε. Έλεγξε το internet.</p>`});
 
-renderToday();loadDay(0);go(false);
+// ---------- kept on this device: my picks and favourite teams ----------
+let MY=ls.get("pf_my",[]),FAV=ls.get("pf_fav",[]);if(!Array.isArray(MY))MY=[];if(!Array.isArray(FAV))FAV=[];
+if(UI.tdv==="my")UI.tdv="p";
+let tstT=0;function tst(t){const b=$("tst");b.textContent=t;b.classList.add("on");clearTimeout(tstT);tstT=setTimeout(()=>b.classList.remove("on"),3200)}
+// if the storage is full, drop the stored season of leagues that are not on screen (it downloads again)
+function keep(k,v){if(ls.set(k,v))return true;
+  for(const [l] of LEAGUES){if(l===cur||!localStorage.getItem("pf_s_"+l))continue;Object.keys(localStorage).filter(x=>x==="pf_s_"+l||x.startsWith(`pf_a_${l}_2`)).forEach(x=>localStorage.removeItem(x));if(ls.set(k,v))return true}
+  tst("⚠ Δεν αποθηκεύτηκε: γέμισε ο χώρος του browser.");return false}
+const persist=()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}};
+// a pick is known by its code, without team names
+const pkCode=x=>x.g==="res"||x.g==="dc"?x.g+" "+x.lb.split(" ")[0]:x.lb;
+const myKey=p=>`${p.k}|${p.id}|${p.c}`;
+const canKeep=e=>e.st==="pre"&&new Date(e.date).getTime()>Date.now();
+const kpT=on=>on?"Κράτησα":"Κράτα";
+function kpB(k,e,x){const id=`${k}|${e.id}|${pkCode(x)}`,on=MY.some(p=>myKey(p)===id);
+  return canKeep(e)?`<button type="button" class="kp" data-mk="${esc(id)}" aria-pressed="${on}" aria-label="${esc("Κράτα την επιλογή: "+x.lb)}">${kpT(on)}</button>`:on?`<span class="kp on">${kpT(true)}</span>`:""}
+function togMy(id){const i=MY.findIndex(p=>myKey(p)===id),old=MY.slice();
+  if(i>=0)MY.splice(i,1);
+  else{const [k,eid,...r]=id.split("|"),c=r.join("|"),L=lg(k),e=L&&L.ev.find(x=>x.id===eid);if(!e)return;
+    if(!canKeep(e)){tst("Ο αγώνας ξεκίνησε: δεν μπαίνει πια.");return}
+    const x=picksFor(e,predict(fitOf(L,e),e.h.id,e.a.id,e.o)).find(y=>pkCode(y)===c);if(!x)return;const b=bkOf(e,x);
+    MY.push({k,id:eid,c,lb:x.lb,p:x.p,od:b?b[0]:null,ap:b?b[1]:false,h:e.h.nm,a:e.a.nm,date:e.date,w:null,sc:""});persist()}
+  if(!keep("pf_my",MY)){MY=old;return}
+  const on=i<0;document.querySelectorAll("[data-mk]").forEach(b=>{if(b.dataset.mk===id){b.setAttribute("aria-pressed",on);b.textContent=kpT(on)}});
+  drawV();tst(on?"Μπήκε στο Σήμερα → Δικές μου":"Βγήκε από τις Δικές μου")}
+["click","keydown"].forEach(t=>document.addEventListener(t,e=>{const b=e.target.closest&&e.target.closest("[data-mk]");if(!b)return;e.stopPropagation();if(t==="click")togMy(b.dataset.mk)},true));
+const STUB={p1:0,px:0,p2:0,gg:0,go:{},c:{over:{}},k:{over:{}}};
+const myEv=p=>{const L=lg(p.k);return L&&L.ev.find(e=>e.id===p.id)};
+// write down the result of finished matches
+function settle(){let ch=false;MY.forEach(p=>{if(p.w!=null)return;const e=myEv(p);if(!e)return;
+    if(!isDone(e)){if(e.st==="pre"&&e.date!==p.date){p.date=e.date;ch=true}return}
+    const x=picksFor(e,STUB).find(y=>pkCode(y)===p.c),w=x?x.win(e):null,sc=`${e.h.sc}‑${e.a.sc}`;
+    if(w!=null||p.sc!==sc){p.w=w==null?null:!!w;p.sc=sc;ch=true}});
+  if(ch)keep("pf_my",MY)}
+const MYT={},MYL={n:0,err:false};
+async function loadMy(force){
+  const now=Date.now(),Q=[...new Set(MY.filter(p=>{const t=new Date(p.date).getTime();if(p.w!=null||t+105*6e4>now)return false;const L=lg(p.k),e=myEv(p);
+    return !e||(!p.sc&&L.t<t+130*6e4)||(force&&!p.sc)}).map(p=>p.k))].filter(k=>force||!(MYT[k]>now-6e5));
+  if(!Q.length||MYL.n)return;MYL.n=Q.length;MYL.err=false;drawMy();
+  while(Q.length){const k=Q.shift();MYT[k]=now;try{const L=await load(k,true);if(L&&DATA&&DATA.k===k)DATA=L}catch(e){MYL.err=true}}
+  MYL.n=0;renderToday()}
+let myUn=null;
+function drawMy(){
+  if(UI.tdv!=="my")return;settle();
+  const D=MY.filter(p=>p.w!=null),ok=D.filter(p=>p.w).length,A=MY.filter(p=>!p.sc).sort((a,b)=>a.date<b.date?-1:1),Z=MY.filter(p=>p.sc).sort((a,b)=>a.date<b.date?1:-1);
+  const row=p=>{const e=myEv(p),lv=e&&e.st==="in",st=p.sc?p.sc:lv?`<b class="live">● ${e.h.sc??0}‑${e.a.sc??0} ${esc(e.det||"")}</b>`:e&&e.st==="post"&&!isDone(e)?"Αναβολή":esc(fmtT(p.date));
+    return `<div class="tpi" tabindex="0" role="button" data-e="${esc(p.id)}" data-k="${esc(p.k)}"><span class="tpp">${pc(p.p)}</span><span><b>${p.w==null?"":p.w?'<i class="ok">✓</i> ':'<i class="ko">✗</i> '}${esc(p.lb)}</b><small>${flag(ctrOf(p.k)[0])}${esc(fmtD(p.date))} ${st} · ${esc(p.h)} – ${esc(p.a)}${p.sc&&p.w==null?" · χωρίς στοιχεία":""}</small></span><span class="tpo"><span>${p.od?`DK <b>${p.ap?"≈":""}${n2(p.od)}</b>`:"χωρίς DK"}</span><span>δίκαιη <b>${n2(1/p.p)}</b></span></span><button type="button" class="mydel" data-mydel="${esc(myKey(p))}" aria-label="Βγάλε την: ${esc(p.lb)}">×</button></div>`};
+  $("tdMy").innerHTML=(myUn?`<div class="msg">Βγήκε: ${esc(myUn.p.lb)}. <button type="button" class="mbtn" data-myun>Αναίρεση</button></div>`:"")+
+    (MYL.n?'<div class="msg">Φέρνω τα αποτελέσματα…</div>':MYL.err?'<div class="msg">⚠ Κάποια αποτελέσματα δεν φορτώθηκαν. Έλεγξε το internet και πάτα «Ανανέωση».</div>':"")+
+    (MY.length?(D.length?`<div class="myk"><b>${ok} από ${D.length}</b> <span>έπεσαν μέσα (${pc(ok/D.length)}) · το μοντέλο περίμενε ${pc(D.reduce((s,p)=>s+p.p,0)/D.length)}</span></div>`:"")+
+      (A.length?`<div class="tpc"><h3>Περιμένουν (${A.length})</h3><div class="tpl">${A.map(row).join("")}</div></div>`:"")+
+      (Z.length?`<div class="tpc"><h3>Τελείωσαν (${Z.length})</h3><div class="tpl">${Z.map(row).join("")}</div></div>`:"")+
+      '<p class="sub">Πιθανότητα και απόδοση όπως ήταν όταν τις κράτησες. Μένουν μόνο σε αυτή τη συσκευή και σε αυτόν τον browser.</p>'
+    :'<div class="msg">Δεν έχεις κρατήσει καμία ακόμα. Πάτα «Κράτα» δίπλα σε μια επιλογή, πριν ξεκινήσει ο αγώνας. Εδώ θα δεις αν έπεσε μέσα.</div>')}
+// ---------- favourite teams ----------
+const UEFA=LEAGUES.map(l=>l[0]).filter(k=>k.startsWith("uefa"));
+const isFav=id=>FAV.some(f=>f.id===id);
+const favB=(id,k,nm)=>`<button type="button" class="fvb" data-fav="${esc(id)}" data-fk2="${esc(k)}" aria-pressed="${isFav(id)}" aria-label="Αγαπημένη ομάδα: ${esc(nm)}">${isFav(id)?"★":"☆"}</button>`;
+function togFav(id,k){const i=FAV.findIndex(f=>f.id===id),old=FAV.slice(),L=lg(k);let nm="";
+  if(i>=0){nm=FAV[i].nm;FAV.splice(i,1)}else{const t=L&&(L.st.find(x=>x.id===id)||L.ev.flatMap(e=>[e.h,e.a]).find(x=>x.id===id));if(!t)return;nm=t.nm;FAV.push({id,k,nm,logo:t.logo||""});persist()}
+  if(!keep("pf_fav",FAV)){FAV=old;return}
+  document.querySelectorAll("[data-fav]").forEach(b=>{if(b.dataset.fav===id){b.setAttribute("aria-pressed",i<0);b.textContent=i<0?"★":"☆"}});
+  tst(i<0?`${nm}: θα τη βλέπεις πρώτη στο Σήμερα`:`${nm}: βγήκε από τις αγαπημένες`);renderToday();if(i<0)loadFav()}
+$("card").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(b)togFav(b.dataset.fav,b.dataset.fk2)});
+// its own league and the European cups it plays in
+const favLs=f=>[...new Set([f.k,...LEAGUES.map(l=>l[0]).filter(k=>TMS[k]&&!HID.includes(k)&&TMS[k].a.some(t=>t[0]===f.id))])];
+let favN=0;
+async function loadFav(){if(!FAV.length||favN)return;favN=1;drawFav();
+  await Promise.all(UEFA.filter(k=>!TMS[k]&&!HID.includes(k)).map(async k=>{try{const st=parseStandings(await getJ(`${API}/v2/sports/soccer/${k}/standings`)).map(grN);if(st.length)TMS[k]={t:Date.now(),a:st.map(t=>[t.id,t.nm,t.en||"",t.logo])}}catch(e){}}));
+  ls.set("pf_teams",TMS);
+  for(const k of new Set(FAV.flatMap(favLs))){const L=lg(k);if(L&&Date.now()-L.t<6*3600e3)continue;try{const M=await load(k,false);if(M&&DATA&&DATA.k===k)DATA=M}catch(e){}}
+  favN=0;renderToday()}
+function favNext(f){let C=[];favLs(f).forEach(k=>{const L=lg(k);if(L)L.ev.forEach(e=>{if(e.h.id===f.id||e.a.id===f.id)C.push({k,e,L})})});
+  const now=Date.now(),td=dayKey(0);C=C.filter(({e})=>e.st==="in"||(isDone(e)?dkOf(e.date)===td:e.st==="pre"&&new Date(e.date).getTime()>now-3*3600e3));
+  return C.sort((a,b)=>(b.e.st==="in")-(a.e.st==="in")||(a.e.date<b.e.date?-1:1))[0]}
+function drawFav(){
+  $("tdFav").innerHTML=FAV.length&&TD.o===0?`<div class="fav"><h3>★ Οι ομάδες μου</h3>${FAV.map(f=>{const n=favNext(f);
+    if(!n)return `<div class="fvr">${logo(f.logo)}<span><b>${esc(f.nm)}</b><small>${favN?"Φορτώνω…":"Δεν βρήκα επόμενο αγώνα."}</small></span></div>`;
+    const {k,e}=n,hm=e.h.id===f.id,m=dayPred(n),sh=isDone(e)||e.st==="in";
+    return `<div class="fvr" tabindex="0" role="button" data-e="${esc(e.id)}" data-k="${k}">${logo(f.logo)}<span><b>${esc(f.nm)}</b><small>${stTx(e)||(dkOf(e.date)===dayKey(0)?"Σήμερα ":esc(fmtD(e.date))+" ")+esc(fmtT(e.date))} · με ${esc(hm?e.a.nm:e.h.nm)} (${hm?"εντός":"εκτός"})</small></span><span class="fvp">${sh?`<b>${e.h.sc??0}‑${e.a.sc??0}</b>`:m?`νίκη <b>${pc(hm?m.p1:m.p2)}</b>`:""}</span></div>`}).join("")}</div>`:""}
+// ---------- line-ups: asked for only when opened ----------
+const LIN={};
+const linOn=e=>e.st!=="pre"||new Date(e.date).getTime()-Date.now()<2*3600e3;
+async function loadLin(k,e){const b=$("linB");if(!b)return;
+  if(!linOn(e)){b.innerHTML='<p class="sub">Βγαίνουν περίπου 1 ώρα πριν τη σέντρα. Άνοιξέ το ξανά τότε.</p>';return}
+  const put=h=>{const x=$("linB");if(x&&$("card").dataset.e===e.id)x.innerHTML=h};
+  let R=LIN[e.id];
+  if(!R){put('<p class="sub">Φορτώνω…</p>');try{R=(await getJ(`${API}/site/v2/sports/soccer/${k}/summary?event=${e.id}`)).rosters||[]}catch(x){put('<p class="sub">⚠ Δεν φορτώθηκαν. Έλεγξε το internet, κλείσε και άνοιξε ξανά.</p>');return}
+    if(R.length===2&&R.every(t=>(t.roster||[]).filter(p=>p.starter).length>=11))LIN[e.id]=R}
+  const O={G:0,D:1,M:2,F:3},nm=p=>`${p.jersey?`<i>${esc(p.jersey)}</i> `:""}${esc((p.athlete&&p.athlete.displayName)||"—")}`;
+  const one=s=>{const t=R.find(x=>x.homeAway===s),P=t&&t.roster||[],S=P.filter(p=>p.starter),nmT=s==="home"?e.h.nm:e.a.nm;
+    if(!S.length)return"";const o=p=>O[String((p.position||{}).abbreviation||"").slice(-1)]??2;S.sort((a,b)=>(+a.formationPlace===1?-1:o(a))-(+b.formationPlace===1?-1:o(b)));
+    const sb=P.filter(p=>!p.starter);return `<div><h4>${esc(nmT)}${t.formation?` · ${esc(t.formation)}`:""}</h4><ol>${S.map(p=>`<li>${nm(p)}</li>`).join("")}</ol>${sb.length?`<p class="sub">Πάγκος: ${sb.map(p=>esc((p.athlete&&p.athlete.displayName)||"")).join(", ")}</p>`:""}</div>`};
+  const h=one("home")+one("away");
+  put(h?`<div class="lin2">${h}</div><p class="sub">Οι προβλέψεις δεν αλλάζουν με την ενδεκάδα.</p>`:`<p class="sub">${e.st==="pre"?"Δεν βγήκαν ακόμα. Συνήθως βγαίνουν περίπου 1 ώρα πριν τη σέντρα.":"Δεν τις έχει η πηγή για αυτόν τον αγώνα."}</p>`)}
+$("card").addEventListener("toggle",ev=>{if(!ev.target.matches(".lin")||!ev.target.open)return;const k=$("card").dataset.k,L=lg(k),e=L&&L.ev.find(x=>x.id===$("card").dataset.e);if(e)loadLin(k,e)},true);
+// ---------- scores by themselves: once a minute, only while matches are on and the page is visible ----------
+const liveOn=o=>{const n=Date.now();return dayItems(o).some(({e})=>{const t=new Date(e.date).getTime();return e.st==="in"||(e.st==="pre"&&t<=n&&n-t<3*3600e3)})};
+let tkB=false,tkT=0,tkD=dayKey(0);
+async function tick(){
+  if(document.hidden||tkB)return;
+  if(dayKey(0)!==tkD){tkD=dayKey(0);renderToday();loadDay(TD.o)}
+  const O=[0,-1].filter(liveOn);if(!O.length)return;
+  tkB=true;tkT=Date.now();const sg=()=>JSON.stringify(O.map(o=>dayItems(o).map(({e})=>[e.id,e.st,e.done,e.det,e.h.sc,e.a.sc]))),a=sg();
+  try{for(const o of O)await getFeed(o,true);settle();
+    const s=document.body.dataset.scr;if(sg()!==a){if(s==="td"||s==="top")drawDay();else if(s==="fx"&&DATA)renderRound()}else if(s==="td")drawUpd()}catch(e){}
+  tkB=false}
+setInterval(tick,60e3);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-tkT>30e3)tick()});
+
+renderToday();loadDay(0).then(loadFav);go(false);
 }
 </script>
 </body>
