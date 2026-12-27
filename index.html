@@ -43,7 +43,7 @@ svg.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #pan{display:none}
 .days{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--px));padding:0 var(--px);border-bottom:1px solid var(--line)}.days::-webkit-scrollbar{display:none}
 .days button{flex:none;background:none;border:0;padding:0;min-height:44px;color:var(--mut)}.days button[aria-pressed=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--pitch)}
-.srt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);padding:4px 0 8px}.srt:empty{display:none}.srt button{background:none;border:1px solid #3a3d45;border-radius:18px;min-height:36px;padding:0 13px;color:var(--ink);white-space:nowrap}.srt button[aria-pressed=true]{background:#2a2c33;border-color:#8a8f9a;font-weight:700}@media(max-width:700px){.srt button{min-height:40px}}@media(max-width:345px){.srt{gap:6px}.srt button{padding:0 9px}}.tpg{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mut);padding:18px 0 4px}.byt .pt{color:var(--ink);font-weight:600}.byt .pt small{font-weight:400;color:var(--mut)}.seg{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
+.srt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);padding:4px 0 8px}.srt:empty{display:none}.srt button{background:none;border:1px solid #3a3d45;border-radius:18px;min-height:36px;padding:0 13px;color:var(--ink);white-space:nowrap}.srt button[aria-pressed=true]{background:#2a2c33;border-color:#8a8f9a;font-weight:700}@media(max-width:700px){.srt button{min-height:40px}}@media(max-width:345px){.srt{gap:6px}.srt button{padding:0 9px}}.tpg{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mut);padding:18px 0 4px}.oi2{display:flex;align-items:center;justify-content:flex-end;gap:8px}.oi2 input{width:72px;height:40px;font-size:16px;text-align:right;padding:2px 8px;border:1px solid #5a5e68;border-radius:8px;background:var(--bg);color:var(--ink)}.oi2 input::placeholder{color:var(--mut);opacity:1}@media(max-width:345px){.oi2 span{display:none}}@media(min-width:1100px){.oi2 span{display:none}.oi2 input{width:64px;height:34px}}.byt .pt{color:var(--ink);font-weight:600}.byt .pt small{font-weight:400;color:var(--mut)}.seg{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
 .seg button{background:none;border:0;padding:0;min-height:44px;color:var(--mut);white-space:nowrap}.seg button[aria-pressed=true],.seg button[aria-current=page]{color:var(--pitch);font-weight:700}
 .bar{display:flex;gap:4px 16px;align-items:center;justify-content:space-between;font-size:15px}.lnk{flex:none;background:none;border:0;padding:0;min-height:44px;color:var(--mut);white-space:nowrap}.lnk[aria-expanded=true]{color:var(--ink)}
 .sub{color:var(--mut);margin:8px 0;font-size:15px}.sub:empty{display:none}
@@ -203,7 +203,7 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
   <div id="tdL"></div>
 </section>
 
-<section class="sec" id="s-my" data-scr="my"><div id="tdFav"></div><div id="tdMy"></div></section>
+<section class="sec" id="s-my" data-scr="my"><div id="tdMy"></div><div id="tdFav"></div></section>
 
 <section class="sec" id="s-fx" data-scr="fx">
   <div class="rdnav"><button class="nav" id="rdPrev" aria-label="Προηγούμενη αγωνιστική">‹</button><select id="rdSel" aria-label="Αγωνιστική"></select><button class="nav" id="rdNext" aria-label="Επόμενη αγωνιστική">›</button><button class="nav txt" id="rdCur">Τρέχουσα αγωνιστική</button></div>
@@ -245,8 +245,9 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 
 <script>
 {
-const VERSION=43;
+const VERSION=44;
 const NEWS=[
+ [44,"Στο δελτίο γράφεις την απόδοση του πρακτορείου σου δίπλα σε κάθε επιλογή και το σύνολο αλλάζει αμέσως."],
  [43,"Διάλεξε σειρά: στις Επιλογές με πιθανότητα, ώρα ή πρωτάθλημα, και στους Αγώνες με πρωτάθλημα ή ώρα. Το θυμάται."],
  [42,"Αποθήκευση δελτίου: πάτα «Αποθήκευσε» και θα βλέπεις ποια δελτία κέρδισαν, ποια χάθηκαν και πόσα περιμέναμε να βγουν."],
  [41,"Πιο εύκολο δελτίο: πάτα το ＋ δίπλα σε μια επιλογή, ή άνοιξε έναν αγώνα και πάτα «Βάλε στο δελτίο». Από την ανάλυση βάζεις και 1, Χ, 2, γκολ, κόρνερ ή κάρτες. Στο κινητό το δελτίο φαίνεται κάτω όσο το γεμίζεις."],
@@ -680,7 +681,7 @@ const lgS=k=>{const c=ctrOf(k),i=c[2].findIndex(l=>l[0]===k);return c[0]==="uefa
 const mkW=w=>w==null?"":w?'<i class="ok">✓</i> ':'<i class="ko">✗</i> ';
 const PKH=o=>`<div class="pkh" aria-hidden="true"><span>Ώρα</span><span>Επιλογή</span><span>Αγώνας</span><span>${o||"Απόδοση"}</span><span>Πιθαν.</span><span></span></div>`;
 const frO=p=>`<i class="fo"><small>δίκαιη</small> ${n2(1/p)}</i>`;
-const pkRow=r=>`<div class="pk${r.od?"":" no"}" tabindex="0" role="button" data-e="${esc(r.id)}" data-k="${esc(r.k)}" data-p="${esc(r.c||"")}"><span class="pt">${r.t}<small>${esc(lgS(r.k))}</small></span><span class="pl">${mkW(r.w)}${esc(r.lb)}</span><span class="pmt">${r.m}</span><span class="po">${r.od||r.fr||"–"}</span><b class="pp">${r.p}</b>${r.b||"<span></span>"}</div>`;
+const pkRow=r=>`<div class="pk${r.oi?" oi":r.od?"":" no"}" tabindex="0" role="button" data-e="${esc(r.id)}" data-k="${esc(r.k)}" data-p="${esc(r.c||"")}"><span class="pt">${r.t}<small>${esc(lgS(r.k))}</small></span><span class="pl">${mkW(r.w)}${esc(r.lb)}</span><span class="pmt">${r.m}</span><span class="po">${r.oi||r.od||r.fr||"–"}</span><b class="pp">${r.p}</b>${r.b||"<span></span>"}</div>`;
 const pkM=e=>`${logo(e.h.logo)}${esc(e.h.nm)} – ${logo(e.a.logo)}${esc(e.a.nm)}${isDone(e)?` <b>${e.h.sc}‑${e.a.sc}</b>`:""}`;
 // what the row says about odds: the bookmaker's, or the fair ones when the list is about odds
 const pkO=(e,x,fair)=>{const b=bkOf(e,x);return b?`<i class="w0">απόδοση </i>${b[1]?"≈":""}${n2(b[0])}`:fair?frO(x.p):""};
@@ -743,7 +744,7 @@ function renderTop(){
   const ld=TP.all&&TP.day!=="all"&&dayLoad(TP.day),D0=TP.all&&TP.day!=="all";
   let GK="";$("tpTbl").classList.toggle("byt",SO==="t");
   const PB=OM&&!past&&shown.some(r=>!bkOf(r.e,r.x));
-  $("tpTbl").innerHTML=shown.length?(!UI.slh&&shown.some(r=>canKeep(r.e))?'<p class="sub fnt slh">Πάτα το <b>＋</b> σε όσες θέλεις, για να φτιάξεις το δελτίο σου.</p>':"")+(PB?`<p class="sub fnt">${gl("fair","Δίκαιη")} = δικός μας υπολογισμός. Δες τι δίνει το πρακτορείο σου.</p>`:"")+PKH(OM?"Απόδοση":"")+shown.map(r=>{let hd="";const gk=SO==="p"||SO==="t"&&D0?"":(past?rk(r):"")+(SO==="t"?(D0?"":fmtD(r.e.date)):r.k),gn=gk!==GK;GK=gk;if(dh&&isDone(r.e)){dh=false;hd=`<div class="rsh" id="tpRes">Έπεσαν μέσα ${dw} από ${dn.length}</div>`}return hd+(gn&&gk?`<div class="tpg">${SO==="l"?lgH(r.k):esc(fmtD(r.e.date))}</div>`:"")+pkOf(r,!D0,OM)}).join("")+(left?`<div class="mor"><button type="button" class="mbtn" data-more>Δείξε κι άλλες (${left})</button></div>`:"")
+  $("tpTbl").innerHTML=shown.length?(!UI.slh&&!UI.wel&&shown.some(r=>canKeep(r.e))?'<p class="sub fnt slh">Πάτα το <b>＋</b> σε όσες θέλεις, για να φτιάξεις το δελτίο σου.</p>':"")+(PB?`<p class="sub fnt">${gl("fair","Δίκαιη")} = δικός μας υπολογισμός. Δες τι δίνει το πρακτορείο σου.</p>`:"")+PKH(OM?"Απόδοση":"")+shown.map(r=>{let hd="";const gk=SO==="p"||SO==="t"&&D0?"":(past?rk(r):"")+(SO==="t"?(D0?"":fmtD(r.e.date)):r.k),gn=gk!==GK;GK=gk;if(dh&&isDone(r.e)){dh=false;hd=`<div class="rsh" id="tpRes">Έπεσαν μέσα ${dw} από ${dn.length}</div>`}return hd+(gn&&gk?`<div class="tpg">${SO==="l"?lgH(r.k):esc(fmtD(r.e.date))}</div>`:"")+pkOf(r,!D0,OM)}).join("")+(left?`<div class="mor"><button type="button" class="mbtn" data-more>Δείξε κι άλλες (${left})</button></div>`:"")
     :ld?"":D0&&!dayItems(TP.day).length?noDay(TP.day):`<div class="msg">${!TP.all&&DATA&&(r=>r&&fewData(DATA,r))(roundsOf(DATA)[TP.round])?"Αρχή της σεζόν: θα βγάλει επιλογές όταν κάθε ομάδα έχει περίπου 3 αγώνες.":"Καμία επιλογή εδώ. Δες άλλη μέρα ή άλλαξε τα φίλτρα."}</div>`;
   const IT=TP.day===0&&TP.all?dayItems(0):[];
   $("tdNx").innerHTML=IT.length&&!ld&&!IT.some(x=>x.e.st==="pre")?`<div class="nxt"><span>Οι σημερινοί αγώνες έχουν ξεκινήσει.</span><button type="button" class="mbtn" data-near="1">Δες τους ${dayItems(1).length?"αυριανούς":"επόμενους"}</button></div>`:AD&&TP.all&&TP.day===AD?`<div class="nxt"><span>${dayItems(0).length?"Οι σημερινοί αγώνες έχουν ξεκινήσει.":"Σήμερα δεν έχει αγώνες."} Βλέπεις τους ${AD===1?"αυριανούς":"επόμενους"}.</span>${dayItems(0).length?'<button type="button" class="mbtn" data-td0>Δες τους σημερινούς</button>':""}</div>`:"";
@@ -1212,7 +1213,7 @@ $("shr").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(url);tst("Ο σύνδεσμος αντιγράφηκε. Κάνε επικόλληση όπου θέλεις.")}catch(e){tst(url)}});
 // stays open while the scores refresh
 $("tdL").addEventListener("toggle",e=>{if(e.target.matches("details.tdfin"))UI.fin=e.target.open?1:0},true);
-const tdOpen=e=>{const wl=e.target.closest("[data-wel]");if(wl){delete UI.wel;ls.set("pf_ui",UI);drawWel();drawFav();if(wl.dataset.wel==="2")$("help").click();return true}
+const tdOpen=e=>{if(e.target.closest(".oi2"))return true;if(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.ok)document.activeElement.blur();const wl=e.target.closest("[data-wel]");if(wl){delete UI.wel;ls.set("pf_ui",UI);drawWel();drawFav();renderTop();if(wl.dataset.wel==="2")$("help").click();return true}
   if(e.target.closest("[data-fvs]")){$("srch").click();return true}if(e.target.closest("[data-fvx]")){UI.favh=1;ls.set("pf_ui",UI);drawFav();return true}
   const md=e.target.closest("[data-mydel]");if(md){const i=MY.findIndex(p=>myKey(p)===md.dataset.mydel);if(i>=0){myUn={i,p:MY[i]};MY.splice(i,1);keep("pf_my",MY);renderToday()}return true}
   const sx=e.target.closest("[data-sldel]");if(sx){myUn={old:MY.slice(),sl:SLV.slice(),m:"Το δελτίο σβήστηκε."};SLV=SLV.filter(x=>x.id!==sx.dataset.sldel);keep("pf_sl",SLV);renderToday();scrollTo(0,0);return true}
@@ -1275,12 +1276,14 @@ const slIn=p=>{if(p.sc||p.w!=null||new Date(p.date).getTime()<=Date.now())return
 const slip=()=>MY.filter(slIn).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id<b.id?-1:1);
 // odds of a pick: what you typed, else the ones kept with it, else the fair ones
 const slOd=p=>{if(p.so)return p.so;const u=parseFloat(String(odds[`${p.k}|${p.id}|${p.lb}`]??"").replace(",","."));return u>1?[u,""]:p.od?[p.od,p.ap?"≈":""]:[1/p.p,"f"]};
+const slKey=p=>`${p.k}|${p.id}|${p.lb}`;
+const slIn2=p=>`<label class="oi2"><span>απόδοση</span><input data-ok="${esc(slKey(p))}" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="${p.od?(p.ap?"≈":"")+n2(p.od):n2(1/p.p)}" value="${esc(odds[slKey(p)]??"")}" aria-label="Η απόδοση του πρακτορείου σου για ${esc(p.lb)}, ${esc(p.h)} – ${esc(p.a)}"></label>`;
 const slSum=A=>{const O=A.map(slOd);return{dup:new Set(A.map(p=>p.k+p.id)).size<A.length,od:O.reduce((a,o)=>a*o[0],1),P:A.reduce((a,p)=>a*p.p,1),nf:O.filter(o=>o[1]==="f").length,ap:O.some(o=>o[1]==="≈")}};
 function slText(){const A=slip(),S=slSum(A);
   return "Το δελτίο μου\n\n"+A.map((p,i)=>{const o=slOd(p);return `${i+1}. ${p.h} – ${p.a} (${fmtD(p.date)} ${fmtT(p.date)})\n   ${p.lb} · ${o[1]==="f"?"δίκαιη":"απόδοση"} ${o[1]==="≈"?"≈":""}${n2(o[0])}`}).join("\n")+(A.length>1&&!S.dup?`\n\nΣυνολική απόδοση: ${S.nf||S.ap?"≈":""}${n2(S.od)}\nΝα βγουν όλες: ${pc(S.P)} (εκτίμηση)`:"")}
 function slBox(A){const S=slSum(A),n=A.length,q=S.P>=.1?`${Math.min(9,Math.round(S.P*10))} στα 10`:S.P>=.01?`${Math.round(S.P*100)} στα 100`:"λιγότερα από 1 στα 100";
   return `<div class="slb">${n<2?'<p class="sub">Βάλε κι άλλες επιλογές με το ＋ και θα δεις εδώ τη συνολική απόδοση.</p>':S.dup?'<p class="sub">⚠ Έχεις δύο επιλογές από τον ίδιο αγώνα. Δεν πολλαπλασιάζονται, γι\' αυτό δεν βγαίνει σύνολο. Πολλά πρακτορεία δεν τις δέχονται μαζί.</p>'
-    :`<div class="slk"><div><b>${S.nf||S.ap?"≈":""}${n2(S.od)}</b><span>συνολική απόδοση</span></div><div><b>${pc(S.P)}</b><span>να βγουν και οι ${n}</span></div></div><p class="sub">Από τέτοια δελτία περιμένουμε να βγουν ${q}. Αποθήκευσέ το πριν αρχίσει ο πρώτος αγώνας, για να δεις μετά αν κέρδισε.</p>${S.nf?`<p class="sub">${S.nf===n?"Καμία δεν έχει":S.nf===1?"Μία δεν έχει":S.nf+" δεν έχουν"} απόδοση πρακτορείου: μπήκε η ${gl("fair","δίκαιη")}. Για το σωστό σύνολο, πάτα την επιλογή και γράψε την απόδοση στο «Όλες οι επιλογές και αποδόσεις».</p>`:""}`}
+    :`<div class="slk"><div><b>${S.nf||S.ap?"≈":""}${n2(S.od)}</b><span>συνολική απόδοση</span></div><div><b>${pc(S.P)}</b><span>να βγουν και οι ${n}</span></div></div><p class="sub">Από τέτοια δελτία περιμένουμε να βγουν ${q}. Αποθήκευσέ το πριν αρχίσει ο πρώτος αγώνας, για να δεις μετά αν κέρδισε.</p>${S.nf?`<p class="sub">Το ≈ σημαίνει περίπου: σε ${S.nf===1?"μία επιλογή":S.nf+" επιλογές"} μπήκε η ${gl("fair","δίκαιη")}. Γράψε δίπλα στην καθεμία την απόδοση του πρακτορείου σου.</p>`:""}`}
     <div class="slc">${n>1?'<button type="button" class="mbtn welk" data-sl="save">Αποθήκευσε</button>':""}<button type="button" class="mbtn" data-sl="copy">Αντιγραφή</button>${navigator.share?'<button type="button" class="mbtn" data-sl="send">Στείλε</button>':""}<button type="button" class="mbtn" data-sl="clear">Άδειασε</button></div></div>`}
 const allP=()=>[...MY,...SLV.flatMap(x=>x.it)];
 // w won, l lost, u no data for a pick, p still waiting
@@ -1293,7 +1296,7 @@ function slSave(){const A=slip();if(A.length<2)return;const os=SLV.slice(),om=MY
 function slList(row){if(!SLV.length)return"";
   const D=SLV.filter(x=>/[wl]/.test(slSt(x))),W=D.filter(x=>slSt(x)==="w").length,S=D.map(x=>slSum(x.it)),
     one=x=>{const q=slSum(x.it),t=slSt(x),n=x.it.length,ok=x.it.filter(p=>p.w).length,d=x.it.reduce((a,p)=>p.date<a?p.date:a,x.it[0].date);
-      return `<details class="slv sv-${t}" data-slv="${esc(x.id)}"${slOp.has(x.id)?" open":""}><summary><span class="sls"><b>${{w:"✓ Κέρδισε",l:"✗ Χάθηκε",u:"Χωρίς στοιχεία",p:"Περιμένει"}[t]}</b><small>${esc(fmtD(d))} · βγήκαν ${ok} από ${n}</small></span>${q.dup?"":`<span class="slo"><b>${q.nf||q.ap?"≈":""}${n2(q.od)}</b><small>πιθανότητα ${pc(q.P)}</small></span>`}</summary>${PKH()}${x.it.map(p=>row(p,-1)).join("")}<div class="slc"><button type="button" class="mbtn" data-sldel="${esc(x.id)}">Σβήσε το δελτίο</button></div></details>`};
+      return `<details class="slv sv-${t}" data-slv="${esc(x.id)}"${slOp.has(x.id)?" open":""}><summary><span class="sls"><b>${{w:"✓ Κέρδισε",l:"✗ Χάθηκε",u:"Χωρίς στοιχεία",p:"Περιμένει"}[t]}</b><small>${esc(fmtD(d))} · ${t==="p"&&!x.it.some(p=>p.sc)?new Date(d).getTime()>Date.now()?`${n} επιλογές · αρχίζει ${esc(fmtT(d))}`:`${n} επιλογές · άρχισε ${esc(fmtT(d))}`:`βγήκαν ${ok} από ${n}`+(t==="p"?` · ${(w=>w===1?"μένει 1":"μένουν "+w)(x.it.filter(p=>!p.sc).length)}`:"")}</small></span>${q.dup?"":`<span class="slo"><b>${q.nf||q.ap?"≈":""}${n2(q.od)}</b><small>πιθανότητα ${pc(q.P)}</small></span>`}</summary>${PKH()}${x.it.map(p=>row(p,-1)).join("")}<div class="slc"><button type="button" class="mbtn" data-sldel="${esc(x.id)}">Σβήσε το δελτίο</button></div></details>`};
   return `<div class="tpc"><h3>Αποθηκευμένα δελτία (${SLV.length})</h3>${D.length?`<div class="myk" style="margin:6px 0 10px"><b>${W} από ${D.length}</b> <span>${D.length===1?"κέρδισε":"κέρδισαν"}${S.some(q=>q.dup)?"":` · περιμέναμε περίπου ${n1(S.reduce((a,q)=>a+q.P,0))}`}</span></div>`:""}${SLV.map(one).join("")}</div>`}
 async function slDo(a){
   if(a==="save"){slSave();return}
@@ -1302,7 +1305,7 @@ async function slDo(a){
   try{await navigator.clipboard.writeText(t);tst("Το δελτίο αντιγράφηκε")}catch(e){tst("Δεν έγινε η αντιγραφή.")}}
 $("slBar").addEventListener("click",()=>openScr("my"));
 function slBar(n){const b=$("slBar");b.hidden=!n;document.body.classList.toggle("hsl",n>0);b.innerHTML=n?`<span>Το δελτίο μου: <b>${n===1?"1 επιλογή":n+" επιλογές"}</b></span><span>Δες το ›</span>`:""}
-function slBdg(){slBar(slip().length);const b=document.querySelector('#scr [data-s="my"]'),n=slip().length;let i=b.querySelector(".bdg");if(!n){if(i)i.remove();return}if(!i){i=document.createElement("i");i.className="bdg";b.append(i)}i.textContent=n;i.setAttribute("aria-label",n===1?"1 επιλογή στο δελτίο":n+" επιλογές στο δελτίο")}
+function slBdg(){document.querySelectorAll("[data-mk]").forEach(b=>{const v=String(inMy(b.dataset.mk));if(b.getAttribute("aria-pressed")!==v)b.setAttribute("aria-pressed",v)});slBar(slip().length);const b=document.querySelector('#scr [data-s="my"]'),n=slip().length;let i=b.querySelector(".bdg");if(!n){if(i)i.remove();return}if(!i){i=document.createElement("i");i.className="bdg";b.append(i)}i.textContent=n;i.setAttribute("aria-label",n===1?"1 επιλογή στο δελτίο":n+" επιλογές στο δελτίο")}
 const KPI='<span class="kc"><svg class="i p" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg><svg class="i c" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>';
 const mkId=(k,e,x)=>`${k}|${e.id}|${pkCode(x)}`,inMy=id=>MY.some(p=>myKey(p)===id);
 const kpW=(k,e,x)=>{const id=mkId(k,e,x);return canKeep(e)?`<button type="button" class="kpw" data-mk="${esc(id)}" aria-pressed="${inMy(id)}"><span class="a">＋ Βάλε στο δελτίο</span><span class="b">✓ Μπήκε στο δελτίο</span></button>`:""};
@@ -1334,7 +1337,14 @@ async function loadMy(force){
   if(!Q.length||MYL.n)return;MYL.n=Q.length;MYL.err=false;drawMy();
   while(Q.length){const k=Q.shift();MYT[k]=now;try{const L=await load(k,true);if(L&&DATA&&DATA.k===k)DATA=L}catch(e){MYL.err=true}}
   MYL.n=0;renderToday()}
-let myUn=null;
+let myUn=null,myPd=false;
+const slFoc=()=>{const a=document.activeElement;return !!(a&&a.dataset&&a.dataset.ok&&$("tdMy").contains(a))};
+$("tdMy").addEventListener("input",e=>{const i=e.target.closest("[data-ok]");if(!i)return;const k=i.dataset.ok;odds[k]=i.value;ls.set("pf_odds",odds);
+  document.querySelectorAll("input.oin").forEach(o=>{if(o.dataset.key===k){o.value=i.value;oinVal(o)}});
+  const b=$("tdMy").querySelector(".slb");if(b)b.outerHTML=slBox(slip())});
+$("tdMy").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-ok]"))e.target.blur()});
+// a redraw that came while typing waits until the field is left
+$("tdMy").addEventListener("focusout",()=>setTimeout(()=>{if(myPd&&!slFoc()){myPd=false;drawMy()}},300));
 document.addEventListener("click",e=>{const p=e.target.closest("[data-pso]"),d=e.target.closest("[data-dso]");if(!p&&!d)return;
   if(p){UI.pso=p.dataset.pso;ls.set("pf_ui",UI);renderTop()}else{UI.dso=d.dataset.dso;ls.set("pf_ui",UI);renderToday()}
   const b=document.querySelector(p?`[data-pso="${UI.pso}"]`:`[data-dso="${UI.dso}"]`);if(b)b.focus({preventScroll:true})});
@@ -1342,9 +1352,10 @@ $("tdMy").addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.datas
 function drawMy(){
   slBdg();
   if(document.body.dataset.scr!=="my")return;
+  if(slFoc()){myPd=true;return}
   const D=MY.filter(p=>p.w!=null),ok=D.filter(p=>p.w).length,SL=slip(),A=MY.filter(p=>!p.sc&&!SL.includes(p)).sort((a,b)=>a.date<b.date?-1:1),Z=MY.filter(p=>p.sc).sort((a,b)=>a.date<b.date?1:-1);
   const row=(p,q)=>{const e=myEv(p),lv=e&&e.st==="in",lx=lv&&p.w==null?picksFor(e,STUB).find(y=>pkCode(y)===p.c):null,pw=lx?resOf(e,lx):p.w,st=p.sc?p.sc:lv?`<b class="live">● ${e.h.sc??0}‑${e.a.sc??0} ${esc(e.det||"")}</b>`:e&&e.st==="post"&&!isDone(e)?"Αναβολή":esc(fmtT(p.date));
-    return pkRow({id:p.id,k:p.k,c:p.c,t:`${esc(fmtD(p.date))} ${lv||!p.sc?st:""}`,w:pw,lb:p.lb,m:e?pkM(e):`${esc(p.h)} – ${esc(p.a)}${p.sc?` <b>${p.sc}</b>`:""}`,od:(o=>o[1]==="f"?"":`<i class="w0">απόδοση </i>${o[1]}${n2(o[0])}`)(slOd(p)),fr:p.p>0?frO(p.p):"",p:p.s||pc(p.p),b:q===-1?"":`<button type="button" class="mydel" data-mydel="${esc(myKey(p))}" aria-label="Βγάλε την: ${esc(p.lb)}">×</button>`})};
+    return pkRow({id:p.id,k:p.k,c:p.c,t:`${esc(fmtD(p.date))} ${lv||!p.sc?st:""}`,w:pw,lb:p.lb,m:e?pkM(e):`${esc(p.h)} – ${esc(p.a)}${p.sc?` <b>${p.sc}</b>`:""}`,od:(o=>o[1]==="f"?"":`<i class="w0">απόδοση </i>${o[1]}${n2(o[0])}`)(slOd(p)),oi:!p.so&&SL.includes(p)?slIn2(p):"",fr:p.p>0?frO(p.p):"",p:p.s||pc(p.p),b:q===-1?"":`<button type="button" class="mydel" data-mydel="${esc(myKey(p))}" aria-label="Βγάλε την: ${esc(p.lb)}">×</button>`})};
   $("tdMy").innerHTML=(myUn?`<div class="msg">${myUn.m||`Βγήκε: ${esc(myUn.p.lb)}.`} <button type="button" class="mbtn" data-myun>Αναίρεση</button></div>`:"")+
     (MYL.n?'<div class="msg">Φέρνω τα αποτελέσματα…</div>':MYL.err?'<div class="msg">⚠ Κάποια αποτελέσματα δεν φορτώθηκαν. Έλεγξε το internet και πάτα ⋯ → Ανανέωση.</div>':"")+
     (MY.length||SLV.length?      (SL.length?`<div class="tpc"><h3>Το δελτίο μου (${SL.length})</h3>${PKH()}${SL.map(row).join("")}${slBox(SL)}</div>`:"")+slList(row)+
