@@ -108,10 +108,10 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 6px;text-align:righ
 .card{background:var(--bg);width:100%;height:100%;overflow:auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
 @media(min-width:700px){.dlg{padding:20px}.card{max-width:520px;height:auto;max-height:94vh;border:1px solid #303239;border-radius:18px;padding:0 22px 24px}}
 .cbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;background:var(--bg);margin:0 -4px;padding:max(8px,env(safe-area-inset-top)) 4px 8px}.cbar h3{flex:1;display:flex;align-items:center;gap:10px;font-size:19px}.cbar h3 img:not(.fl){width:30px;height:30px;object-fit:contain}.close{background:none;border:0;color:var(--mut);font-size:28px;line-height:1;width:44px;height:44px;flex:none}
-.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;text-align:center;padding:8px 0 16px;align-items:start}.tn{display:grid;justify-items:center;gap:3px;font-weight:700;font-size:16.5px;line-height:1.2;overflow-wrap:anywhere}.tn img{width:46px;height:46px;object-fit:contain;margin-bottom:4px}.tn small{font-weight:400;font-size:14px;color:var(--mut)}.tn .fvb{min-height:36px;margin:-4px 0}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;text-align:center;padding:8px 0 16px;align-items:start}.tn{container-type:inline-size;display:grid;justify-items:center;gap:3px;font-weight:700;font-size:16.5px;line-height:1.2;overflow-wrap:anywhere}.tn img{width:46px;height:46px;object-fit:contain;margin-bottom:4px}.tn small{font-weight:400;font-size:14px;color:var(--mut)}.tn .fvb{min-height:36px;margin:-4px 0}
 .vs .mid{max-width:96px;font-size:25px;font-weight:700;padding-top:12px;line-height:1.2}.vs .mid small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
 .form{display:inline-flex;gap:3px}.form i{font:700 11px/17px var(--ff);width:17px;text-align:center;border-radius:4px;color:#0e0f11}.form .W{background:var(--win)}.form .D{background:#9aa0aa}.form .L{background:var(--loss)}
-.say{display:block;font-size:15px;line-height:1.3;margin:1px 0 5px}.alt{margin:8px 2px 0;font-size:14px;color:var(--mut)}.alt b{color:var(--ink)}.hero{display:grid;grid-template-columns:auto minmax(0,1fr) 36px;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:14px 12px 14px 16px}.hero>b{font-size:36px;color:var(--pitch);line-height:1}.hero strong{display:block;font-size:18px;line-height:1.25}.hero small{display:block;color:var(--mut);font-size:14px}.hero small b{color:var(--ink)}
+.hwl{margin:4px 0 14px;padding-left:20px}.hwl li{margin:0 0 10px;line-height:1.45}.fnt{margin:8px 0 4px}.say{display:block;font-size:15px;line-height:1.3;margin:1px 0 5px}.alt{margin:8px 2px 0;font-size:14px;color:var(--mut)}.alt b{color:var(--ink)}.hero{display:grid;grid-template-columns:auto minmax(0,1fr) 36px;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:14px 12px 14px 16px}.hero>b{font-size:36px;color:var(--pitch);line-height:1}.hero strong{display:block;font-size:18px;line-height:1.25}.hero small{display:block;color:var(--mut);font-size:14px}.hero small b{color:var(--ink)}
 .hw .mo{display:none}.hw{margin:3px 0}
 .why{color:var(--mut);font-size:14px;padding:6px 0}.why b{color:var(--ink);font-weight:600}.why .wh{display:block}.wl{display:block}.mo{font-style:normal}.wlo{color:var(--acc)}
 h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
@@ -155,7 +155,7 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 @media(min-width:1260px){
  .pkh,.pk,.pk.no{display:grid;grid-template-columns:76px minmax(120px,1.05fr) minmax(0,1.75fr) 78px 62px 34px;grid-template-areas:none;gap:10px;margin:0 calc(-1*var(--px));padding:0 14px 0 var(--px)}
  .pkh{color:var(--mut);font-size:14px;padding-top:4px;padding-bottom:6px;border-bottom:1px solid var(--line)}.pkh :nth-child(n+4){text-align:right}
- .pk{min-height:52px}.pk>*,.pk .kp,.pk .mydel{grid-area:auto}.pk>.pt{order:0}.pl{font-size:15px;line-height:1.25}.pmt{font-size:15px;line-height:1.35}.pmt img{display:inline-block;width:20px;height:20px;object-fit:contain;vertical-align:-5px;margin-right:7px}.pt{font-size:15px;line-height:1.25}.pt small{display:block;font-size:13px}.pt small::before{content:""}.pk .po,.pk.no .po{display:block;font-size:15px}.po .w0{display:none}.po{color:var(--ink)}.po .fr{color:var(--mut)}.po .fr small{display:block;font-size:12.5px;line-height:1.1}.pp{font-size:20px}
+ .pk{min-height:52px}.pk>*,.pk .kp,.pk .mydel{grid-area:auto}.pk>.pt{order:0}.pl{font-size:15px;line-height:1.25}.pmt{font-size:15px;line-height:1.35}.pmt img{display:inline-block;width:20px;height:20px;object-fit:contain;vertical-align:-5px;margin-right:7px}.pt{font-size:15px;line-height:1.25}.pt small{display:block;font-size:13px}.pt small::before{content:""}.pk .po,.pk.no .po{display:block;font-size:15px}.po .w0{display:none}.po{color:var(--ink)}.po .fo{color:var(--mut)}.po .fo small{display:block;font-size:12.5px;line-height:1.1}.pp{font-size:20px}
  .fold[open] :is(.pk,.pk.no,.pkh){margin:0;padding-left:0;padding-right:0}
 }
 @media(min-width:1400px){.app{grid-template-columns:208px minmax(0,1fr) 384px}}
@@ -225,10 +225,15 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 </section>
 </main>
 <footer class="ft"><p>Μόνο για ενημέρωση, 21+. Οι προβλέψεις είναι εκτιμήσεις και χάνουν συχνά. Παίξε υπεύθυνα.</p></footer>
-<div id="abtT" hidden><p><strong>Πηγή:</strong> ESPN (δωρεάν, χωρίς κλειδί). Τα στοιχεία κρατιούνται για 30 λεπτά· πάτα ⋯ → Ανανέωση για φρέσκα. Την πρώτη φορά σε κάθε πρωτάθλημα κατεβαίνει όλη η σεζόν (μερικά δευτερόλεπτα)· οι μήνες που έχουν τελειώσει φυλάγονται και δεν ξανακατεβαίνουν.</p>
+<div id="abtT" hidden><ul class="hwl"><li><strong>Από πού:</strong> αποτελέσματα, κόρνερ και κάρτες όλης της σεζόν, από το ESPN.</li>
+    <li><strong>Τι μετράει:</strong> πόσα γκολ βάζει και πόσα δέχεται κάθε ομάδα, εντός και εκτός, και πόσο δυνατοί ήταν οι αντίπαλοι. Οι πρόσφατοι αγώνες μετράνε περισσότερο.</li>
+    <li><strong>Αποδόσεις:</strong> όπου υπάρχουν αποδόσεις πρακτορείου, μπαίνουν κατά το μισό στην πρόβλεψη.</li>
+    <li><strong>Πόσο πέφτει μέσα:</strong> στις δοκιμές στη σεζόν 2026-27, από τις επιλογές με 70% και πάνω βγήκαν περίπου 8 στις 10, όσες περίπου περίμενε. Για κάθε λίστα το βλέπεις στο «Πόσο έπεσαν μέσα».</li>
+    <li><strong>Τι δεν ξέρει:</strong> τραυματισμούς, τιμωρίες, καιρό και κίνητρο.</li></ul>
+    <details class="fold"><summary>Τεχνικές λεπτομέρειες</summary><p><strong>Πηγή:</strong> ESPN (δωρεάν, χωρίς κλειδί). Τα στοιχεία κρατιούνται για 30 λεπτά· πάτα ⋯ → Ανανέωση για φρέσκα. Την πρώτη φορά σε κάθε πρωτάθλημα κατεβαίνει όλη η σεζόν (μερικά δευτερόλεπτα)· οι μήνες που έχουν τελειώσει φυλάγονται και δεν ξανακατεβαίνουν.</p>
     <p><strong>Κάρτες:</strong> κίτρινες + κόκκινες (η δεύτερη κίτρινη μετράει όπως την καταγράφει η πηγή). <strong>Πρόβλεψη κόρνερ/καρτών:</strong> ίδιο μοντέλο με τα γκολ (τι κάνει η ομάδα, τι δέχεται ο αντίπαλος, εντός/εκτός), με αρνητική διωνυμική κατανομή που ταιριάζει καλύτερα στα κόρνερ και τις κάρτες. Η πηγή δεν είναι επίσημη υπηρεσία, οπότε κάποια μέρα μπορεί να αλλάξει.</p>
     <p><strong>Μοντέλο (v6):</strong> δύναμη επίθεσης και άμυνας κάθε ομάδας από όλους τους αγώνες της σεζόν, με διόρθωση για τη δυσκολία των αντιπάλων· οι πρόσφατοι αγώνες μετράνε περισσότερο (μισή βαρύτητα κάθε 90 ημέρες), οι ομάδες με λίγους αγώνες «τραβιούνται» προς τον μέσο όρο, πλεονέκτημα έδρας. Γκολ με Poisson + διόρθωση Dixon‑Coles. Όπου υπάρχουν αποδόσεις, η τελική πιθανότητα 1‑Χ‑2 (και Over/Under στη γραμμή του πρακτορείου) είναι ο μέσος όρος μοντέλου και αγοράς. Ρυθμίστηκε σε 502 αγώνες της σεζόν με πρόβλεψη μόνο από τα προηγούμενα. Είναι εκτίμηση, όχι εγγύηση.</p>
-    <p><strong>Αξία:</strong> πιθανότητα × απόδοση − 1. Θετικό = η απόδοση πληρώνει παραπάνω απ' όσο «αξίζει» κατά το μοντέλο. Τα πρακτορεία έχουν περιθώριο κέρδους, άρα ακόμα κι όταν υπάρχει αξία, χάνεις πολλές φορές πριν φανεί.</p></div><ul id="news" hidden></ul>
+    <p><strong>Αξία:</strong> πιθανότητα × απόδοση − 1. Θετικό = η απόδοση πληρώνει παραπάνω απ' όσο «αξίζει» κατά το μοντέλο. Τα πρακτορεία έχουν περιθώριο κέρδους, άρα ακόμα κι όταν υπάρχει αξία, χάνεις πολλές φορές πριν φανεί.</p></details></div><ul id="news" hidden></ul>
 </div>
 <aside id="pan" class="pan" aria-label="Ανάλυση"><p class="empty">Πάτα έναν αγώνα για να δεις την ανάλυσή του.</p></aside>
 </div>
@@ -237,8 +242,9 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 
 <script>
 {
-const VERSION=37;
+const VERSION=38;
 const NEWS=[
+ [38,"Πιο μαζεμένη λίστα «Απόδοση 1,40–1,70» στο κινητό, με εξήγηση για τη δίκαιη απόδοση στην αρχή. Τα μεγάλα ονόματα ομάδων δεν κόβονται στη μέση. Το «Πώς βγαίνουν τα νούμερα» ξεκινά με απλά λόγια."],
  [37,"Η ανάλυση εξηγεί με απλά λόγια τι σημαίνει κάθε επιλογή. Το «Όλες οι επόμενες» φορτώνει μόνο του όλα τα πρωταθλήματα. Πράσινο μόνο όπου η τιμή είναι πραγματικά καλύτερη για την ομάδα. Η αναζήτηση δείχνει κάθε ομάδα μία φορά."],
  [36,"Η ανάλυση δείχνει πρώτη την επιλογή που πάτησες. Αν ο αγώνας έχει άλλη πιο πιθανή, τη γράφει από κάτω."],
  [35,"Οι κάρτες είναι κλειστές στην αρχή (⚠), γιατί έπεφταν μέσα λιγότερο απ' όσο λέγαμε. Ανοίγουν από τα Φίλτρα. Όταν ξεκινήσουν όλοι οι σημερινοί αγώνες, ανοίγει στην επόμενη μέρα. Οι αγώνες που ξεκίνησαν δείχνουν ίδια νούμερα σε όλες τις συσκευές."],
@@ -665,7 +671,7 @@ let TPN=30,TPK="",DVT="";
 const lgS=k=>{const c=ctrOf(k),i=c[2].findIndex(l=>l[0]===k);return c[0]==="uefa"?c[2][i][1]:c[1]+(i?" "+["","Β΄","Γ΄"][i]:"")};
 const mkW=w=>w==null?"":w?'<i class="ok">✓</i> ':'<i class="ko">✗</i> ';
 const PKH=o=>`<div class="pkh" aria-hidden="true"><span>Ώρα</span><span>Επιλογή</span><span>Αγώνας</span><span>${o||"Απόδοση"}</span><span>Πιθαν.</span><span></span></div>`;
-const frO=p=>`<i class="fr"><small>δίκαιη</small> ${n2(1/p)}</i>`;
+const frO=p=>`<i class="fo"><small>δίκαιη</small> ${n2(1/p)}</i>`;
 const pkRow=r=>`<div class="pk${r.od?"":" no"}" tabindex="0" role="button" data-e="${esc(r.id)}" data-k="${esc(r.k)}" data-p="${esc(r.c||"")}"><span class="pt">${r.t}<small>${esc(lgS(r.k))}</small></span><span class="pl">${mkW(r.w)}${esc(r.lb)}</span><span class="pmt">${r.m}</span><span class="po">${r.od||r.fr||"–"}</span><b class="pp">${r.p}</b>${r.b||"<span></span>"}</div>`;
 const pkM=e=>`${logo(e.h.logo)}${esc(e.h.nm)} – ${logo(e.a.logo)}${esc(e.a.nm)}${isDone(e)?` <b>${e.h.sc}‑${e.a.sc}</b>`:""}`;
 // what the row says about odds: the bookmaker's, or the fair ones when the list is about odds
@@ -722,11 +728,12 @@ function renderTop(){
     (!tr.n?'<p class="sub">Δεν υπάρχουν ακόμα στοιχεία.</p>':`<div class="trk"><p class="sub">Ως τώρα, με αυτά τα φίλτρα: ${g2(tr)}.</p><table><thead><tr><th class="t">Κατηγορία</th><th>Επιλογές</th><th>Κέρδισαν</th><th>Περίμενε</th></tr></thead><tbody>${MK_G.filter(([g])=>tr.g[g]).map(([g,n])=>{const v=tr.g[g];return `<tr><td class="t">${n}</td><td>${v.n}</td><td>${pc(v.w/v.n)}</td><td>${pc(v.ep/v.n)}</td></tr>`}).join("")}</tbody></table>
       <small class="sub" style="display:block">Μέτρηση σε παλιότερες αγωνιστικές (από την 4η), με πρόβλεψη μόνο από όσα ήξερε το μοντέλο πριν από κάθε αγωνιστική. Αν το «κέρδισαν» είναι σταθερά κάτω από το «περίμενε», το μοντέλο είναι υπεραισιόδοξο σε αυτή την κατηγορία.</small></div>`);
   const ld=TP.all&&TP.day!=="all"&&dayLoad(TP.day),D0=TP.all&&TP.day!=="all";
-  $("tpTbl").innerHTML=shown.length?PKH(OM?"Απόδοση":"")+shown.map(r=>{let hd="";if(dh&&isDone(r.e)){dh=false;hd=`<div class="rsh" id="tpRes">Έπεσαν μέσα ${dw} από ${dn.length}</div>`}return hd+pkOf(r,!D0,OM)}).join("")+(left?`<div class="mor"><button type="button" class="mbtn" data-more>Δείξε κι άλλες (${left})</button></div>`:"")
+  const PB=OM&&!past&&shown.some(r=>!bkOf(r.e,r.x));
+  $("tpTbl").innerHTML=shown.length?(PB?`<p class="sub fnt">${gl("fair","Δίκαιη")} = δικός μας υπολογισμός. Δες τι δίνει το πρακτορείο σου.</p>`:"")+PKH(OM?"Απόδοση":"")+shown.map(r=>{let hd="";if(dh&&isDone(r.e)){dh=false;hd=`<div class="rsh" id="tpRes">Έπεσαν μέσα ${dw} από ${dn.length}</div>`}return hd+pkOf(r,!D0,OM)}).join("")+(left?`<div class="mor"><button type="button" class="mbtn" data-more>Δείξε κι άλλες (${left})</button></div>`:"")
     :ld?"":D0&&!dayItems(TP.day).length?noDay(TP.day):`<div class="msg">${!TP.all&&DATA&&(r=>r&&fewData(DATA,r))(roundsOf(DATA)[TP.round])?"Αρχή της σεζόν: θα βγάλει επιλογές όταν κάθε ομάδα έχει περίπου 3 αγώνες.":"Καμία επιλογή εδώ. Δες άλλη μέρα ή άλλαξε τα φίλτρα."}</div>`;
   const IT=TP.day===0&&TP.all?dayItems(0):[];
   $("tdNx").innerHTML=IT.length&&!ld&&!IT.some(x=>x.e.st==="pre")?`<div class="nxt"><span>Οι σημερινοί αγώνες έχουν ξεκινήσει.</span><button type="button" class="mbtn" data-near="1">Δες τους ${dayItems(1).length?"αυριανούς":"επόμενους"}</button></div>`:AD&&TP.all&&TP.day===AD?`<div class="nxt"><span>${dayItems(0).length?"Οι σημερινοί αγώνες έχουν ξεκινήσει.":"Σήμερα δεν έχει αγώνες."} Βλέπεις τους ${AD===1?"αυριανούς":"επόμενους"}.</span>${dayItems(0).length?'<button type="button" class="mbtn" data-td0>Δες τους σημερινούς</button>':""}</div>`:"";
-  $("tpHint").innerHTML=shown.length?(OM||WD.matches?`${gl("fair","Δίκαιη")} = υπολογισμένη από εμάς. Δες τι δίνει το δικό σου πρακτορείο.`:"")+` ${gl("dk","Απόδοση")} = του DraftKings, όπου υπάρχει (≈ υπολογισμένη από το 1‑Χ‑2).`:"";
+  $("tpHint").innerHTML=shown.length?(!PB&&(OM||WD.matches)?`${gl("fair","Δίκαιη")} = υπολογισμένη από εμάς. Δες τι δίνει το δικό σου πρακτορείο.`:"")+` ${gl("dk","Απόδοση")} = του DraftKings, όπου υπάρχει (≈ υπολογισμένη από το 1‑Χ‑2).`:"";
   drawWel();autoPan();
   $("tpSub").textContent=(OM?`Επιλογές με δίκαιη απόδοση ${on2(TP.omin)}–${on2(TP.omax)} (πιθανότητα ${pc(1/TP.omax)}–${pc(1/TP.omin)}). Όσες πληρώνουν εκτός ορίων στο πρακτορείο (DK) βγαίνουν. `:"")+(TP.all?(TP.day==="all"?"Ό,τι μένει από την τρέχουσα αγωνιστική κάθε πρωταθλήματος, μαζί με την επόμενη όταν έχει παιχτεί η μισή.":""):past?rows.some(r=>!isDone(r.e))?"Η αγωνιστική παίζεται ακόμα: ✓ και ✗ μπαίνουν μόλις κριθεί κάθε επιλογή.":"Παιγμένη αγωνιστική: δες τι προέβλεπε το μοντέλο και τι βγήκε.":"");
 }
@@ -939,6 +946,7 @@ function liveCard(){const c=MCD(),M=c.querySelector(".vs .mid");if(!M||(!WD.matc
   // started or finished meanwhile: draw it all again, at the same place
   if(c.dataset.st!==st){const y=c.scrollTop,ln=c.querySelector(".lin"),op=ln&&ln.open;openMatch(e.id,c.dataset.k,c.dataset.p);if(op)c.querySelector(".lin").open=true;c.scrollTop=y;if(!c.contains(document.activeElement))$("cls").focus({preventScroll:true})}
   else{const h=midH(e);if(M.innerHTML!==h)M.innerHTML=h}}
+const nmSz=n=>` style="font-size:max(9px,min(16.5px,100cqi/${(Math.max(...String(n).split(/[\s\/-]+/).map(x=>x.length))*.67).toFixed(2)}))"`;
 function openMatch(eid,k,pcd){
   const L=k?lg(k):DATA;if(!L)return;const e=L.ev.find(x=>x.id===eid);if(!e)return;
   const T={};L.st.forEach((t,i)=>T[t.id]=Object.assign({pos:i+1},t));
@@ -947,7 +955,7 @@ function openMatch(eid,k,pcd){
   // the model only sees matches played before this one
   const m=predict(fitOf(L,e),e.h.id,e.a.id,oOf(e));
   const th=T[e.h.id],ta=T[e.a.id];
-  const tn=(s,t)=>`<div class="tn">${s.logo?`<img src="${esc(s.logo)}" alt="">`:""}<span>${esc(s.nm)}</span><small>${t?`${t.pos}η · ${t.pts} β.`:""}</small>${formHtml(s.form)}${favB(s.id,L.k,s.nm,true)}</div>`;
+  const tn=(s,t)=>`<div class="tn">${s.logo?`<img src="${esc(s.logo)}" alt="">`:""}<span${nmSz(s.nm)}>${esc(s.nm)}</span><small>${t?`${t.pos}η · ${t.pts} β.`:""}</small>${formHtml(s.form)}${favB(s.id,L.k,s.nm,true)}</div>`;
   const mid=midH(e);
   let actual="";
   if(isDone(e)){
