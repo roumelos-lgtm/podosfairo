@@ -250,9 +250,9 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 
 <script>
 {
-const VERSION=54;
+const VERSION=55;
 const NEWS=[
- [54,"Βάζεις επιλογές στο δελτίο και όσο παίζεται ο αγώνας, με το ποσοστό της στιγμής. Η κάρτα του αγώνα χωρίζεται πια σε Νικητή, Γκολ, Κόρνερ και Κάρτες."],
+ [55,"Βάζεις επιλογές στο δελτίο και όσο παίζεται ο αγώνας: νικητή, γκολ, κόρνερ και κάρτες, με το ποσοστό της στιγμής."],
 ];
 const LEAGUES=[["gre.1","Super League"],["eng.1","Premier League"],["esp.1","La Liga"],["ita.1","Serie A"],["ger.1","Bundesliga"],["fra.1","Ligue 1"],["uefa.champions","Champions League"],["uefa.europa","Europa League"],["uefa.europa.conf","Conference League"],["eng.2","Championship"],["ned.1","Ολλανδία"],["por.1","Πορτογαλία"],["tur.1","Τουρκία"],["bel.1","Βέλγιο"],["sco.1","Σκωτία"],["den.1","Δανία"],["esp.2","Ισπανία Β΄"],["ita.2","Ιταλία Β΄"],["ger.2","Γερμανία Β΄"],["fra.2","Γαλλία Β΄"],["eng.3","Αγγλία Γ΄"],["bra.1","Βραζιλία"],["arg.1","Αργεντινή"],["mex.1","Μεξικό"],["ksa.1","Σ. Αραβία"]];
 // countries: [flag, name, [[league, short name]...]]
@@ -601,9 +601,12 @@ const resOf=(e,x)=>{if(isDone(e))return x.win(e);if(e.st!=="in"||e.h.sc==null)re
   return w===true&&/Over |^G\/G|^Βάζει/.test(x.lb)?true:w===false&&/Under |^No G/.test(x.lb)?false:null};
 // chance of a pick during the match: goals still expected in the time left, on top of the score. Measured on 3.504
 // matches at 15', 30', 45', 60', 75' and 85': what is said to happen 65% of the time happened 65%
-const LVT=[[0,1],[15,.87],[30,.731],[45,.558],[60,.393],[75,.231],[85,.12],[89,.079],[90,.059]],LVX=[.059,.049,.038,.028,.021,.012,.007,.004];
-function leftOf(det){if(det==="Ημίχρ.")return .558;const m=String(det||"").match(/^(\d+)'(?:\+(\d+))?/);if(!m)return null;const t=+m[1],x=m[2]?+m[2]:0;
-  if(t>90)return null;if(t===90)return LVX[Math.min(x,7)];if(x)return .558;
+const LVG=[[0,1],[15,.87],[30,.731],[45,.558],[60,.393],[75,.231],[85,.12],[89,.079],[90,.059]],LVGX=[.059,.049,.038,.028,.021,.012,.007,.004];
+// the same for corners (882 matches) and cards (3.512 matches)
+const LVC=[[0,1],[15,.86],[30,.714],[45,.535],[60,.373],[75,.211],[85,.109],[89,.072],[90,.058]],LVCX=[.058,.045,.032,.021,.012,.007,.004,.002],
+  LVK=[[0,1],[15,.946],[30,.84],[45,.651],[60,.507],[75,.331],[85,.197],[89,.138],[90,.119]],LVKX=[.117,.098,.079,.06,.041,.025,.015,.009];
+function leftOf(det,LVT=LVG,LVX=LVGX){const HT=LVT.find(x=>x[0]===45)[1];if(det==="Ημίχρ.")return HT;const m=String(det||"").match(/^(\d+)'(?:\+(\d+))?/);if(!m)return null;const t=+m[1],x=m[2]?+m[2]:0;
+  if(t>90)return null;if(t===90)return LVX[Math.min(x,7)];if(x)return HT;
   for(let i=1;i<LVT.length;i++)if(t<=LVT[i][0]){const[a,p]=LVT[i-1],[b,q]=LVT[i];return p+(q-p)*(t-a)/(b-a)}return null}
 function liveState(lh,la,h,a){const P=l=>{const r=[Math.exp(-l)];for(let i=1;i<=12;i++)r.push(r[i-1]*l/i);return r},X=P(lh),Y=P(la),o={p1:0,px:0,p2:0,gg:0,sh:0,sa:0,go:{1.5:0,2.5:0,3.5:0,4.5:0}};let s=0;
   for(let i=0;i<13;i++)for(let j=0;j<13;j++){const p=X[i]*Y[j],H=h+i,A=a+j;s+=p;if(H>A)o.p1+=p;else if(H<A)o.p2+=p;else o.px+=p;if(H&&A)o.gg+=p;if(H)o.sh+=p;if(A)o.sa+=p;for(const l in o.go)if(H+A>l)o.go[l]+=p}
@@ -614,9 +617,13 @@ function liveRates(p){let T=p.lh+p.la,D=p.lh-p.la;for(let n=0;n<25;n++){T=Math.m
 const liveVal=(x,o)=>{if(x.g==="tg")return x.sd==="h"?o.sh:o.sa;const l=x.lb.match(/^(Over|Under) (\d+\.5) γκολ/),t=x.lb.split(" ")[0];if(l)return l[1]==="Over"?o.go[l[2]]:1-o.go[l[2]];
   return{"1":o.p1,"Χ":o.px,"2":o.p2,"1Χ":o.p1+o.px,"Χ2":o.px+o.p2,"12":o.p1+o.p2,"G/G":o.gg,"No":1-o.gg}[t]};
 const LVM={};
-function livePr(L,e,x){if(!L||e.st!=="in"||isDone(e)||e.h.sc==null||!x||x.g==="co"||x.g==="ca")return null;const r=resOf(e,x);if(r!=null)return r?1:0;
+function livePr(L,e,x){if(!L||e.st!=="in"||isDone(e)||e.h.sc==null||!x)return null;const r=resOf(e,x);if(r!=null)return r?1:0;
   const s=leftOf(e.det);if(s==null)return null;const o0=oOf(e),K=e.id+"|"+(o0?[o0.h,o0.d,o0.a,o0.tl,o0.to]:"");let B=LVM[K];
   if(!B){const p=predict(fitOf(L,e),e.h.id,e.a.id,o0),r=liveRates(p);B=LVM[K]={p,r,f:liveState(r[0],r[1],0,0)}}
+  if(x.g==="co"||x.g==="ca"){const M=x.g==="co"?B.p.c:B.p.k,l=x.lb.match(/^(Over|Under) (\d+)\.5/),n=x.g==="co"?(e.h.cor==null||e.a.cor==null?null:e.h.cor+e.a.cor):cardsOf(e.h)+cardsOf(e.a);
+    if(!M||!l||n==null||!(M.over[l[2]+".5"]>=0))return null;const w=x.g==="co"?leftOf(e.det,LVC,LVCX):leftOf(e.det,LVK,LVKX),more=(m,k)=>{let t=Math.exp(-m),c=t;for(let i=1;i<=k;i++){t*=m/i;c+=t}return 1-c},
+      ql=v=>{v=Math.min(.995,Math.max(.005,v));return Math.log(v/(1-v))},v=1/(1+Math.exp(-ql(more(M.lam*w,+l[2]-n))-(ql(M.over[l[2]+".5"])-ql(more(M.lam,+l[2])))*w));
+    return Math.min(.99,Math.max(.01,l[1]==="Over"?v:1-v))}
   let[lh,la]=B.r.map(v=>v*s);for(let i=0;i<(e.h.rc||0);i++){lh*=.65;la*=1.35}for(let i=0;i<(e.a.rc||0);i++){la*=.65;lh*=1.35}
   const cl=v=>Math.min(.999,Math.max(.001,v)),lo=v=>Math.log(cl(v)/(1-cl(v))),q=liveVal(x,liveState(lh,la,e.h.sc,e.a.sc)),f=liveVal(x,B.f),b=x.g==="tg"?f:liveVal(x,B.p);if(![q,b,f].every(v=>v>=0))return null;
   return Math.min(.99,Math.max(.01,1/(1+Math.exp(-lo(q)-(lo(b)-lo(f))*s))))}
@@ -991,18 +998,18 @@ const lvSg=e=>JSON.stringify([e.h,e.a].map(t=>[t.sc,t.cor,t.yc,t.rc]));
 function tabsH(L,e,m,pkA){
   const mxI=[m.p1,m.px,m.p2].findIndex(p=>p>=MINP),pk=pkA.filter(x=>x.p>=MINP),LV=e.st==="in"&&!isDone(e)&&livePr(L,e,{g:"res",lb:"1 ·",win:()=>null})!=null;
   // during the match: the chance right now, without what is already settled or almost certain
-  const now=x=>{const q=x.g==="co"||x.g==="ca"||resOf(e,x)!=null?null:livePr(L,e,x);return q!=null&&q>=MINP&&q<.965?{...x,p:q,s:null,q:true,was:x.p}:null};
+  const now=x=>{const q=resOf(e,x)!=null?null:livePr(L,e,x);return q!=null&&q>=MINP&&q<.965?{...x,p:q,s:null,q:true,was:x.p}:null};
   // one subject at a time: tap a pick to see how often it happened
   const exp=(w,o)=>o?`<p class="tbx">Περιμένουμε περίπου <b>${n1(o.lam)}</b> ${w}<br>${esc(e.h.nm)} ${n1(o.lh)} · ${esc(e.a.nm)} ${n1(o.la)}</p>`:"";
   const oRow=x=>{const y=whyTxt(L,e,x),u=x.q?0:usu(x,L.k),b=x.q?null:bkOf(e,x),t=e.st==="in"&&!isDone(e)?liveTx(e,x):"";
     return `<div class="op" data-op="${esc(pkCode(x))}"><details name="op"><summary><span>${mkW(resOf(e,x))}${esc(x.lb)}<small>${esc(t||sayOf(e,x)||(x.g==="res"?"στα 90 λεπτά":""))}</small></span><b>${x.s||pc(x.p)}</b></summary><div class="opw">${y?`Στους αγώνες της σεζόν βγήκε:${y}`:""}<span class="wl">${x.q?`Πριν τον αγώνα <b>${pc(x.was)}</b> · `:""}${u?`Συνήθως σε αυτή τη διοργάνωση <b>${pc(u)}</b> · `:""}${b?`απόδοση <b>${b[1]?"≈":""}${n2(b[0])}</b> · `:""}δίκαιη <b>${n2(1/x.p)}</b></span></div></details>${kpB(L.k,e,x)}</div>`};
   const TB=[["win","Νικητής",["res","dc"]],["gl","Γκολ",["gl","gg","tg"]],["co","Κόρνερ",["co"]],["ca","Κάρτες",["ca"]]],tb=TB.some(t=>t[0]===UI.mt)?UI.mt:"win";
   const ptx=p3([m.p1,m.px,m.p2]);return `<div class="mtb" role="group" aria-label="Κατηγορία επιλογών">${TB.map(([k2,n])=>`<button type="button" data-mt="${k2}" aria-pressed="${tb===k2}">${n}</button>`).join("")}</div>
-  ${TB.map(([k2,n,G])=>{const R=G.flatMap(g=>{const r=LV&&(k2==="win"||k2==="gl")?pkA.filter(x=>x.g===g).map(now).filter(Boolean):pk.filter(x=>x.g===g);return [...r.filter(x=>!/^Under/.test(x.lb)),...r.filter(x=>/^Under/.test(x.lb))]});
-    const hd=LV?(k2==="win"||k2==="gl"?'<p class="tbx">Ποσοστά αυτής της στιγμής. Αλλάζουν με το σκορ και το λεπτό.</p>':'<p class="tbx">Ποσοστά πριν τον αγώνα. Για κόρνερ και κάρτες δεν έχουμε ζωντανά, γι\' αυτό δεν μπαίνουν τώρα στο δελτίο.</p>'):k2==="win"?`<div class="pb">${[m.p1,m.px,m.p2].map((p,j)=>`<i class="${j===mxI?"mx":""}" style="width:${p*100}%"></i>`).join("")}</div>
+  ${TB.map(([k2,n,G])=>{const R=G.flatMap(g=>{const r=LV?pkA.filter(x=>x.g===g).map(now).filter(Boolean):pk.filter(x=>x.g===g);return [...r.filter(x=>!/^Under/.test(x.lb)),...r.filter(x=>/^Under/.test(x.lb))]});
+    const hd=LV?`<p class="tbx">${k2==="co"&&e.h.cor!=null&&e.a.cor!=null?`Ως τώρα <b>${e.h.cor+e.a.cor}</b> κόρνερ. `:k2==="ca"?`Ως τώρα <b>${cardsOf(e.h)+cardsOf(e.a)}</b> ${cardsOf(e.h)+cardsOf(e.a)===1?"κάρτα":"κάρτες"}. `:""}Τα ποσοστά είναι της στιγμής και αλλάζουν κάθε λεπτό.</p>`:k2==="win"?`<div class="pb">${[m.p1,m.px,m.p2].map((p,j)=>`<i class="${j===mxI?"mx":""}" style="width:${p*100}%"></i>`).join("")}</div>
   <div class="pbl"><span class="${mxI===0?"mx":""}">${esc(e.h.nm)} ${ptx[0]}</span><span class="${mxI===1?"mx":""}">Χ ${ptx[1]}</span><span class="${mxI===2?"mx":""}" style="text-align:right">${esc(e.a.nm)} ${ptx[2]}</span></div>`
       :k2==="gl"?exp("γκολ",{lam:m.lh+m.la,lh:m.lh,la:m.la}):k2==="co"?exp("κόρνερ",m.c):exp("κάρτες",m.k);
-    const no=k2==="co"&&!m.c||k2==="ca"&&!m.k?"Δεν υπάρχουν αρκετά στοιχεία.":LV&&(k2==="win"||k2==="gl")?"Καμία ανοιχτή επιλογή δεν είναι τώρα από 60% έως 96%.":"Καμία επιλογή δεν φτάνει το 60%.";
+    const no=k2==="co"&&!m.c||k2==="ca"&&!m.k?"Δεν υπάρχουν αρκετά στοιχεία.":LV?"Καμία ανοιχτή επιλογή δεν είναι τώρα από 60% έως 96%.":"Καμία επιλογή δεν φτάνει το 60%.";
     return `<div class="mtp" data-mtp="${k2}"${tb===k2?"":" hidden"}>${hd}${R.length?R.map(oRow).join(""):`<p class="sub">${no}</p>`}</div>`}).join("")}`;}
 function openMatch(eid,k,pcd){
   const L=k?lg(k):DATA;if(!L)return;const e=L.ev.find(x=>x.id===eid);if(!e)return;
@@ -1378,7 +1385,7 @@ function togMy(id){const i=MY.findIndex(p=>myKey(p)===id),old=MY.slice();
   if(i>=0)MY.splice(i,1);
   else{const [k,eid,...r]=id.split("|"),c=r.join("|"),L=lg(k),e=L&&L.ev.find(x=>x.id===eid);if(!e)return;
     const x=picksFor(e,predict(fitOf(L,e),e.h.id,e.a.id,oOf(e)),true).find(y=>pkCode(y)===c);if(!x)return;const live=!canKeep(e);
-    if(live&&!canLive(k,e,x)){tst(e.st!=="in"||isDone(e)?"Ο αγώνας δεν παίζεται τώρα: δεν μπαίνει.":resOf(e,x)!=null?"Έχει ήδη κριθεί: δεν μπαίνει.":x.g==="co"||x.g==="ca"?"Κόρνερ και κάρτες δεν μπαίνουν όσο παίζεται ο αγώνας.":"Έπεσε κάτω από 60%: δεν μπαίνει.");liveCard();return}
+    if(live&&!canLive(k,e,x)){tst(e.st!=="in"||isDone(e)?"Ο αγώνας δεν παίζεται τώρα: δεν μπαίνει.":resOf(e,x)!=null?"Έχει ήδη κριθεί: δεν μπαίνει.":livePr(L,e,x)==null?"Δεν υπάρχουν ζωντανά στοιχεία: δεν μπαίνει.":"Έπεσε κάτω από 60%: δεν μπαίνει.");liveCard();return}
     const b=live?null:bkOf(e,x),q=live?livePr(L,e,x):x.p;
     if(!UI.slh){UI.slh=1;ls.set("pf_ui",UI);document.querySelectorAll(".slh").forEach(x=>x.remove())}MY.push({k,id:eid,c,lb:x.lb,p:q,lv:live?`${e.h.sc}‑${e.a.sc} · ${e.det}`:undefined,s:!live&&x.s||undefined,od:b?b[0]:null,ap:b?b[1]:false,h:e.h.nm,a:e.a.nm,date:e.date,w:null,sc:""});persist()}
   if(!keep("pf_my",MY)){MY=old;return}
