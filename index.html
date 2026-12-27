@@ -235,7 +235,7 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
     <li><strong>Τι δεν ξέρει:</strong> τραυματισμούς, τιμωρίες, καιρό και κίνητρο.</li></ul>
     <details class="fold"><summary>Τεχνικές λεπτομέρειες</summary><p><strong>Πηγή:</strong> ESPN (δωρεάν, χωρίς κλειδί). Τα στοιχεία κρατιούνται για 30 λεπτά· πάτα ⋯ → Ανανέωση για φρέσκα. Την πρώτη φορά σε κάθε πρωτάθλημα κατεβαίνει όλη η σεζόν (μερικά δευτερόλεπτα)· οι μήνες που έχουν τελειώσει φυλάγονται και δεν ξανακατεβαίνουν.</p>
     <p><strong>Κάρτες:</strong> κίτρινες + κόκκινες (η δεύτερη κίτρινη μετράει όπως την καταγράφει η πηγή). <strong>Πρόβλεψη κόρνερ/καρτών:</strong> ίδιο μοντέλο με τα γκολ (τι κάνει η ομάδα, τι δέχεται ο αντίπαλος, εντός/εκτός), με αρνητική διωνυμική κατανομή που ταιριάζει καλύτερα στα κόρνερ και τις κάρτες. Η πηγή δεν είναι επίσημη υπηρεσία, οπότε κάποια μέρα μπορεί να αλλάξει.</p>
-    <p><strong>Μοντέλο (v6):</strong> δύναμη επίθεσης και άμυνας κάθε ομάδας από όλους τους αγώνες της σεζόν, με διόρθωση για τη δυσκολία των αντιπάλων· οι πρόσφατοι αγώνες μετράνε περισσότερο (μισή βαρύτητα κάθε 90 ημέρες), οι ομάδες με λίγους αγώνες «τραβιούνται» προς τον μέσο όρο, πλεονέκτημα έδρας. Γκολ με Poisson + διόρθωση Dixon‑Coles. Όπου υπάρχουν αποδόσεις, η τελική πιθανότητα 1‑Χ‑2 (και Over/Under στη γραμμή του πρακτορείου) είναι ο μέσος όρος μοντέλου και αγοράς. Ρυθμίστηκε σε 502 αγώνες της σεζόν με πρόβλεψη μόνο από τα προηγούμενα. Είναι εκτίμηση, όχι εγγύηση.</p>
+    <p><strong>Μοντέλο (v6):</strong> δύναμη επίθεσης και άμυνας κάθε ομάδας από όλους τους αγώνες της σεζόν, με διόρθωση για τη δυσκολία των αντιπάλων· οι πρόσφατοι αγώνες μετράνε περισσότερο (μισή βαρύτητα κάθε 90 ημέρες), οι ομάδες με λίγους αγώνες «τραβιούνται» προς τον μέσο όρο, πλεονέκτημα έδρας. Γκολ με Poisson + διόρθωση Dixon‑Coles. Όπου υπάρχουν αποδόσεις, η τελική πιθανότητα 1‑Χ‑2 είναι 20% το μοντέλο και 80% οι αποδόσεις (μετρήθηκε σε 1.602 αγώνες). Το ίδιο στα γκολ: η διόρθωση στη γραμμή του πρακτορείου περνά και στα άλλα όρια. Μετά τη σέντρα μένουν οι τελευταίες αποδόσεις πριν τον αγώνα. Ο απολογισμός της σεζόν μετράει μόνο το μοντέλο, χωρίς αποδόσεις. Ρυθμίστηκε σε 502 αγώνες της σεζόν με πρόβλεψη μόνο από τα προηγούμενα. Είναι εκτίμηση, όχι εγγύηση.</p>
     <p><strong>Αξία:</strong> πιθανότητα × απόδοση − 1. Θετικό = η απόδοση πληρώνει παραπάνω απ' όσο «αξίζει» κατά το μοντέλο. Τα πρακτορεία έχουν περιθώριο κέρδους, άρα ακόμα κι όταν υπάρχει αξία, χάνεις πολλές φορές πριν φανεί.</p></details></div>
 </div>
 <aside id="pan" class="pan" aria-label="Ανάλυση"><p class="empty">Πάτα έναν αγώνα για να δεις την ανάλυσή του.</p></aside>
@@ -245,9 +245,9 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 
 <script>
 {
-const VERSION=48;
+const VERSION=49;
 const NEWS=[
- [48,"Αν κοπεί το internet, η εφαρμογή ξαναδοκιμάζει μόνη της και έχει κουμπί «Δοκίμασε ξανά». Το «συνήθως» είναι πια του κάθε πρωταθλήματος."],
+ [49,"Πιο σωστές πιθανότητες: όπου υπάρχουν αποδόσεις πρακτορείου, μετράνε πια 80% αντί για 50%, και διορθώνουν όλα τα όρια γκολ."],
 ];
 const LEAGUES=[["gre.1","Super League"],["eng.1","Premier League"],["esp.1","La Liga"],["ita.1","Serie A"],["ger.1","Bundesliga"],["fra.1","Ligue 1"],["uefa.champions","Champions League"],["uefa.europa","Europa League"],["uefa.europa.conf","Conference League"],["eng.2","Championship"],["ned.1","Ολλανδία"],["por.1","Πορτογαλία"],["tur.1","Τουρκία"],["bel.1","Βέλγιο"],["sco.1","Σκωτία"],["den.1","Δανία"],["esp.2","Ισπανία Β΄"],["ita.2","Ιταλία Β΄"],["ger.2","Γερμανία Β΄"],["fra.2","Γαλλία Β΄"],["eng.3","Αγγλία Γ΄"],["bra.1","Βραζιλία"],["arg.1","Αργεντινή"],["mex.1","Μεξικό"],["ksa.1","Σ. Αραβία"]];
 // countries: [flag, name, [[league, short name]...]]
@@ -423,7 +423,7 @@ async function load0(k,force,progress){
 // Same fitter for goals, corners, cards. Goals: Poisson + Dixon-Coles; corners/cards totals: negative binomial.
 const DAY=864e5;
 // tuned on 2026-27 matches (each prediction made only with earlier matches)
-const MP={hl:90,k:4,ck:16,rho:-0.05,wm:0.5,it:25,nb:1,hf:1.12,gr:10,cx:1,cal:{gl:.75,gg:.25,co:1,ca:.75}};
+const MP={hl:90,k:4,ck:16,rho:-0.05,wm:0.2,it:25,nb:1,hf:1.12,gr:10,cx:1,cal:{gl:.75,gg:.25,co:1,ca:.75}};
 const cardsOf=s=>s.yc+s.rc;
 function fitMetric(rows,teams,k,it,hf){
   if(rows.length<5)return null;
@@ -476,7 +476,8 @@ function predict(F,h,a,odds){
   if(odds&&odds.h&&odds.d&&odds.a){const im=[1/odds.h,1/odds.d,1/odds.a],sm=im[0]+im[1]+im[2],w=o.wm;
     out.mk={p1:im[0]/sm,px:im[1]/sm,p2:im[2]/sm};
     out.p1=w*p1+(1-w)*out.mk.p1;out.px=w*px+(1-w)*out.mk.px;out.p2=w*p2+(1-w)*out.mk.p2;out.blend=true}
-  if(odds&&odds.tl&&odds.to&&odds.tu&&go[odds.tl]!=null){const io=1/odds.to,iu=1/odds.tu;out.mko={line:odds.tl,p:io/(io+iu)};go[odds.tl]=o.wm*go[odds.tl]+(1-o.wm)*out.mko.p}
+  if(odds&&odds.tl&&odds.to&&odds.tu&&go[odds.tl]!=null){const io=1/odds.to,iu=1/odds.tu;out.mko={line:odds.tl,p:io/(io+iu)};
+    const lo=p=>Math.log(p/(1-p)),d=lo(o.wm*go[odds.tl]+(1-o.wm)*out.mko.p)-lo(go[odds.tl]);for(const L in go)go[L]=1/(1+Math.exp(-lo(go[L])-d))}
   out.go=go;out.gg=gg;out.o25=go[2.5];
   const tl=(f,lines,b,s)=>{const l=lamOf(f,h,a);if(!l)return null;const m=l[0]+l[1],arr=nbArr(m,o.nb?(f.disp?f.disp*o.cx:(o.cx<1?m*m/(m*(1/o.cx-1)):null)):null,40),ov={};lines.forEach(L=>ov[L]=cal(b[L],s,overFrom(arr,L)));return{lam:m,lh:l[0],la:l[1],over:ov}};
   out.c=tl(F.c,[7.5,8.5,9.5,10.5,11.5,12.5],B.c,o.cal.co);
@@ -567,7 +568,9 @@ function getFit(L,before){const key=L.k+"|"+before+"|"+L.ev.length+"|"+L.t;let F
 
 // ---------- markets ----------
 const MK_G=[["res","1‑Χ‑2"],["dc","Διπλή ευκαιρία"],["gl","Γκολ O/U"],["gg","G/G"],["co","Κόρνερ ⚠"],["ca","Κάρτες ⚠"]];
-const oOf=e=>e.st==="pre"?e.o:null;
+const PRE=ls.get?ls.get("pf_pre",{}):{};let NOD=false;
+const noOdds=f=>{const was=NOD;NOD=true;try{return f()}finally{NOD=was}};
+const oOf=e=>{if(e.st==="pre")return e.o;if(NOD)return null;const v=PRE[e.id];if(v===undefined){if(typeof askPre==="function")askPre(e.id);return e.o||null}return v?{h:v[0],d:v[1],a:v[2],tl:v[3],to:v[4],tu:v[5],by:v[6]}:null};
 function picksFor(e,p){
   const H=e.h.nm,A=e.a.nm,o=oOf(e)||{},tg=x=>x.h.sc+x.a.sc,tc=x=>x.h.cor==null||x.a.cor==null?null:x.h.cor+x.a.cor,tk=x=>cardsOf(x.h)+cardsOf(x.a);
   const L=[["res",`1 · νίκη ${H}`,p.p1,x=>x.h.sc>x.a.sc,o.h],["res","Χ · ισοπαλία",p.px,x=>x.h.sc===x.a.sc,o.d],["res",`2 · νίκη ${A}`,p.p2,x=>x.h.sc<x.a.sc,o.a],
@@ -639,7 +642,7 @@ function roundRows(L,rd,f){const out=[];if(fewData(L,rd))return out;
   rd.forEach(e=>{if(!(isDone(e)||e.st==="pre"||e.st==="in"))return;const p=predict(fitFor(L,rd,e),e.h.id,e.a.id,oOf(e));selPicks(e,p,f,L.k).forEach(x=>out.push({k:L.k,e,x}))});return out}
 // track record: earlier rounds of a league, skipping the first 3 (too little data)
 function track(L,upto,f){const R=roundsOf(L),T={n:0,w:0,ep:0,g:{}};
-  R.slice(3,upto).forEach(rd=>roundRows(L,rd,f).forEach(({e,x})=>{if(!isDone(e))return;const w=x.win(e);if(w==null)return;
+  R.slice(3,upto).forEach(rd=>noOdds(()=>roundRows(L,rd,f)).forEach(({e,x})=>{if(!isDone(e))return;const w=x.win(e);if(w==null)return;
     T.n++;T.w+=w?1:0;T.ep+=x.p;const g=T.g[x.g]=T.g[x.g]||{n:0,w:0,ep:0};g.n++;g.w+=w?1:0;g.ep+=x.p}));
   return T}
 let TPN=30,TPK="",DVT="";
@@ -775,7 +778,7 @@ function renderRound(){
   const items=roundPreds(L,rd);
   if(FX.sort==="prob")items.sort((a,b)=>Math.max(b.m.p1,b.m.px,b.m.p2)-Math.max(a.m.p1,a.m.px,a.m.p2));else items.sort((a,b)=>a.e.date<b.e.date?-1:1);
   const S=hitStats(items),nd=items.filter(x=>isDone(x.e)).length,season={};
-  R.slice(3,ci).forEach(r=>{const s=hitStats(roundPreds(L,r));for(const k in s){const a=season[k]=season[k]||{n:0,w:0};a.n+=s[k].n;a.w+=s[k].w}});
+  R.slice(3,ci).forEach(r=>{const s=hitStats(noOdds(()=>roundPreds(L,r)));for(const k in s){const a=season[k]=season[k]||{n:0,w:0};a.n+=s[k].n;a.w+=s[k].w}});
   $("rdSum").innerHTML=(fewData(L,rd)?`<div class="rs mut">⚠ Αρχή της σεζόν: δεν είχαν μαζευτεί ακόμα αρκετοί αγώνες, οπότε τα ποσοστά εδώ δεν είναι αξιόπιστα.</div>`:"")+(LGNOTE[L.k]?`<div class="rs mut">${LGNOTE[L.k]}</div>`:"")+(FX.round===ci&&rd.every(isDone)?`<div class="rs mut">Δεν υπάρχουν ακόμα επόμενοι αγώνες στο πρόγραμμα. Βλέπεις την τελευταία αγωνιστική που παίχτηκε.</div>`:"")+(nd?`<div class="rs"><span class="rl">Πόσο έπεσαν μέσα οι προβλέψεις σε αυτή την αγωνιστική (${nd} από ${items.length} αγώνες):</span>${statLine(S)}<small class="sub" style="display:block">Το 1‑Χ‑2 μετράει σε όλους. Τα άλλα μόνο όταν είχαν 60% και πάνω.</small></div>`
       :"")+
     (Object.keys(season).length?`<details class="rs mut seas"${FX.seas?" open":""}><summary>Πόσο πέφτουμε μέσα στη σεζόν${season.res?` · 1‑Χ‑2 <b>${pc(season.res.w/season.res.n)}</b>`:""}</summary><div class="sl"><span class="rl">Αγωνιστικές 4–${ci}:</span>${statLine(season)}</div></details>`:"");
@@ -959,7 +962,7 @@ function openMatch(eid,k,pcd){
   const MP=mainPicks(e,m).filter(x=>x.k!=="res"),mxI=(q=>q.indexOf(Math.max(...q)))([m.p1,m.px,m.p2]);
   const kRow=x=>{const N={gl:"Γκολ",gg:"",co:"Κόρνερ",ca:"Κάρτες"}[x.k],T=x.k==="gg"?(x.lb==="G/G"?"Σκοράρουν και οι δύο":"Δεν σκοράρουν και οι δύο"):x.lb.replace(/^(Κόρνερ|Κάρτες) /,"");return `<div class="k${x.p<.6?" ev":""}"><span>${N}</span><span>${mkW(resOf(e,x))}${esc(T)}${x.p<.6?" <small>μοιρασμένο</small>":""}</span><b>${pc(x.p)}</b>${(y=>y?kpB(L.k,e,y):"")(pk.find(y=>x.k==="gg"?(x.lb==="G/G"?/^G\/G/:/^No G/).test(y.lb):y.g===x.k&&y.lb.startsWith((x.lb.match(/(Over|Under) [\d.]+/)||["-"])[0]+" ")))}</div>`};
   const l3=q=>{const t=p3(q);return `1 <b>${t[0]}</b> · Χ <b>${t[1]}</b> · 2 <b>${t[2]}</b>`},pt=p3([m.p1,m.px,m.p2]);
-  const mk=m.mk?`<details class="cap how"><summary>Μέσος όρος του μοντέλου και του πρακτορείου</summary><div>Το μοντέλο: ${l3([m.m.p1,m.m.px,m.m.p2])}</div><div>Το πρακτορείο: ${l3([m.mk.p1,m.mk.px,m.mk.p2])}</div><div>Αποδόσεις ${gl("dk",esc(e.o.by||"DK"))}: ${[e.o.h,e.o.d,e.o.a].map(n2).join(" · ")}</div></details>`:`<div class="cap">Μόνο από το μοντέλο${e.st==="pre"?": δεν υπάρχουν αποδόσεις πρακτορείου":". Μόλις ξεκινήσει ο αγώνας οι αποδόσεις πρακτορείου δεν μετράνε, για να βγαίνουν ίδια νούμερα σε όλους"}.</div>`;
+  const mk=m.mk?`<details class="cap how"><summary>Από το πρακτορείο (80%) και το μοντέλο (20%)</summary><div>Το μοντέλο: ${l3([m.m.p1,m.m.px,m.m.p2])}</div><div>Το πρακτορείο: ${l3([m.mk.p1,m.mk.px,m.mk.p2])}</div><div>Αποδόσεις ${gl("dk",esc(oOf(e).by||"DK"))}: ${[oOf(e).h,oOf(e).d,oOf(e).a].map(n2).join(" · ")}</div></details>`:`<div class="cap">Μόνο από το μοντέλο: δεν υπάρχουν αποδόσεις πρακτορείου.</div>`;
   const C=host();
   C.innerHTML=`<div class="cbar"><h3 id="dlgT" class="mtt">${esc(lgS(L.k))}</h3><button class="close" id="cls" aria-label="Κλείσιμο">×</button></div>
   <div class="vs">${tn(e.h,th)}<div class="mid">${mid}</div>${tn(e.a,ta)}</div>
@@ -969,7 +972,7 @@ function openMatch(eid,k,pcd){
   <div class="pb">${[m.p1,m.px,m.p2].map((p,j)=>`<i class="${j===mxI?"mx":""}" style="width:${p*100}%"></i>`).join("")}</div>
   <div class="pbl"><span class="${mxI===0?"mx":""}">${esc(e.h.nm)} ${pt[0]}</span><span class="${mxI===1?"mx":""}">Χ ${pt[1]}</span><span class="${mxI===2?"mx":""}" style="text-align:right">${esc(e.a.nm)} ${pt[2]}</span></div>
   ${kpR(L.k,e,pk)}
-  ${e.st==="in"?'<p class="sub">Μόλις αρχίσει ο αγώνας, οι αποδόσεις πρακτορείου δεν μετράνε πια. Γι\' αυτό τα ποσοστά μπορεί να άλλαξαν λίγο.</p>':""}
+  
   <h4>${e.st==="pre"?"Τι περιμένουμε":"Τι περιμέναμε, πριν τον αγώνα"}</h4>${MP.map(kRow).join("")}
   <details class="fold mkd" data-f="mwhy"${fold("mwhy")} style="margin-top:12px"><summary>Γιατί</summary>
   ${(w=>w?`<p class="sub">Σε πόσους αγώνες της σεζόν βγήκε το ίδιο, μέχρι ${isDone(e)||e.st==="in"?"τότε":"τώρα"}.</p><div class="wys">${w}</div>`:"")(whyList(e,m,bp,alt).map(x=>{const y=whyTxt(L,e,x);return y?`<div class="why"><b class="wh">${esc(x.k==="res"?{"1":"1 · νίκη "+e.h.nm,"Χ":"Χ · ισοπαλία","2":"2 · νίκη "+e.a.nm}[x.lb]||x.lb:x.lb)} · ${pc(x.p)}</b>${y}</div>`:""}).join(""))}
@@ -1100,6 +1103,20 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-rty]"))$("refre
 let dayT=0;function drawDay(){if(dayT)return;dayT=setTimeout(()=>{dayT=0;const s=document.body.dataset.scr;if(s==="td")renderToday();else if(s==="my")renderToday();else if(s==="top"&&TP.all)renderTop()},60)}
 const dayLoad=o=>{const D=DLD[dayKey(o)];return D?(D.tot?`Υπολογίζω προβλέψεις: ${D.n} από ${D.tot} πρωταθλήματα…`:"Φορτώνω τους αγώνες…"):DERR[dayKey(o)]?navigator.onLine===false?"⚠ Χωρίς internet. Βλέπεις τα τελευταία στοιχεία που είχαν φορτωθεί· τα σκορ μπορεί να έχουν αλλάξει."+RTB:"⚠ Δεν φορτώθηκαν όλα, μπορεί να λείπουν αγώνες. Έλεγξε το internet."+RTB:""};
 
+// pre-match odds of matches that have started: six at a time, then one redraw
+const PQ=new Set(),PTR={};let pqT=0,pqB=false;
+function askPre(id){if(PQ.has(id)||Date.now()-(PTR[id]||0)<60e3)return;PQ.add(id);if(!pqT&&!pqB)pqT=setTimeout(runPre,150)}
+async function runPre(){pqT=0;pqB=true;const got=[];
+  await Promise.all([0,1,2,3,4,5].map(async()=>{while(PQ.size){const id=PQ.values().next().value;PQ.delete(id);PTR[id]=Date.now();
+    try{const j=await getJ(`https://sports.core.api.espn.com/v2/sports/soccer/leagues/all/events/${id}/competitions/${id}/odds`);
+      const i=(j.items||[]).find(x=>x.homeTeamOdds&&x.awayTeamOdds&&x.drawOdds&&x.drawOdds.moneyLine&&!/live/i.test((x.provider||{}).name||""))||{};
+      const [h,d,a]=[i.homeTeamOdds,i.drawOdds,i.awayTeamOdds].map(t=>amToDec(t&&t.moneyLine)),to=amToDec(i.overOdds),tu=amToDec(i.underOdds),q=h&&d&&a?1/h+1/d+1/a:0;
+      PRE[id]=q>=1&&q<1.25?[h,d,a,...(i.overUnder&&to&&tu?[+i.overUnder,to,tu]:[null,null,null]),i.provider.name||""]:0;got.push(id)}
+    catch(x){if(isNet(x)){PQ.clear()}}}}));
+  pqB=false;if(!got.length)return;
+  const K=Object.keys(PRE);if(K.length>900)K.sort((a,b)=>a-b).slice(0,K.length-700).forEach(k=>delete PRE[k]);ls.set("pf_pre",PRE);
+  const s=document.body.dataset.scr;if(s==="td"||s==="my")renderToday();else if(s==="top")renderTop();else if(DATA)renderRound();
+  const c=MCD();if(got.includes(c.dataset.e)){c.dataset.st="";liveCard()}}
 const TD={o:0};
 const lgT=k=>{const c=ctrOf(k),l=c[2].find(x=>x[0]===k);return `${flag(c[0])}<b>${esc(c[1])}</b> <span>${esc(l[1])}</span>`};
 const stTx=e=>isDone(e)?"Τελικό":e.st==="in"?`<b class="live">● ${esc(e.det||"LIVE")}</b>`:e.st==="post"?"Αναβολή":"";
