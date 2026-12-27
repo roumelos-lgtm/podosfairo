@@ -111,7 +111,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 6px;text-align:righ
 .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;text-align:center;padding:8px 0 16px;align-items:start}.tn{container-type:inline-size;display:grid;justify-items:center;gap:3px;font-weight:700;font-size:16.5px;line-height:1.2;overflow-wrap:anywhere}.tn img{width:46px;height:46px;object-fit:contain;margin-bottom:4px}.tn small{font-weight:400;font-size:14px;color:var(--mut)}.tn .fvb{min-height:36px;margin:-4px 0}
 .vs .mid{max-width:96px;font-size:25px;font-weight:700;padding-top:12px;line-height:1.2}.vs .mid small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
 .form{display:inline-flex;gap:3px}.form i{font:700 11px/17px var(--ff);width:17px;text-align:center;border-radius:4px;color:#0e0f11}.form .W{background:var(--win)}.form .D{background:#9aa0aa}.form .L{background:var(--loss)}
-.hwl{margin:4px 0 14px;padding-left:20px}.hwl li{margin:0 0 10px;line-height:1.45}.fnt{margin:8px 0 4px}.say{display:block;font-size:15px;line-height:1.3;margin:1px 0 5px}.alt{margin:8px 2px 0;font-size:14px;color:var(--mut)}.alt b{color:var(--ink)}.hero{display:grid;grid-template-columns:auto minmax(0,1fr) 36px;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:14px 12px 14px 16px}.hero>b{font-size:36px;color:var(--pitch);line-height:1}.hero strong{display:block;font-size:18px;line-height:1.25}.hero small{display:block;color:var(--mut);font-size:14px}.hero small b{color:var(--ink)}
+.hwl{margin:4px 0 14px;padding-left:20px}.hwl li{margin:0 0 10px;line-height:1.45}.fnt{margin:8px 0 4px}.slb{background:var(--card);border-radius:14px;padding:14px 16px;margin:14px 0}.slb .sub{margin:8px 0}.slk{display:flex;gap:28px}.slk b{display:block;font-size:26px;line-height:1.2}.slk span{color:var(--mut);font-size:14px}.slc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.scr button{position:relative}.bdg{position:absolute;top:3px;left:calc(50% + 7px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--pitch);color:#1a0d05;font-size:12px;line-height:18px;font-weight:700;font-style:normal;text-align:center}@media(min-width:1100px){.bdg{position:static;margin-left:auto}}.say{display:block;font-size:15px;line-height:1.3;margin:1px 0 5px}.alt{margin:8px 2px 0;font-size:14px;color:var(--mut)}.alt b{color:var(--ink)}.hero{display:grid;grid-template-columns:auto minmax(0,1fr) 36px;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:14px 12px 14px 16px}.hero>b{font-size:36px;color:var(--pitch);line-height:1}.hero strong{display:block;font-size:18px;line-height:1.25}.hero small{display:block;color:var(--mut);font-size:14px}.hero small b{color:var(--ink)}
 .hw .mo{display:none}.hw{margin:3px 0}
 .why{color:var(--mut);font-size:14px;padding:6px 0}.why b{color:var(--ink);font-weight:600}.why .wh{display:block}.wl{display:block}.mo{font-style:normal}.wlo{color:var(--acc)}
 h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
@@ -130,7 +130,7 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 #fnd{width:100%;min-height:48px;font-size:17px;padding:8px 14px;border-radius:12px;border:1px solid #4a4d56;background:var(--card);margin:6px 0}.frw{display:flex;align-items:center;border-bottom:1px solid var(--line)}.fr{display:flex;flex:1;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:8px 0;min-height:56px}.fr img:not(.fl){width:30px;height:30px;object-fit:contain}.fr b{display:block;font-weight:600}.fr small{color:var(--mut);font-size:14px}
 .gls dt{font-weight:600;margin-top:14px}.gls dd{margin:2px 0 0;color:var(--mut)}.gl{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:inherit;cursor:help;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--mut)}button.hit.gl{text-decoration:none;padding:5px 10px;background:var(--card)}
 .tip{position:fixed;z-index:20;width:max-content;max-width:min(320px,calc(100vw - 20px));background:#f4f4f5;color:#17181b;border-radius:12px;padding:10px 14px;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.5)}.tip b{display:block}
-#tst{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#f4f4f5;color:#111;font-weight:600;border-radius:99px;padding:10px 18px;z-index:200;opacity:0;visibility:hidden;transition:opacity .2s;max-width:92vw;text-align:center;pointer-events:none}#tst.on{opacity:1;visibility:visible}
+#tst{position:fixed;width:max-content;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#f4f4f5;color:#111;font-weight:600;border-radius:99px;padding:10px 18px;z-index:200;opacity:0;visibility:hidden;transition:opacity .2s;max-width:92vw;text-align:center;pointer-events:none}#tst.on{opacity:1;visibility:visible}
 .ft{padding:4px var(--px) 24px;color:var(--mut);font-size:13px;text-align:center}.ft p{margin:0}
 @media(max-width:345px){:root{--px:12px}.scr button{font-size:11px}.hd i,.tdp i{width:36px;font-size:14px}.tdr{grid-template-columns:40px minmax(0,1fr) auto;gap:6px}.tdn em{font-size:15px}.days{gap:18px}.seg{gap:0 14px}.bar{font-size:14px}.cmpr{grid-template-columns:40px 1fr 92px 1fr 40px;gap:6px}.hero{gap:10px;padding:12px 8px 12px 12px}.hero>b{font-size:30px}}
 @media(max-width:360px){.brand{font-size:17px}}
@@ -242,8 +242,9 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 
 <script>
 {
-const VERSION=39;
+const VERSION=40;
 const NEWS=[
+ [40,"Το δελτίο μου: όσες επιλογές κρατάς με το σημάδι μαζεύονται έτοιμες στις «Δικές μου», με συνολική απόδοση και πόσο πιθανό είναι να βγουν όλες μαζί. Το αντιγράφεις ή το στέλνεις με ένα πάτημα."],
  [39,"Αγώνες: δίπλα στο πόσοι έπεσαν μέσα γράφει και πόσους περιμέναμε. Πιο καθαροί «Τελευταίοι αγώνες». Στο κινητό φαίνεται ολόκληρη η ημερομηνία της αγωνιστικής."],
  [38,"Πιο μαζεμένη λίστα «Απόδοση 1,40–1,70» στο κινητό, με εξήγηση για τη δίκαιη απόδοση στην αρχή. Τα μεγάλα ονόματα ομάδων δεν κόβονται στη μέση. Το «Πώς βγαίνουν τα νούμερα» ξεκινά με απλά λόγια."],
  [37,"Η ανάλυση εξηγεί με απλά λόγια τι σημαίνει κάθε επιλογή. Το «Όλες οι επόμενες» φορτώνει μόνο του όλα τα πρωταθλήματα. Πράσινο μόνο όπου η τιμή είναι πραγματικά καλύτερη για την ομάδα. Η αναζήτηση δείχνει κάθε ομάδα μία φορά."],
@@ -1020,7 +1021,7 @@ function oinVal(inp){
   out.textContent=(edge>0?"+":"")+n1(edge*100)+"%"+(typed>1?"":" (DK)");out.className="val "+(edge>0?"pos":"neg");
 }
 CP("toggle",e=>{if(e.target.matches(".mkd:not(.lin)")&&e.target.isConnected){UI[e.target.dataset.f||"mkd"]=e.target.open;ls.set("pf_ui",UI)}},true);
-CP("input",e=>{const i=e.target.closest("input.oin");if(!i)return;oinVal(i);odds[i.dataset.key]=i.value;ls.set("pf_odds",odds)});
+CP("input",e=>{const i=e.target.closest("input.oin");if(!i)return;oinVal(i);odds[i.dataset.key]=i.value;ls.set("pf_odds",odds);drawMy()});
 CP("click",e=>{const b=e.target.closest("[data-ms]");if(!b)return;UI.ms=b.dataset.ms;UI.mcmp=true;ls.set("pf_ui",UI);const C=MCD(),sc=C.scrollTop;openMatch(C.dataset.e,C.dataset.k,C.dataset.p);C.scrollTop=sc});
 $("fx").addEventListener("click",e=>{if(e.target.closest("input"))return;const b=e.target.closest(".m[data-e],.tdr[data-e]");if(b){openMatch(b.dataset.e);$("cls").focus()}});
 $("fx").addEventListener("keydown",e=>{const r=e.target.closest(".tdr[data-e]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openMatch(r.dataset.e);$("cls").focus()}});
@@ -1153,7 +1154,7 @@ $("pstB").addEventListener("click",e=>{const b=e.target.closest("[data-pd]"),m=e
 const drawUpd=()=>{const F=FEED[dayKey(TD.o)];$("updT").textContent=F?` · ενημέρωση ${new Date(F.t).toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"})}${liveOn(0)||liveOn(-1)?" · αυτόματα":""}`:""};
 function drawWel(){const W=$("tdWel"),on=!!UI.wel;if(on===!!W.firstChild)return;
   W.innerHTML=on?`<div class="wel"><h3>Καλώς ήρθες!</h3><p>Εδώ βλέπεις πόσο πιθανό είναι να συμβεί κάτι σε έναν αγώνα, με βάση τα στατιστικά της σεζόν.</p>
-    <ul><li><b>80%</b> σημαίνει ότι περιμένουμε να βγει 8 στις 10 φορές. Πάτα μια επιλογή για να δεις το γιατί.</li><li>Το σημάδι δεξιά την κρατάει στις «Δικές μου», για να δεις αν έπεσε μέσα.</li><li>Είναι εκτιμήσεις, <b>όχι σιγουριά</b>.</li></ul>
+    <ul><li><b>80%</b> σημαίνει ότι περιμένουμε να βγει 8 στις 10 φορές. Πάτα μια επιλογή για να δεις το γιατί.</li><li>Το σημάδι δεξιά τη βάζει στο δελτίο σου. Το βρίσκεις στις «Δικές μου».</li><li>Είναι εκτιμήσεις, <b>όχι σιγουριά</b>.</li></ul>
     <div><button type="button" class="mbtn welk" data-wel="1">Κατάλαβα</button><button type="button" class="mbtn" data-wel="2">Τι σημαίνουν οι όροι</button></div></div>`:""}
 let DVK="";
 function dayVis(D){const p=D.querySelector('[aria-pressed="true"]');if(!p||!D.clientWidth)return;const l=p.offsetLeft-D.offsetLeft,m=44;
@@ -1199,7 +1200,8 @@ $("tdL").addEventListener("toggle",e=>{if(e.target.matches("details.tdfin"))UI.f
 const tdOpen=e=>{const wl=e.target.closest("[data-wel]");if(wl){delete UI.wel;ls.set("pf_ui",UI);drawWel();drawFav();if(wl.dataset.wel==="2")$("help").click();return true}
   if(e.target.closest("[data-fvs]")){$("srch").click();return true}if(e.target.closest("[data-fvx]")){UI.favh=1;ls.set("pf_ui",UI);drawFav();return true}
   const md=e.target.closest("[data-mydel]");if(md){const i=MY.findIndex(p=>myKey(p)===md.dataset.mydel);if(i>=0){myUn={i,p:MY[i]};MY.splice(i,1);keep("pf_my",MY);renderToday()}return true}
-  if(e.target.closest("[data-myun]")){if(myUn){MY.splice(myUn.i,0,myUn.p);myUn=null;keep("pf_my",MY);renderToday()}return true}
+  const sb=e.target.closest("[data-sl]");if(sb){slDo(sb.dataset.sl);return true}
+  if(e.target.closest("[data-myun]")){if(myUn){if(myUn.old)MY=myUn.old;else MY.splice(myUn.i,0,myUn.p);myUn=null;keep("pf_my",MY);renderToday()}return true}
   if(e.target.closest("[data-seep]")){openScr("top");return true}
   if(e.target.closest("[data-td0]")){setDay(0);return true}
   const nb=e.target.closest("[data-near]");if(nb){nearDay(nb);return true}
@@ -1252,9 +1254,25 @@ const persist=()=>{try{navigator.storage&&navigator.storage.persist&&navigator.s
 const pkCode=x=>x.g==="res"||x.g==="dc"?x.g+" "+x.lb.split(" ")[0]:x.lb;
 const myKey=p=>`${p.k}|${p.id}|${p.c}`;
 const canKeep=e=>e.st==="pre"&&new Date(e.date).getTime()>Date.now();
+const slIn=p=>{if(p.sc||p.w!=null||new Date(p.date).getTime()<=Date.now())return false;const e=myEv(p);return !e||e.st==="pre"};
+const slip=()=>MY.filter(slIn).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id<b.id?-1:1);
+// odds of a pick: what you typed, else the ones kept with it, else the fair ones
+const slOd=p=>{const u=parseFloat(String(odds[`${p.k}|${p.id}|${p.lb}`]??"").replace(",","."));return u>1?[u,""]:p.od?[p.od,p.ap?"≈":""]:[1/p.p,"f"]};
+const slSum=A=>{const O=A.map(slOd);return{dup:new Set(A.map(p=>p.k+p.id)).size<A.length,od:O.reduce((a,o)=>a*o[0],1),P:A.reduce((a,p)=>a*p.p,1),nf:O.filter(o=>o[1]==="f").length,ap:O.some(o=>o[1]==="≈")}};
+function slText(){const A=slip(),S=slSum(A);
+  return "Το δελτίο μου\n\n"+A.map((p,i)=>{const o=slOd(p);return `${i+1}. ${p.h} – ${p.a} (${fmtD(p.date)} ${fmtT(p.date)})\n   ${p.lb} · ${o[1]==="f"?"δίκαιη":"απόδοση"} ${o[1]==="≈"?"≈":""}${n2(o[0])}`}).join("\n")+(A.length>1&&!S.dup?`\n\nΣυνολική απόδοση: ${S.nf||S.ap?"≈":""}${n2(S.od)}\nΝα βγουν όλες: ${pc(S.P)} (εκτίμηση)`:"")}
+function slBox(A){const S=slSum(A),n=A.length,q=S.P>=.1?`${Math.min(9,Math.round(S.P*10))} στα 10`:S.P>=.01?`${Math.round(S.P*100)} στα 100`:"λιγότερα από 1 στα 100";
+  return `<div class="slb">${n<2?'<p class="sub">Βάλε κι άλλες επιλογές με το σημάδι και θα δεις εδώ τη συνολική απόδοση.</p>':S.dup?'<p class="sub">⚠ Έχεις δύο επιλογές από τον ίδιο αγώνα. Δεν πολλαπλασιάζονται, γι\' αυτό δεν βγαίνει σύνολο. Πολλά πρακτορεία δεν τις δέχονται μαζί.</p>'
+    :`<div class="slk"><div><b>${S.nf||S.ap?"≈":""}${n2(S.od)}</b><span>συνολική απόδοση</span></div><div><b>${pc(S.P)}</b><span>να βγουν και οι ${n}</span></div></div><p class="sub">Από τέτοια δελτία περιμένουμε να βγουν ${q}. Κάθε επιλογή που προσθέτεις μικραίνει την πιθανότητα.</p>${S.nf?`<p class="sub">${S.nf===n?"Καμία δεν έχει":S.nf===1?"Μία δεν έχει":S.nf+" δεν έχουν"} απόδοση πρακτορείου: μπήκε η ${gl("fair","δίκαιη")}. Για το σωστό σύνολο, πάτα την επιλογή και γράψε την απόδοση στο «Όλες οι επιλογές και αποδόσεις».</p>`:""}`}
+    <div class="slc"><button type="button" class="mbtn welk" data-sl="copy">Αντιγραφή</button>${navigator.share?'<button type="button" class="mbtn" data-sl="send">Στείλε</button>':""}<button type="button" class="mbtn" data-sl="clear">Άδειασε</button></div></div>`}
+async function slDo(a){
+  if(a==="clear"){const A=slip();myUn={old:MY.slice(),p:{lb:"όλο το δελτίο"}};MY=MY.filter(p=>!A.includes(p));keep("pf_my",MY);renderToday();return}
+  const t=slText();if(a==="send"){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(t);tst("Το δελτίο αντιγράφηκε")}catch(e){tst("Δεν έγινε η αντιγραφή.")}}
+function slBdg(){const b=document.querySelector('#scr [data-s="my"]'),n=slip().length;let i=b.querySelector(".bdg");if(!n){if(i)i.remove();return}if(!i){i=document.createElement("i");i.className="bdg";b.append(i)}i.textContent=n;i.setAttribute("aria-label",n===1?"1 επιλογή στο δελτίο":n+" επιλογές στο δελτίο")}
 const KPI='<svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>';
 function kpB(k,e,x){const id=`${k}|${e.id}|${pkCode(x)}`,on=MY.some(p=>myKey(p)===id);
-  return canKeep(e)?`<button type="button" class="kp" data-mk="${esc(id)}" aria-pressed="${on}" title="Κράτα την επιλογή" aria-label="${esc("Κράτα την επιλογή: "+x.lb)}">${KPI}</button>`:on?`<span class="kp on">${KPI}</span>`:""}
+  return canKeep(e)?`<button type="button" class="kp" data-mk="${esc(id)}" aria-pressed="${on}" title="Βάλε την στο δελτίο" aria-label="${esc("Βάλε την στο δελτίο: "+x.lb)}">${KPI}</button>`:on?`<span class="kp on">${KPI}</span>`:""}
 function togMy(id){const i=MY.findIndex(p=>myKey(p)===id),old=MY.slice();
   if(i>=0)MY.splice(i,1);
   else{const [k,eid,...r]=id.split("|"),c=r.join("|"),L=lg(k),e=L&&L.ev.find(x=>x.id===eid);if(!e)return;
@@ -1263,7 +1281,7 @@ function togMy(id){const i=MY.findIndex(p=>myKey(p)===id),old=MY.slice();
     MY.push({k,id:eid,c,lb:x.lb,p:x.p,s:x.s||undefined,od:b?b[0]:null,ap:b?b[1]:false,h:e.h.nm,a:e.a.nm,date:e.date,w:null,sc:""});persist()}
   if(!keep("pf_my",MY)){MY=old;return}
   const on=i<0;document.querySelectorAll("[data-mk]").forEach(b=>{if(b.dataset.mk===id){b.setAttribute("aria-pressed",on)}});
-  tst(on?"Μπήκε στις Δικές μου":"Βγήκε από τις Δικές μου")}
+  myUn=null;slBdg();if(document.body.dataset.scr==="my")drawMy();const sn=slip().length;tst(on?`Μπήκε στο δελτίο (${sn})`:"Βγήκε από το δελτίο")}
 ["click","keydown"].forEach(t=>document.addEventListener(t,e=>{const b=e.target.closest&&e.target.closest("[data-mk]");if(!b)return;e.stopPropagation();if(t==="click")togMy(b.dataset.mk)},true));
 const STUB={p1:0,px:0,p2:0,gg:0,go:{},c:{over:{}},k:{over:{}}};
 const myEv=p=>{const L=lg(p.k);return L&&L.ev.find(e=>e.id===p.id)};
@@ -1282,17 +1300,19 @@ async function loadMy(force){
   MYL.n=0;renderToday()}
 let myUn=null;
 function drawMy(){
+  slBdg();
   if(document.body.dataset.scr!=="my")return;
-  const D=MY.filter(p=>p.w!=null),ok=D.filter(p=>p.w).length,A=MY.filter(p=>!p.sc).sort((a,b)=>a.date<b.date?-1:1),Z=MY.filter(p=>p.sc).sort((a,b)=>a.date<b.date?1:-1);
+  const D=MY.filter(p=>p.w!=null),ok=D.filter(p=>p.w).length,SL=slip(),A=MY.filter(p=>!p.sc&&!SL.includes(p)).sort((a,b)=>a.date<b.date?-1:1),Z=MY.filter(p=>p.sc).sort((a,b)=>a.date<b.date?1:-1);
   const row=p=>{const e=myEv(p),lv=e&&e.st==="in",lx=lv&&p.w==null?picksFor(e,STUB).find(y=>pkCode(y)===p.c):null,pw=lx?resOf(e,lx):p.w,st=p.sc?p.sc:lv?`<b class="live">● ${e.h.sc??0}‑${e.a.sc??0} ${esc(e.det||"")}</b>`:e&&e.st==="post"&&!isDone(e)?"Αναβολή":esc(fmtT(p.date));
-    return pkRow({id:p.id,k:p.k,c:p.c,t:`${esc(fmtD(p.date))} ${lv||!p.sc?st:""}`,w:pw,lb:p.lb,m:e?pkM(e):`${esc(p.h)} – ${esc(p.a)}${p.sc?` <b>${p.sc}</b>`:""}`,od:p.od?`<i class="w0">απόδοση </i>${p.ap?"≈":""}${n2(p.od)}`:"",fr:p.p>0?frO(p.p):"",p:p.s||pc(p.p),b:`<button type="button" class="mydel" data-mydel="${esc(myKey(p))}" aria-label="Βγάλε την: ${esc(p.lb)}">×</button>`})};
+    return pkRow({id:p.id,k:p.k,c:p.c,t:`${esc(fmtD(p.date))} ${lv||!p.sc?st:""}`,w:pw,lb:p.lb,m:e?pkM(e):`${esc(p.h)} – ${esc(p.a)}${p.sc?` <b>${p.sc}</b>`:""}`,od:(o=>o[1]==="f"?"":`<i class="w0">απόδοση </i>${o[1]}${n2(o[0])}`)(slOd(p)),fr:p.p>0?frO(p.p):"",p:p.s||pc(p.p),b:`<button type="button" class="mydel" data-mydel="${esc(myKey(p))}" aria-label="Βγάλε την: ${esc(p.lb)}">×</button>`})};
   $("tdMy").innerHTML=(myUn?`<div class="msg">Βγήκε: ${esc(myUn.p.lb)}. <button type="button" class="mbtn" data-myun>Αναίρεση</button></div>`:"")+
     (MYL.n?'<div class="msg">Φέρνω τα αποτελέσματα…</div>':MYL.err?'<div class="msg">⚠ Κάποια αποτελέσματα δεν φορτώθηκαν. Έλεγξε το internet και πάτα ⋯ → Ανανέωση.</div>':"")+
     (MY.length?(D.length?`<div class="myk"><b>${ok} από ${D.length}</b> <span>έπεσαν μέσα (${pc(ok/D.length)}) · το μοντέλο περίμενε ${pc(D.reduce((s,p)=>s+p.p,0)/D.length)}</span></div>`:"")+
-      (A.length?`<div class="tpc"><h3>Περιμένουν (${A.length})</h3>${PKH()}${A.map(row).join("")}</div>`:"")+
+      (SL.length?`<div class="tpc"><h3>Το δελτίο μου (${SL.length})</h3>${PKH()}${SL.map(row).join("")}${slBox(SL)}</div>`:"")+
+      (A.length?`<div class="tpc"><h3>Περιμένουν αποτέλεσμα (${A.length})</h3>${PKH()}${A.map(row).join("")}</div>`:"")+
       (Z.length?`<div class="tpc"><h3>Τελείωσαν (${Z.length})</h3>${PKH()}${Z.map(row).join("")}</div>`:"")+
       '<p class="sub">Πιθανότητα και απόδοση όπως ήταν όταν τις κράτησες. Μένουν μόνο σε αυτή τη συσκευή και σε αυτόν τον browser.</p>'
-    :'<div class="msg">Δεν έχεις κρατήσει καμία ακόμα. Πάτα το σημάδι δεξιά από μια επιλογή, πριν ξεκινήσει ο αγώνας. Εδώ θα δεις αν έπεσε μέσα.<br><button type="button" class="mbtn" data-seep>Δες τις επιλογές</button></div>')}
+    :'<div class="msg"><b>Το δελτίο σου είναι άδειο.</b><br>Πάτα το σημάδι δεξιά από κάθε επιλογή που θέλεις, πριν ξεκινήσει ο αγώνας. Θα τις βρεις εδώ μαζεμένες και μετά θα δεις αν έπεσαν μέσα.<br><button type="button" class="mbtn" data-seep>Δες τις επιλογές</button></div>')}
 // ---------- favourite teams ----------
 const UEFA=LEAGUES.map(l=>l[0]).filter(k=>k.startsWith("uefa"));
 const isFav=id=>FAV.some(f=>f.id===id);
