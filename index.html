@@ -20,6 +20,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0e0f11">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{color-scheme:dark;--bg:#0e0f11;--card:#191b1f;--ink:#f1f2f3;--mut:#9a9da5;--line:#25272c;--pitch:#f0702a;--acc:#ffd43b;--win:#3fd18a;--draw:#6f747d;--loss:#ff7a6e;--px:16px;--ff:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -78,7 +80,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pitch);flex:none}
 /* previous days */
 .pdb{display:grid;grid-template-columns:1fr 62px 62px 14px;gap:8px;align-items:center;width:100%;min-height:46px;background:none;border:0;border-top:1px solid var(--line);text-align:left;padding:4px 0}.pdb i{font-style:normal;color:var(--mut)}.pds{color:var(--mut);text-align:right}.pds b{color:var(--ink)}.pdh{color:var(--mut);font-size:14px;min-height:34px;border:0}
 .tpc h3{font-size:16px;padding:14px 0 2px}.tpm{display:flex;padding:12px 0 6px}
-.nxt,.fvh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:10px 14px;margin:12px 0}.nxt span,.fvh span{flex:1;min-width:150px}.fvh{color:var(--mut)}.fvh small{display:block;font-size:14px;margin-top:2px}.fvh span b{color:var(--ink)}.syc{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;background:var(--bg);border:1px solid #3a3d45;border-radius:12px;padding:16px 10px;margin:12px 0;font:700 24px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;user-select:all}.syc i{font-style:normal;color:var(--mut)}.sy2{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}.sy2 h4{margin:0!important;font-size:17px;color:var(--ink)}.sy2 p{margin:4px 0 10px}#syF{display:flex;gap:8px;flex-wrap:wrap}#syI{flex:1 1 230px;min-width:0;min-height:46px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid #4a4d56;background:var(--bg);text-transform:uppercase}#syM{color:var(--loss);margin:0}#syM:empty{display:none}
+.nxt,.fvh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:10px 14px;margin:12px 0}.nxt span,.fvh span{flex:1;min-width:150px}.fvh{color:var(--mut)}.fvh small{display:block;font-size:14px;margin-top:2px}.fvh span b{color:var(--ink)}.syc{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;background:var(--bg);border:1px solid #3a3d45;border-radius:12px;padding:16px 10px;margin:12px 0;font:700 24px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;user-select:all}.syc i{font-style:normal;color:var(--mut)}.sy2{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}.fvn{flex-wrap:nowrap}.fvn span{min-width:0}.sy2 h4{margin:0!important;padding:0;font-size:17px;color:var(--ink)}.sy2 p{margin:4px 0 10px}#syF{display:flex;gap:8px;flex-wrap:wrap}#syI{flex:1 1 230px;min-width:0;min-height:46px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid #4a4d56;background:var(--bg);text-transform:uppercase}#syM{color:var(--loss);margin:0}#syM:empty{display:none}
 .wel{background:var(--card);border-radius:14px;padding:16px;margin:12px 0}.wel h3{font-size:18px}.wel p{margin:6px 0}.wel ul{margin:0 0 12px;padding-left:20px}.wel li{margin:5px 0}.wel .mbtn{margin:0 8px 6px 0}.welk{background:var(--pitch);border-color:var(--pitch);color:#1a0d05}
 /* leagues */
 .lgbar{display:none;padding:4px var(--px) 0}body[data-nav=lg] .lgbar,body[data-scr=top][data-all="0"] .lgbar{display:block}body[data-scr=top] #lgT{display:none}
@@ -178,7 +180,7 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 <header class="top"><div class="brand">Στατιστικά Ποδοσφαίρου</div><h1 class="ttl" id="ttl">Επιλογές</h1>
  <button class="ic" id="srch" aria-label="Βρες ομάδα"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Βρες ομάδα</span></button>
  <button class="ic" id="mnB" aria-label="Περισσότερα" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/></svg></button>
- <div class="mnu" id="mnu" hidden><button id="refresh">Ανανέωση</button><button id="help">Τι σημαίνουν οι όροι</button><button data-sy="win">Ίδιο δελτίο σε άλλη συσκευή</button><button id="lgAdd">Ποια πρωταθλήματα βλέπω</button><button id="shr">Στείλε την σε φίλο</button><button id="abt">Πώς βγαίνουν τα νούμερα</button><button id="nwB">Τι νέο</button><p id="ver"></p></div>
+ <div class="mnu" id="mnu" hidden><button id="refresh">Ανανέωση</button><button id="insM" data-ins="go" hidden>Κάν' την εφαρμογή</button><button id="help">Τι σημαίνουν οι όροι</button><button data-sy="win">Ίδιο δελτίο σε άλλη συσκευή</button><button id="lgAdd">Ποια πρωταθλήματα βλέπω</button><button id="shr">Στείλε την σε φίλο</button><button id="abt">Πώς βγαίνουν τα νούμερα</button><button id="nwB">Τι νέο</button><p id="ver"></p></div>
 </header>
 <main>
 <div class="lgbar"><button class="lgn" id="ctBtn"></button><div class="tabs" role="tablist" id="tabs"></div><div class="seg" id="lgT"><button data-s="fx">Αγώνες</button><button data-s="tbl">Βαθμολογία</button><button data-s="st">Στατιστικά</button></div></div>
@@ -186,7 +188,7 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 <section class="sec on" id="s-top" data-scr="top">
   <div class="days" id="tpDays" role="group" aria-label="Ημέρα"></div>
   <div class="tctl"><select id="tpRound" aria-label="Αγωνιστική"></select></div>
-  <div id="tdWel"></div>
+  <div id="tdWel"></div><div id="insB"></div>
   <div class="bar"><span class="seg" id="tpMode"></span><button class="lnk" id="tpFb" aria-expanded="false" aria-controls="tpF">Φίλτρα</button></div>
   <div class="srt" id="tpSrt" role="group" aria-label="Σειρά"></div>
   <div class="filt" id="tpF" hidden><span class="seg" id="tpScope"></span>
@@ -252,9 +254,9 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 
 <script>
 {
-const VERSION=60;
+const VERSION=61;
 const NEWS=[
- [60,"Ίδιο δελτίο σε κινητό και υπολογιστή: Δελτίο → Σύνδεσε συσκευή. Βγάζεις έναν κωδικό στη μία και τον γράφεις μία φορά στην άλλη, χωρίς λογαριασμό."],
+ [61,"Γίνεται εφαρμογή στο κινητό και στον υπολογιστή, με δικό της εικονίδιο και σε όλη την οθόνη: πάτα τις τρεις τελείες → Κάν' την εφαρμογή."],
 ];
 const LEAGUES=[["gre.1","Super League"],["eng.1","Premier League"],["esp.1","La Liga"],["ita.1","Serie A"],["ger.1","Bundesliga"],["fra.1","Ligue 1"],["uefa.champions","Champions League"],["uefa.europa","Europa League"],["uefa.europa.conf","Conference League"],["eng.2","Championship"],["ned.1","Ολλανδία"],["por.1","Πορτογαλία"],["tur.1","Τουρκία"],["bel.1","Βέλγιο"],["sco.1","Σκωτία"],["den.1","Δανία"],["esp.2","Ισπανία Β΄"],["ita.2","Ιταλία Β΄"],["ger.2","Γερμανία Β΄"],["fra.2","Γαλλία Β΄"],["eng.3","Αγγλία Γ΄"],["eng.4","Αγγλία Δ΄"],["eng.5","Αγγλία Ε΄"],["bra.1","Βραζιλία"],["arg.1","Αργεντινή"],["mex.1","Μεξικό"],["ksa.1","Σ. Αραβία"]];
 // countries: [flag, name, [[league, short name]...]]
@@ -1627,6 +1629,24 @@ addEventListener("online",()=>syGo());
 // another tab of the same browser wrote: take its version, so an old one does not come back
 let syXt=0;addEventListener("storage",e=>{if(!/^pf_(my|sl|fav|sync)$/.test(e.key||""))return;clearTimeout(syXt);syXt=setTimeout(()=>{const A=k=>{const v=ls.get(k,[]);return Array.isArray(v)?v:[]};MY=A("pf_my");SLV=A("pf_sl");FAV=A("pf_fav");const s=ls.get("pf_sync",null);SY=s&&syRead(s.c)?s:null;myUn=null;renderToday();drawSy()},60)});
 drawSy();if(SY)syGo();
+
+// ---------- as an app: own icon, whole screen ----------
+const insOn=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,insIos=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),insAnd=/Android/.test(navigator.userAgent);
+let insEv=null,insDone=insOn;
+const insCan=()=>!insDone&&location.protocol!=="file:";
+function drawIns(){$("insM").hidden=!insCan();const b=$("insB"),on=insCan()&&(insIos||insAnd)&&!UI.insx&&!UI.wel;if(on===!!b.firstChild)return;
+  b.innerHTML=on?'<div class="fvh fvn"><span><b>Κάν\' την εφαρμογή</b><small>Με δικό της εικονίδιο</small></span><button type="button" class="mbtn" data-ins="go">Εγκατάσταση</button><button type="button" class="mydel" data-ins="x" aria-label="Κρύψε το">×</button></div>':""}
+function insWin(){const own=MY.length||SLV.length||FAV.length||SY,
+    st=insIos?["Άνοιξε τη σελίδα στο <b>Safari</b>. Αν τη βλέπεις μέσα από Viber ή Messenger, δεν γίνεται από εκεί.","Πάτα <b>Κοινή χρήση</b>, το τετράγωνο με το βέλος προς τα πάνω. Αν δεν το βλέπεις, πάτα πρώτα το εικονίδιο με τις γραμμές, αριστερά στη διεύθυνση, ή τις τρεις τελείες του Safari.","Κατέβα ή πάτα <b>Προβολή περισσότερων</b>, διάλεξε <b>Προσθήκη στην οθόνη Αφετηρίας</b> και μετά <b>Προσθήκη</b>."]
+      :insAnd?["Άνοιξε τη σελίδα στο <b>Chrome</b>. Αν τη βλέπεις μέσα από Viber ή Messenger, δεν γίνεται από εκεί.","Πάτα τις <b>τρεις τελείες</b> του Chrome, πάνω δεξιά.","Πάτα <b>Προσθήκη στην αρχική οθόνη</b> και μετά <b>Εγκατάσταση</b>."]
+      :["<b>Chrome ή Edge:</b> πάτα το εικονίδιο εγκατάστασης δεξιά στη γραμμή διεύθυνσης. Αν δεν υπάρχει, είναι στις τρεις τελείες του browser.","<b>Safari σε Mac:</b> Αρχείο → Προσθήκη στο Dock."];
+  txtW("Κάν' την εφαρμογή",`<ol class="hwl">${st.map(x=>`<li>${x}</li>`).join("")}</ol>`+(insIos&&own?`<div class="sy2"><h4>Να έρθει και το δελτίο σου</h4><p>Στο iPhone η εφαρμογή ξεκινά άδεια. ${SY?"Αντίγραψε τον κωδικό σου":"Βγάλε πρώτα έναν κωδικό εδώ"} και μετά, μέσα στην εφαρμογή, βάλ' τον στο <b>Δελτίο → Σύνδεσε συσκευή</b>.</p><button type="button" class="mbtn" data-sy="win">${SY?"Δες τον κωδικό":"Βγάλε κωδικό"}</button></div>`:""))}
+async function insGo(){$("mnu").hidden=true;$("mnB").setAttribute("aria-expanded","false");if(!insEv){insWin();return}
+  const e=insEv;insEv=null;try{e.prompt();await e.userChoice}catch(x){insWin()}}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();insEv=e});
+addEventListener("appinstalled",()=>{insDone=true;drawIns();tst("✓ Μπήκε στη συσκευή σου")});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ins]");if(!b){if(e.target.closest&&e.target.closest("[data-wel]"))setTimeout(drawIns);return}if(b.dataset.ins==="x"){UI.insx=1;ls.set("pf_ui",UI);drawIns();tst("Θα το βρεις στις τρεις τελείες, πάνω δεξιά")}else insGo()});
+drawIns();
 
 renderToday();if(TP.all)renderTop();loadDay(0).then(loadFav);go(false);
 addEventListener("online",()=>{loadDay(TD.o,true);go(false)});
