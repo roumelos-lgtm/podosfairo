@@ -183,6 +183,7 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
  <div class="mnu" id="mnu" hidden><button id="refresh">Ανανέωση</button><button id="insM" data-ins="go" hidden>Κάν' την εφαρμογή</button><button id="help">Τι σημαίνουν οι όροι</button><button data-sy="win">Ίδιο δελτίο σε άλλη συσκευή</button><button id="lgAdd">Ποια πρωταθλήματα βλέπω</button><button id="shr">Στείλε την σε φίλο</button><button id="abt">Πώς βγαίνουν τα νούμερα</button><button id="nwB">Τι νέο</button><p id="ver"></p></div>
 </header>
 <main>
+<div id="insO"></div>
 <div class="lgbar"><button class="lgn" id="ctBtn"></button><div class="tabs" role="tablist" id="tabs"></div><div class="seg" id="lgT"><button data-s="fx">Αγώνες</button><button data-s="tbl">Βαθμολογία</button><button data-s="st">Στατιστικά</button></div></div>
 
 <section class="sec on" id="s-top" data-scr="top">
@@ -254,9 +255,9 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 
 <script>
 {
-const VERSION=62;
+const VERSION=63;
 const NEWS=[
- [62,"Νέα, πιο σύντομη διεύθυνση: podosfairo-stats.web.app"],
+ [63,"Νέα, πιο σύντομη διεύθυνση: podosfairo-stats.web.app"],
 ];
 const LEAGUES=[["gre.1","Super League"],["eng.1","Premier League"],["esp.1","La Liga"],["ita.1","Serie A"],["ger.1","Bundesliga"],["fra.1","Ligue 1"],["uefa.champions","Champions League"],["uefa.europa","Europa League"],["uefa.europa.conf","Conference League"],["eng.2","Championship"],["ned.1","Ολλανδία"],["por.1","Πορτογαλία"],["tur.1","Τουρκία"],["bel.1","Βέλγιο"],["sco.1","Σκωτία"],["den.1","Δανία"],["esp.2","Ισπανία Β΄"],["ita.2","Ιταλία Β΄"],["ger.2","Γερμανία Β΄"],["fra.2","Γαλλία Β΄"],["eng.3","Αγγλία Γ΄"],["eng.4","Αγγλία Δ΄"],["eng.5","Αγγλία Ε΄"],["bra.1","Βραζιλία"],["arg.1","Αργεντινή"],["mex.1","Μεξικό"],["ksa.1","Σ. Αραβία"]];
 // countries: [flag, name, [[league, short name]...]]
@@ -1635,7 +1636,10 @@ const insOn=matchMedia("(display-mode: standalone)").matches||navigator.standalo
 let insEv=null,insDone=insOn;
 const insOld=/\.github\.io$/.test(location.hostname);
 const insCan=()=>!insOld&&!insDone&&location.protocol!=="file:";
-function drawIns(){if(insOld){$("insB").innerHTML=UI.wel?"":'<div class="fvh"><span><b>Αλλάξαμε διεύθυνση</b><small>podosfairo-stats.web.app'+(MY.length||SLV.length||FAV.length||SY?". Για να έρθει το δελτίο σου, βγάλε κωδικό: Δελτίο → "+(SY?"Συσκευές":"Σύνδεσε συσκευή"):"")+'</small></span><a class="mbtn insa" href="https://podosfairo-stats.web.app/">Πήγαινε</a></div>';return}
+function drawIns(){if(insOld){const own=MY.length||SLV.length||FAV.length||SY;
+    // nothing kept here: straight to the new address. With a slip, a note on every screen (it has to be taken along with the code)
+    if(!own&&!insOn){location.replace("https://podosfairo-stats.web.app/");return}
+    $("insO").innerHTML='<div class="fvh"><span><b>Αλλάξαμε διεύθυνση</b><small>podosfairo-stats.web.app'+(own?". Για να έρθει το δελτίο σου, βγάλε κωδικό: Δελτίο → "+(SY?"Συσκευές":"Σύνδεσε συσκευή"):"")+'</small></span><a class="mbtn insa" href="https://podosfairo-stats.web.app/">Πήγαινε</a></div>';return}
   $("insM").hidden=!insCan();const b=$("insB"),on=insCan()&&(insIos||insAnd)&&!UI.insx&&!UI.wel;if(on===!!b.firstChild)return;
   b.innerHTML=on?'<div class="fvh fvn"><span><b>Κάν\' την εφαρμογή</b><small>Με δικό της εικονίδιο</small></span><button type="button" class="mbtn" data-ins="go">Εγκατάσταση</button><button type="button" class="mydel" data-ins="x" aria-label="Κρύψε το">×</button></div>':""}
 function insWin(){const own=MY.length||SLV.length||FAV.length||SY,
