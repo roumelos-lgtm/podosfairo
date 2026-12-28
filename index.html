@@ -7,10 +7,10 @@
 <meta name="description" content="Πόσο πιθανό είναι να συμβεί κάτι σε έναν αγώνα, με βάση τα στατιστικά της σεζόν. Δωρεάν, χωρίς εγγραφή.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="el_GR">
-<meta property="og:url" content="https://roumelos-lgtm.github.io/podosfairo/">
+<meta property="og:url" content="https://podosfairo-stats.web.app/">
 <meta property="og:title" content="Στατιστικά Ποδοσφαίρου">
 <meta property="og:description" content="Πόσο πιθανό είναι να συμβεί κάτι σε έναν αγώνα, με βάση τα στατιστικά της σεζόν. Δωρεάν, χωρίς εγγραφή.">
-<meta property="og:image" content="https://roumelos-lgtm.github.io/podosfairo/preview.jpg">
+<meta property="og:image" content="https://podosfairo-stats.web.app/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -80,7 +80,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pitch);flex:none}
 /* previous days */
 .pdb{display:grid;grid-template-columns:1fr 62px 62px 14px;gap:8px;align-items:center;width:100%;min-height:46px;background:none;border:0;border-top:1px solid var(--line);text-align:left;padding:4px 0}.pdb i{font-style:normal;color:var(--mut)}.pds{color:var(--mut);text-align:right}.pds b{color:var(--ink)}.pdh{color:var(--mut);font-size:14px;min-height:34px;border:0}
 .tpc h3{font-size:16px;padding:14px 0 2px}.tpm{display:flex;padding:12px 0 6px}
-.nxt,.fvh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:10px 14px;margin:12px 0}.nxt span,.fvh span{flex:1;min-width:150px}.fvh{color:var(--mut)}.fvh small{display:block;font-size:14px;margin-top:2px}.fvh span b{color:var(--ink)}.syc{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;background:var(--bg);border:1px solid #3a3d45;border-radius:12px;padding:16px 10px;margin:12px 0;font:700 24px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;user-select:all}.syc i{font-style:normal;color:var(--mut)}.sy2{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}.fvn{flex-wrap:nowrap}.fvn span{min-width:0}.sy2 h4{margin:0!important;padding:0;font-size:17px;color:var(--ink)}.sy2 p{margin:4px 0 10px}#syF{display:flex;gap:8px;flex-wrap:wrap}#syI{flex:1 1 230px;min-width:0;min-height:46px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid #4a4d56;background:var(--bg);text-transform:uppercase}#syM{color:var(--loss);margin:0}#syM:empty{display:none}
+.nxt,.fvh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:10px 14px;margin:12px 0}.nxt span,.fvh span{flex:1;min-width:150px}.fvh{color:var(--mut)}.fvh small{display:block;font-size:14px;margin-top:2px}.fvh span b{color:var(--ink)}.syc{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;background:var(--bg);border:1px solid #3a3d45;border-radius:12px;padding:16px 10px;margin:12px 0;font:700 24px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;user-select:all}.syc i{font-style:normal;color:var(--mut)}.sy2{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}.insa{display:inline-flex;align-items:center;text-decoration:none;color:inherit}.fvn{flex-wrap:nowrap}.fvn span{min-width:0}.sy2 h4{margin:0!important;padding:0;font-size:17px;color:var(--ink)}.sy2 p{margin:4px 0 10px}#syF{display:flex;gap:8px;flex-wrap:wrap}#syI{flex:1 1 230px;min-width:0;min-height:46px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid #4a4d56;background:var(--bg);text-transform:uppercase}#syM{color:var(--loss);margin:0}#syM:empty{display:none}
 .wel{background:var(--card);border-radius:14px;padding:16px;margin:12px 0}.wel h3{font-size:18px}.wel p{margin:6px 0}.wel ul{margin:0 0 12px;padding-left:20px}.wel li{margin:5px 0}.wel .mbtn{margin:0 8px 6px 0}.welk{background:var(--pitch);border-color:var(--pitch);color:#1a0d05}
 /* leagues */
 .lgbar{display:none;padding:4px var(--px) 0}body[data-nav=lg] .lgbar,body[data-scr=top][data-all="0"] .lgbar{display:block}body[data-scr=top] #lgT{display:none}
@@ -254,9 +254,9 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 
 <script>
 {
-const VERSION=61;
+const VERSION=62;
 const NEWS=[
- [61,"Γίνεται εφαρμογή στο κινητό και στον υπολογιστή, με δικό της εικονίδιο και σε όλη την οθόνη: πάτα τις τρεις τελείες → Κάν' την εφαρμογή."],
+ [62,"Νέα, πιο σύντομη διεύθυνση: podosfairo-stats.web.app"],
 ];
 const LEAGUES=[["gre.1","Super League"],["eng.1","Premier League"],["esp.1","La Liga"],["ita.1","Serie A"],["ger.1","Bundesliga"],["fra.1","Ligue 1"],["uefa.champions","Champions League"],["uefa.europa","Europa League"],["uefa.europa.conf","Conference League"],["eng.2","Championship"],["ned.1","Ολλανδία"],["por.1","Πορτογαλία"],["tur.1","Τουρκία"],["bel.1","Βέλγιο"],["sco.1","Σκωτία"],["den.1","Δανία"],["esp.2","Ισπανία Β΄"],["ita.2","Ιταλία Β΄"],["ger.2","Γερμανία Β΄"],["fra.2","Γαλλία Β΄"],["eng.3","Αγγλία Γ΄"],["eng.4","Αγγλία Δ΄"],["eng.5","Αγγλία Ε΄"],["bra.1","Βραζιλία"],["arg.1","Αργεντινή"],["mex.1","Μεξικό"],["ksa.1","Σ. Αραβία"]];
 // countries: [flag, name, [[league, short name]...]]
@@ -1292,7 +1292,7 @@ async function nearDay(b){
 $("tdDays").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b)setDay(+b.dataset.o)});
 $("shr").addEventListener("click",async()=>{
   // the copy on the Mac sends the public address, not the file
-  const url=location.protocol==="https:"?location.origin+location.pathname:"https://roumelos-lgtm.github.io/podosfairo/";
+  const url="https://podosfairo-stats.web.app/";
   if(navigator.share){try{await navigator.share({title:"Στατιστικά Ποδοσφαίρου",url});return}catch(e){if(e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(url);tst("Ο σύνδεσμος αντιγράφηκε. Κάνε επικόλληση όπου θέλεις.")}catch(e){tst(url)}});
 // stays open while the scores refresh
@@ -1633,8 +1633,10 @@ drawSy();if(SY)syGo();
 // ---------- as an app: own icon, whole screen ----------
 const insOn=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,insIos=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),insAnd=/Android/.test(navigator.userAgent);
 let insEv=null,insDone=insOn;
-const insCan=()=>!insDone&&location.protocol!=="file:";
-function drawIns(){$("insM").hidden=!insCan();const b=$("insB"),on=insCan()&&(insIos||insAnd)&&!UI.insx&&!UI.wel;if(on===!!b.firstChild)return;
+const insOld=/\.github\.io$/.test(location.hostname);
+const insCan=()=>!insOld&&!insDone&&location.protocol!=="file:";
+function drawIns(){if(insOld){$("insB").innerHTML=UI.wel?"":'<div class="fvh"><span><b>Αλλάξαμε διεύθυνση</b><small>podosfairo-stats.web.app'+(MY.length||SLV.length||FAV.length||SY?". Για να έρθει το δελτίο σου, βγάλε κωδικό: Δελτίο → "+(SY?"Συσκευές":"Σύνδεσε συσκευή"):"")+'</small></span><a class="mbtn insa" href="https://podosfairo-stats.web.app/">Πήγαινε</a></div>';return}
+  $("insM").hidden=!insCan();const b=$("insB"),on=insCan()&&(insIos||insAnd)&&!UI.insx&&!UI.wel;if(on===!!b.firstChild)return;
   b.innerHTML=on?'<div class="fvh fvn"><span><b>Κάν\' την εφαρμογή</b><small>Με δικό της εικονίδιο</small></span><button type="button" class="mbtn" data-ins="go">Εγκατάσταση</button><button type="button" class="mydel" data-ins="x" aria-label="Κρύψε το">×</button></div>':""}
 function insWin(){const own=MY.length||SLV.length||FAV.length||SY,
     st=insIos?["Άνοιξε τη σελίδα στο <b>Safari</b>. Αν τη βλέπεις μέσα από Viber ή Messenger, δεν γίνεται από εκεί.","Πάτα <b>Κοινή χρήση</b>, το τετράγωνο με το βέλος προς τα πάνω. Αν δεν το βλέπεις, πάτα πρώτα το εικονίδιο με τις γραμμές, αριστερά στη διεύθυνση, ή τις τρεις τελείες του Safari.","Κατέβα ή πάτα <b>Προβολή περισσότερων</b>, διάλεξε <b>Προσθήκη στην οθόνη Αφετηρίας</b> και μετά <b>Προσθήκη</b>."]
