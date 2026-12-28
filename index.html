@@ -78,7 +78,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pitch);flex:none}
 /* previous days */
 .pdb{display:grid;grid-template-columns:1fr 62px 62px 14px;gap:8px;align-items:center;width:100%;min-height:46px;background:none;border:0;border-top:1px solid var(--line);text-align:left;padding:4px 0}.pdb i{font-style:normal;color:var(--mut)}.pds{color:var(--mut);text-align:right}.pds b{color:var(--ink)}.pdh{color:var(--mut);font-size:14px;min-height:34px;border:0}
 .tpc h3{font-size:16px;padding:14px 0 2px}.tpm{display:flex;padding:12px 0 6px}
-.nxt,.fvh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:10px 14px;margin:12px 0}.nxt span,.fvh span{flex:1;min-width:150px}.fvh{color:var(--mut)}
+.nxt,.fvh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:10px 14px;margin:12px 0}.nxt span,.fvh span{flex:1;min-width:150px}.fvh{color:var(--mut)}.fvh small{display:block;font-size:14px;margin-top:2px}.fvh span b{color:var(--ink)}.syc{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;background:var(--bg);border:1px solid #3a3d45;border-radius:12px;padding:16px 10px;margin:12px 0;font:700 24px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;user-select:all}.syc i{font-style:normal;color:var(--mut)}.sy2{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}.sy2 h4{margin:0!important;font-size:17px;color:var(--ink)}.sy2 p{margin:4px 0 10px}#syF{display:flex;gap:8px;flex-wrap:wrap}#syI{flex:1 1 230px;min-width:0;min-height:46px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid #4a4d56;background:var(--bg);text-transform:uppercase}#syM{color:var(--loss);margin:0}#syM:empty{display:none}
 .wel{background:var(--card);border-radius:14px;padding:16px;margin:12px 0}.wel h3{font-size:18px}.wel p{margin:6px 0}.wel ul{margin:0 0 12px;padding-left:20px}.wel li{margin:5px 0}.wel .mbtn{margin:0 8px 6px 0}.welk{background:var(--pitch);border-color:var(--pitch);color:#1a0d05}
 /* leagues */
 .lgbar{display:none;padding:4px var(--px) 0}body[data-nav=lg] .lgbar,body[data-scr=top][data-all="0"] .lgbar{display:block}body[data-scr=top] #lgT{display:none}
@@ -178,7 +178,7 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 <header class="top"><div class="brand">Στατιστικά Ποδοσφαίρου</div><h1 class="ttl" id="ttl">Επιλογές</h1>
  <button class="ic" id="srch" aria-label="Βρες ομάδα"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Βρες ομάδα</span></button>
  <button class="ic" id="mnB" aria-label="Περισσότερα" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/></svg></button>
- <div class="mnu" id="mnu" hidden><button id="refresh">Ανανέωση</button><button id="help">Τι σημαίνουν οι όροι</button><button id="lgAdd">Ποια πρωταθλήματα βλέπω</button><button id="shr">Στείλε την σε φίλο</button><button id="abt">Πώς βγαίνουν τα νούμερα</button><button id="nwB">Τι νέο</button><p id="ver"></p></div>
+ <div class="mnu" id="mnu" hidden><button id="refresh">Ανανέωση</button><button id="help">Τι σημαίνουν οι όροι</button><button data-sy="win">Ίδιο δελτίο σε άλλη συσκευή</button><button id="lgAdd">Ποια πρωταθλήματα βλέπω</button><button id="shr">Στείλε την σε φίλο</button><button id="abt">Πώς βγαίνουν τα νούμερα</button><button id="nwB">Τι νέο</button><p id="ver"></p></div>
 </header>
 <main>
 <div class="lgbar"><button class="lgn" id="ctBtn"></button><div class="tabs" role="tablist" id="tabs"></div><div class="seg" id="lgT"><button data-s="fx">Αγώνες</button><button data-s="tbl">Βαθμολογία</button><button data-s="st">Στατιστικά</button></div></div>
@@ -210,7 +210,7 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
   <div id="tdL"></div>
 </section>
 
-<section class="sec" id="s-my" data-scr="my"><div id="tdMy"></div><div id="tdFav"></div></section>
+<section class="sec" id="s-my" data-scr="my"><div id="tdMy"></div><div id="tdFav"></div><div id="tdSy"></div></section>
 
 <section class="sec" id="s-fx" data-scr="fx">
   <div class="rdnav"><button class="nav" id="rdPrev" aria-label="Προηγούμενη αγωνιστική">‹</button><select id="rdSel" aria-label="Αγωνιστική"></select><button class="nav" id="rdNext" aria-label="Επόμενη αγωνιστική">›</button><button class="nav txt" id="rdCur">Τρέχουσα αγωνιστική</button></div>
@@ -252,9 +252,9 @@ h4{color:var(--mut);font-size:15px;font-weight:600;padding:18px 0 8px}
 
 <script>
 {
-const VERSION=59;
+const VERSION=60;
 const NEWS=[
- [59,"Στις «Πιο πιθανές» μένουν μόνο όσες είναι τουλάχιστον στο συνηθισμένο· οι υπόλοιπες πήγαν στις «Κι άλλες επιλογές». Ο αγώνας ανοίγει στο είδος που πάτησες και γράφει το «συνήθως» και τη δίκαιη απόδοση."],
+ [60,"Ίδιο δελτίο σε κινητό και υπολογιστή: Δελτίο → Σύνδεσε συσκευή. Βγάζεις έναν κωδικό στη μία και τον γράφεις μία φορά στην άλλη, χωρίς λογαριασμό."],
 ];
 const LEAGUES=[["gre.1","Super League"],["eng.1","Premier League"],["esp.1","La Liga"],["ita.1","Serie A"],["ger.1","Bundesliga"],["fra.1","Ligue 1"],["uefa.champions","Champions League"],["uefa.europa","Europa League"],["uefa.europa.conf","Conference League"],["eng.2","Championship"],["ned.1","Ολλανδία"],["por.1","Πορτογαλία"],["tur.1","Τουρκία"],["bel.1","Βέλγιο"],["sco.1","Σκωτία"],["den.1","Δανία"],["esp.2","Ισπανία Β΄"],["ita.2","Ιταλία Β΄"],["ger.2","Γερμανία Β΄"],["fra.2","Γαλλία Β΄"],["eng.3","Αγγλία Γ΄"],["eng.4","Αγγλία Δ΄"],["eng.5","Αγγλία Ε΄"],["bra.1","Βραζιλία"],["arg.1","Αργεντινή"],["mex.1","Μεξικό"],["ksa.1","Σ. Αραβία"]];
 // countries: [flag, name, [[league, short name]...]]
@@ -1096,7 +1096,7 @@ function oinVal(inp){
   out.textContent=(edge>0?"+":"")+n1(edge*100)+"%";out.className="val "+(edge>0?"pos":"neg");
 }
 CP("toggle",e=>{if(e.target.matches(".mkd:not(.lin)")&&e.target.isConnected){UI[e.target.dataset.f||"mkd"]=e.target.open;ls.set("pf_ui",UI)}},true);
-CP("input",e=>{const i=e.target.closest("input.oin");if(!i)return;oinVal(i);odds[i.dataset.key]=i.value;ls.set("pf_odds",odds);drawMy()});
+CP("input",e=>{const i=e.target.closest("input.oin");if(!i)return;oinVal(i);odds[i.dataset.key]=i.value;(ls.set("pf_odds",odds),syPoke(1500));drawMy()});
 CP("click",e=>{const b=e.target.closest("[data-mt]");if(!b)return;UI.mt=b.dataset.mt;ls.set("pf_ui",UI);const C=MCD();C.querySelectorAll("[data-mt]").forEach(x=>x.setAttribute("aria-pressed",x===b));C.querySelectorAll("[data-mtp]").forEach(x=>x.hidden=x.dataset.mtp!==UI.mt)});
 CP("click",e=>{const b=e.target.closest("[data-ms]");if(!b)return;UI.ms=b.dataset.ms;UI.mcmp=true;ls.set("pf_ui",UI);const C=MCD(),sc=C.scrollTop;openMatch(C.dataset.e,C.dataset.k,C.dataset.p);C.scrollTop=sc});
 $("fx").addEventListener("click",e=>{if(e.target.closest("input"))return;const b=e.target.closest(".m[data-e],.tdr[data-e]");if(b){openMatch(b.dataset.e);$("cls").focus()}});
@@ -1345,9 +1345,12 @@ CP("click",async e=>{
 let SLV=ls.get("pf_sl",[]);if(!Array.isArray(SLV))SLV=[];SLV=SLV.filter(x=>x&&Array.isArray(x.it)&&x.it.length);
 let MY=ls.get("pf_my",[]),FAV=ls.get("pf_fav",[]);if(!Array.isArray(MY))MY=[];if(!Array.isArray(FAV))FAV=[];
 delete UI.tdv;delete UI.fin;
+// linked devices: the code and what they last agreed on
+let SY=ls.get("pf_sync",null);if(!SY||typeof SY.c!=="string")SY=null;
 let tstT=0;function tst(t){const b=$("tst");b.textContent=t;b.classList.add("on");clearTimeout(tstT);tstT=setTimeout(()=>b.classList.remove("on"),3200)}
 // if the storage is full, drop the stored season of leagues that are not on screen (it downloads again)
-function keep(k,v){if(ls.set(k,v))return true;
+const keep=(k,v)=>{const ok=keep0(k,v);if(ok)syPoke();return ok};
+function keep0(k,v){if(ls.set(k,v))return true;
   for(const [l] of LEAGUES){if(l===cur||!localStorage.getItem("pf_s_"+l))continue;Object.keys(localStorage).filter(x=>x==="pf_s_"+l||x.startsWith(`pf_a_${l}_2`)).forEach(x=>localStorage.removeItem(x));if(ls.set(k,v))return true}
   tst("⚠ Δεν αποθηκεύτηκε: γέμισε ο χώρος του browser.");return false}
 const persist=()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}};
@@ -1435,7 +1438,7 @@ async function loadMy(force){
   MYL.n=0;renderToday()}
 let myUn=null,myPd=false;
 const slFoc=()=>{const a=document.activeElement;return !!(a&&a.dataset&&a.dataset.ok&&$("tdMy").contains(a))};
-$("tdMy").addEventListener("input",e=>{const i=e.target.closest("[data-ok]");if(!i)return;const k=i.dataset.ok;odds[k]=i.value;ls.set("pf_odds",odds);
+$("tdMy").addEventListener("input",e=>{const i=e.target.closest("[data-ok]");if(!i)return;const k=i.dataset.ok;odds[k]=i.value;(ls.set("pf_odds",odds),syPoke(1500));
   {const p=slip().find(p=>slKey(p)===k),t=i.closest(".oi2").querySelector("span"),f=!!p&&slOd(p)[1]==="f";t.className=f?"f":"";t.textContent=f?"δίκαιη":"απόδοση"}
   document.querySelectorAll("input.oin").forEach(o=>{if(o.dataset.key===k){o.value=i.value;oinVal(o)}});
   const b=$("tdMy").querySelector(".slb");if(b)b.outerHTML=slBox(slip())});
@@ -1458,7 +1461,7 @@ function drawMy(){
     (MY.length||SLV.length?      (SL.length?`<div class="tpc"><h3>Το δελτίο μου (${SL.length})</h3>${PKH()}${SL.map(row).join("")}${slBox(SL)}</div>`:"")+slList(row)+
       (A.length?`<div class="tpc"><h3>Περιμένουν αποτέλεσμα (${A.length})</h3>${(n=>n?`<p class="sub">Ο αγώνας άρχισε πριν αποθηκεύσεις το δελτίο. Με το ＋ μπαίνουν στο δελτίο σου, με το ποσοστό της στιγμής.</p>${n>1?`<p><button type="button" class="mbtn" data-mv="*">＋ Βάλε και τις ${n} στο δελτίο μου</button></p>`:""}`:"")(A.filter(slCan).length)}${PKH()}${A.map(row).join("")}</div>`:"")+
       (Z.length?`<div class="tpc"><h3>${SLV.length?"Εκτός δελτίου, τελείωσαν":"Τελείωσαν"} (${Z.length})</h3>${D.length?`<div class="myk" style="margin:6px 0 10px"><b>${ok} από ${D.length}</b> <span>έπεσαν μέσα (${pc(ok/D.length)}) · το μοντέλο περίμενε ${pc(D.reduce((s,p)=>s+p.p,0)/D.length)}</span></div>`:""}${PKH()}${Z.map(row).join("")}</div>`:"")+
-      `<p class="sub">Πιθανότητα και απόδοση όπως ήταν όταν τις κράτησες.${MY.some(p=>p.lv&&!p.sc)?" Σε αγώνα που παίζεται, το ποσοστό αλλάζει μέχρι να αποθηκεύσεις το δελτίο.":""} Μένουν μόνο σε αυτή τη συσκευή και σε αυτόν τον browser.</p>`
+      `<p class="sub">Πιθανότητα και απόδοση όπως ήταν όταν τις κράτησες.${MY.some(p=>p.lv&&!p.sc)?" Σε αγώνα που παίζεται, το ποσοστό αλλάζει μέχρι να αποθηκεύσεις το δελτίο.":""}${SY?"":" Μένουν μόνο σε αυτή τη συσκευή και σε αυτόν τον browser."}</p>`
     :'<div class="msg"><b>Το δελτίο σου είναι άδειο.</b><br>Πάτα το <b>＋</b> δεξιά από κάθε επιλογή που θέλεις, πριν ή όσο παίζεται ο αγώνας. Θα τις βρεις εδώ μαζεμένες, θα αποθηκεύσεις το δελτίο και μετά θα δεις αν κέρδισε.<br><button type="button" class="mbtn" data-seep>Δες τις επιλογές</button></div>')}
 // ---------- favourite teams ----------
 const UEFA=LEAGUES.map(l=>l[0]).filter(k=>k.startsWith("uefa"));
@@ -1517,6 +1520,113 @@ async function tick(){
   tkB=false}
 setInterval(tick,60e3);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-tkT>30e3)tick()});
+
+// ---------- the same slip on more devices: one encrypted box, opened only with the user's code ----------
+// The code never leaves the device. From it come the name of the box and the key; the server sees only the name and unreadable text.
+const SYU="https://firestore.googleapis.com/v1/projects/podosfairo-deltio/databases/(default)/documents",SYN="projects/podosfairo-deltio/databases/(default)/documents/b/";
+const SYC="0123456789ABCDEFGHJKMNPQRSTVWXYZ",SYMAX=4e5;
+const syChk=a=>SYC[a.reduce((s,c,i)=>s+(2*i+1)*SYC.indexOf(c),0)%32];
+const syNew=()=>{const a=[...crypto.getRandomValues(new Uint8Array(19))].map(b=>SYC[b&31]);return a.join("")+syChk(a)};
+const syFmt=c=>c.match(/.{1,4}/g).join("-");
+// Greek capitals that look like Latin ones, small letters and the usual mix-ups are accepted
+function syRead(t){const G={"Α":"A","Β":"B","Ε":"E","Ζ":"Z","Η":"H","Κ":"K","Μ":"M","Ν":"N","Ρ":"P","Τ":"T","Υ":"Y","Χ":"X","Ι":"1","Ο":"0",O:"0",I:"1",L:"1"};
+  const a=[...String(t).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f\s\-‐‑–—.·]/g,"")].map(c=>G[c]||c);
+  return a.length===20&&a.every(c=>SYC.includes(c))&&syChk(a.slice(0,19))===a[19]?a.join(""):null}
+const B64=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},UB64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function syKeys(c){const E=new TextEncoder(),m=await crypto.subtle.importKey("raw",E.encode(c),"HKDF",false,["deriveBits","deriveKey"]),o=i=>({name:"HKDF",hash:"SHA-256",salt:E.encode("podosfairo-deltio-1"),info:E.encode(i)});
+  return{id:[...new Uint8Array(await crypto.subtle.deriveBits(o("box"),m,256))].map(b=>b.toString(16).padStart(2,"0")).join(""),key:await crypto.subtle.deriveKey(o("key"),m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}}
+async function sySeal(K,o){const iv=crypto.getRandomValues(new Uint8Array(12)),d=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:new TextEncoder().encode(K.id)},K.key,new TextEncoder().encode(JSON.stringify(o)))),r=new Uint8Array(12+d.length);r.set(iv);r.set(d,12);return B64(r)}
+async function syOpen(K,t){const r=UB64(t);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:r.subarray(0,12),additionalData:new TextEncoder().encode(K.id)},K.key,r.subarray(12))))}
+// only known fields of the right kind pass, in both directions
+const syT=(v,n)=>v==null?undefined:String(v).replace(/[<>"]/g,"").slice(0,n||120),syF=v=>typeof v==="number"&&isFinite(v)?v:undefined,syLg=new Set(LEAGUES.map(l=>l[0]));
+const syP=p=>{if(!p||!syLg.has(p.k)||!p.id||!p.c||isNaN(new Date(p.date)))return null;const o={k:p.k,id:syT(p.id,20),c:syT(p.c),lb:syT(p.lb)||"",p:syF(p.p)||0,lv:syT(p.lv)||undefined,s:syT(p.s,20)||undefined,od:syF(p.od)??null,ap:!!p.ap,h:syT(p.h)||"",a:syT(p.a)||"",date:syT(p.date,40),w:p.w==null?null:!!p.w,sc:syT(p.sc,12)||""};
+  if(Array.isArray(p.so)&&syF(p.so[0])>0)o.so=[p.so[0],/^[≈f]$/.test(p.so[1])?p.so[1]:""];return o};
+const syS=x=>{if(!x||!x.id||!Array.isArray(x.it))return null;const it=x.it.map(syP).filter(Boolean);return it.length?{id:syT(x.id,24),t:syF(x.t)||0,it}:null};
+const syV=f=>f&&f.id&&syLg.has(f.k)?{id:syT(f.id,20),k:f.k,nm:syT(f.nm)||"",logo:/^https:\/\/[\w.\-\/]+$/.test(f.logo)?f.logo:""}:null;
+const syM=(A,f,k)=>{const m=new Map();(Array.isArray(A)?A:[]).map(f).filter(Boolean).forEach(x=>m.set(k(x),x));return m};
+const syIn=o=>({my:syM(o.my,syP,myKey),sl:syM(o.sl,syS,x=>x.id),fav:syM(o.fav,syV,x=>x.id),od:new Map((Array.isArray(o.od)?o.od:[]).filter(x=>Array.isArray(x)&&typeof x[0]==="string"&&x[1]!=null).map(x=>[syT(x[0],200),syT(x[1],10)]))});
+const syOut=m=>({my:[...m.my.values()],sl:[...m.sl.values()],fav:[...m.fav.values()],od:[...m.od]});
+const syLoc=()=>syIn({my:MY,sl:SLV,fav:FAV,od:MY.map(slKey).filter(k=>odds[k]!=null).map(k=>[k,odds[k]])});
+// a live pick's percentage moves by itself on every device: that is not a change to send
+const syJ=x=>x===undefined?"":JSON.stringify(x&&x.lv&&!x.sc&&x.w==null?{...x,p:0,lv:1}:x);
+const syEq=(a,b)=>["my","sl","fav","od"].every(k=>a[k].size===b[k].size&&[...a[k]].every(([i,x])=>b[k].has(i)&&syJ(x)===syJ(b[k].get(i))));
+// what each side changed since they last agreed; if both touched the same one, a kept one beats a removed one and a settled one beats an open one
+const syDn=x=>!!x&&(x.w!=null||(Array.isArray(x.it)&&x.it.every(p=>p.w!=null||p.sc)));
+function syMg(b,l,r){const O={};["my","sl","fav","od"].forEach(k=>{const m=new Map();for(const i of new Set([...r[k].keys(),...l[k].keys()])){const B=b[k].get(i),L=l[k].get(i),R=r[k].get(i),jb=syJ(B),jl=syJ(L),jr=syJ(R);
+      const v=jl===jr?(L??R):jl===jb?R:jr===jb?L:L===undefined?R:R===undefined?L:syDn(R)&&!syDn(L)?R:L;if(v!==undefined)m.set(i,v)}O[k]=m});
+  O.sl=new Map([...O.sl].sort((a,b)=>b[1].t-a[1].t));return O}
+let syK=null,syB=false,syAg=false,syTm=0,syE="",syAt=0,syLast=0;
+const syEr=(c,m)=>Object.assign(new Error(m||c),{c});
+async function syReq(u,o){const c=new AbortController(),t=setTimeout(()=>c.abort(),15e3);let r,j;
+  try{r=await fetch(SYU+u,{cache:"no-store",referrerPolicy:"no-referrer",signal:c.signal,...o});j=await r.json().catch(()=>({}))}catch(e){throw syEr("net")}finally{clearTimeout(t)}
+  if(r.ok)return j;const s=(j.error&&j.error.status)||"";throw syEr(r.status===404&&s==="NOT_FOUND"?"gone":r.status===429||s==="RESOURCE_EXHAUSTED"?"full":/FAILED_PRECONDITION|ALREADY_EXISTS|ABORTED/.test(s)||r.status===409?"race":r.status>=500?"net":"srv",s)}
+async function syGet(K){const j=await syReq("/b/"+K.id),f=j.fields||{};let o;try{o=await syOpen(K,f.c.stringValue)}catch(e){throw syEr("bad")}return{n:+f.n.integerValue,ut:j.updateTime,m:syIn(o)}}
+// written only if nobody else wrote since we read it
+async function syPut(K,m,R){const c=await sySeal(K,syOut(m));if(c.length>SYMAX)throw syEr("big");
+  const b=JSON.stringify({writes:[{update:{name:SYN+K.id,fields:{c:{stringValue:c},n:{integerValue:String(R?R.n+1:1)}}},updateTransforms:[{fieldPath:"t",setToServerValue:"REQUEST_TIME"}],currentDocument:R?{updateTime:R.ut}:{exists:false}}]});
+  await syReq(":commit",{method:"POST",headers:{"Content-Type":"text/plain"},body:b,keepalive:b.length<6e4}).catch(e=>{
+    // somebody wrote first: the rules refuse the old count before the time is even compared
+    if(e.message==="PERMISSION_DENIED"&&R)e.c="race";throw e})}
+const syDel=K=>syReq(":commit",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({writes:[{delete:SYN+K.id}]})});
+function syPutIn(m,l){let ch=false;
+  const df=k=>!syEq({my:new Map(),sl:new Map(),fav:new Map(),od:new Map(),[k]:m[k]},{my:new Map(),sl:new Map(),fav:new Map(),od:new Map(),[k]:l[k]}),a=df("my"),s=df("sl"),f=df("fav");
+  m.od.forEach((v,k)=>{if(odds[k]!==v){odds[k]=v;ch=true;document.querySelectorAll("input.oin").forEach(o=>{if(o.dataset.key===k&&o!==document.activeElement){o.value=v;oinVal(o)}})}});if(ch)ls.set("pf_odds",odds);
+  if(a)MY=[...m.my.values()];if(s)SLV=[...m.sl.values()];if(f)FAV=[...m.fav.values()];
+  if(a||s||f){ch=true;myUn=null;if(a)keep0("pf_my",MY);if(s)keep0("pf_sl",SLV);if(f)keep0("pf_fav",FAV);
+    if(f)document.querySelectorAll("[data-fav]").forEach(b=>{const on=isFav(b.dataset.fav);b.setAttribute("aria-pressed",on);b.innerHTML=fvT(on)})}
+  if(ch){renderToday();loadMy();if(f)loadFav()}return ch}
+const sySv=()=>keep0("pf_sync",SY);
+async function syGo(){
+  if(!SY)return;if(syB){syAg=true;return}syB=true;syAg=false;clearTimeout(syTm);const S=SY;let nx=0;
+  try{if(!syK||syK.c!==S.c)syK={c:S.c,...await syKeys(S.c)};
+    for(let i=0;;i++){
+      const R=await syGet(syK);if(SY!==S)break;
+      const l=syLoc(),m=syMg(syIn(S.b||{}),l,R.m);syPutIn(m,l);
+      if(!syEq(m,R.m)){try{await syPut(syK,m,R)}catch(e){if(e.c==="race"&&i<5){await new Promise(f=>setTimeout(f,150+Math.random()*500));continue}throw e}}
+      if(SY!==S)break;
+      const nb=JSON.stringify(syOut(m));if(JSON.stringify(S.b)!==nb){S.b=JSON.parse(nb);sySv()}
+      syE="";syAt=Date.now();if(!syEq(syLoc(),m))nx=400;break}
+  }catch(e){if(SY===S){if(e.c==="gone"){SY=null;syE="gone";try{localStorage.removeItem("pf_sync")}catch(x){}tst("Η σύνδεση των συσκευών σταμάτησε. Το δελτίο σου έμεινε εδώ.")}else syE=e.c||"srv"}}
+  syB=false;syLast=Date.now();drawSy();if(SY&&(nx||syAg))syPoke(nx||400)}
+function syPoke(ms){if(!SY)return;clearTimeout(syTm);syTm=setTimeout(syGo,ms||400)}
+const syMs=()=>({net:"⚠ Χωρίς σύνδεση. Θα ενημερωθεί μόλις βρει internet.",full:"⚠ Η δωρεάν υπηρεσία έφτασε το όριο της ημέρας. Το δελτίο σου μένει εδώ και θα ενημερωθεί αύριο.",big:"⚠ Το δελτίο έγινε πολύ μεγάλο. Σβήσε μερικά παλιά αποθηκευμένα.",bad:"⚠ Τα στοιχεία δεν διαβάζονται. Βγάλε νέο κωδικό.",srv:"⚠ Η υπηρεσία δεν απαντά σωστά. Θα ξαναδοκιμάσω."}[syE==="race"?"srv":syE]||(syAt?`✓ Ενημερώθηκε στις ${new Date(syAt).toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit",hour12:false})}`:"Ενημερώνεται…"));
+function drawSy(){const b=$("tdSy");b.innerHTML=SY?`<div class="fvh"><span><b>Ίδιο δελτίο σε όλες τις συσκευές σου</b><small>${syMs()}</small></span><button type="button" class="mbtn" data-sy="win">Συσκευές</button></div>`
+    :`<div class="fvh"><span>${syE==="gone"?"Η σύνδεση σταμάτησε από άλλη συσκευή. Για να ξαναρχίσει, βάλε τον νέο κωδικό.":"Θέλεις το ίδιο δελτίο σε κινητό και υπολογιστή;"}</span><button type="button" class="mbtn" data-sy="win">Σύνδεσε συσκευή</button></div>`;
+  const s=$("syS");if(s&&SY)s.textContent=syMs()}
+function syWin(){const c=SY&&syFmt(SY.c);
+  txtW(SY?"Οι συσκευές μου":"Ίδιο δελτίο σε άλλη συσκευή",SY?`<p>Στην άλλη συσκευή άνοιξε την εφαρμογή, πήγαινε <b>Δελτίο → Σύνδεσε συσκευή</b> και γράψε αυτόν τον κωδικό. Μία φορά μόνο.</p>
+    <div class="syc" id="syCd">${c.split("-").map(x=>`<span>${x}</span>`).join("<i>-</i>")}</div>
+    <div class="slc"><button type="button" class="mbtn welk" data-sy="copy">Αντιγραφή</button></div>
+    <p class="sub" id="syS" role="status">${syMs()}</p>
+    <p class="sub"><b>Μην τον δώσεις σε άλλον.</b> Όποιος έχει τον κωδικό βλέπει και αλλάζει το δελτίο σου. Ο φίλος σου βγάζει δικό του.</p>
+    <details class="fold"><summary>Αποσύνδεση ή νέος κωδικός</summary><p class="sub">Αν έχασες συσκευή ή έδωσες τον κωδικό, βγάλε νέον: ο παλιός παύει να ισχύει.</p><div class="slc"><button type="button" class="mbtn" data-sy="new">Βγάλε νέο κωδικό</button><button type="button" class="mbtn" data-sy="off">Αποσύνδεσε αυτή τη συσκευή</button><button type="button" class="mbtn" data-sy="end">Σταμάτα το παντού</button></div><p class="sub">Ό,τι και να πατήσεις, το δελτίο μένει σε αυτή τη συσκευή.</p></details>`
+  :`<div class="sy2"><h4>Στην πρώτη συσκευή</h4><p>Βγάλε έναν κωδικό. Δεν χρειάζεται λογαριασμός ούτε email.</p><button type="button" class="mbtn welk" data-sy="mk">Βγάλε κωδικό</button></div>
+    <div class="sy2"><h4>Στις υπόλοιπες</h4><p>Γράψε τον κωδικό που έβγαλε η πρώτη.</p><form id="syF"><input id="syI" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" aria-label="Κωδικός από την άλλη συσκευή"><button class="mbtn">Σύνδεση</button></form></div>
+    <p class="sub" id="syM" role="alert"></p><p class="sub">Ίδια γίνονται το δελτίο, τα αποθηκευμένα δελτία και οι αγαπημένες ομάδες. Αν έχεις ήδη επιλογές και στις δύο συσκευές, ενώνονται. Κλειδώνονται στη συσκευή σου πριν ανέβουν: χωρίς τον κωδικό δεν τα διαβάζει κανείς, ούτε εμείς.</p>`)}
+const syEx=e=>({net:"Δεν υπάρχει σύνδεση. Δοκίμασε ξανά με internet.",full:"Η δωρεάν υπηρεσία έφτασε το όριο της ημέρας. Δοκίμασε αύριο.",gone:"Δεν ισχύει αυτός ο κωδικός. Δες στην άλλη συσκευή ποιος είναι ο τωρινός."}[e&&e.c]||"Δεν έγινε. Δοκίμασε ξανά σε λίγο.");
+let syW=false;
+const syOn=async(f,b)=>{if(syW)return;syW=true;const t=b&&b.textContent;if(b){b.disabled=true;b.textContent="Περίμενε…"}const m=$("syM");if(m)m.textContent="";
+  try{await f()}catch(e){const x=$("syM");if(x&&!SY)x.textContent=syEx(e);else tst(syEx(e))}finally{syW=false;if(b&&b.isConnected){b.disabled=false;b.textContent=t}}};
+async function syMk(){const c=syNew(),K={c,...await syKeys(c)},m=syLoc();await syPut(K,m,null);syK=K;SY={c,b:syOut(m)};syE="";syAt=Date.now();sySv();persist();drawMy();drawSy()}
+const syOffL=()=>{SY=null;syK=null;syE="";clearTimeout(syTm);try{localStorage.removeItem("pf_sync")}catch(e){}drawMy();drawSy()};
+const syLab={new:"Σίγουρα; Οι άλλες θα θέλουν τον νέο",off:"Σίγουρα; Πάτα ξανά",end:"Σίγουρα; Πάτα ξανά"};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sy]");if(!b)return;const a=b.dataset.sy;
+  if(a==="win"){$("mnu").hidden=true;$("mnB").setAttribute("aria-expanded","false");syWin();return}
+  if(a==="copy"){navigator.clipboard.writeText(syFmt(SY.c)).then(()=>tst("Ο κωδικός αντιγράφηκε"),()=>tst("Δεν έγινε η αντιγραφή."));return}
+  if(syLab[a]&&!b.dataset.ok2){b.dataset.ok2=1;b.textContent=syLab[a];return}
+  if(a==="mk")syOn(async()=>{await syMk();syWin()},b);
+  if(a==="off"){syOffL();closeDlg();tst("Αυτή η συσκευή αποσυνδέθηκε")}
+  if(a==="end")syOn(async()=>{const K=await syKeys(SY.c);await syDel(K);syOffL();closeDlg();tst("Σταμάτησε παντού. Το δελτίο σου έμεινε εδώ.")},b);
+  if(a==="new")syOn(async()=>{while(syB)await new Promise(f=>setTimeout(f,100));await syGo();if(!SY)throw syEr("gone");const K=await syKeys(SY.c);await syMk();await syDel(K).catch(()=>{tst("⚠ Ο παλιός κωδικός δεν σβήστηκε. Βγάλε νέο ξανά σε λίγο.")});syWin()},b)});
+document.addEventListener("submit",e=>{if(e.target.id!=="syF")return;e.preventDefault();const c=syRead($("syI").value);
+  if(!c){$("syM").textContent=$("syI").value.trim()?"Ο κωδικός έχει λάθος ή λείπει κάτι. Είναι 20 γράμματα και αριθμοί.":"Γράψε τον κωδικό πρώτα.";$("syI").focus();return}
+  syOn(async()=>{const K={c,...await syKeys(c)};await syGet(K);syK=K;SY={c,b:null};syE="";sySv();persist();await syGo();if(SY){drawMy();closeDlg();openScr("my");tst("✓ Έτοιμο: ίδιο δελτίο παντού")}},e.target.querySelector("button"))});
+setInterval(()=>{if(SY&&!document.hidden&&Date.now()-syLast>(document.body.dataset.scr==="my"?18e3:55e3))syGo()},5e3);
+document.addEventListener("visibilitychange",()=>{if(SY)document.hidden?(syEq(syLoc(),syIn(SY.b||{}))||syGo()):syGo()});
+addEventListener("online",()=>syGo());
+// another tab of the same browser wrote: take its version, so an old one does not come back
+let syXt=0;addEventListener("storage",e=>{if(!/^pf_(my|sl|fav|sync)$/.test(e.key||""))return;clearTimeout(syXt);syXt=setTimeout(()=>{const A=k=>{const v=ls.get(k,[]);return Array.isArray(v)?v:[]};MY=A("pf_my");SLV=A("pf_sl");FAV=A("pf_fav");const s=ls.get("pf_sync",null);SY=s&&syRead(s.c)?s:null;myUn=null;renderToday();drawSy()},60)});
+drawSy();if(SY)syGo();
 
 renderToday();if(TP.all)renderTop();loadDay(0).then(loadFav);go(false);
 addEventListener("online",()=>{loadDay(TD.o,true);go(false)});
